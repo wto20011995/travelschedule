@@ -916,11 +916,13 @@
         .tax-company-tag.gb { background: rgba(0, 45, 114, 0.14); color: #002d72; }
         .tax-company-tag.pie { background: rgba(110, 64, 201, 0.14); color: #6e40c9; }
         .tax-company-tag.jpr { background: rgba(0, 137, 123, 0.14); color: #00796b; }
+        .tax-company-tag.smaregi { background: rgba(255, 149, 0, 0.15); color: #c93400; }
         .tax-company-tag.other { background: rgba(134, 134, 139, 0.16); color: var(--text-secondary); }
         body.dark-theme .tax-company-tag.jtax { background: rgba(10, 132, 255, 0.22); color: #5ac8fa; }
         body.dark-theme .tax-company-tag.gb { background: rgba(64, 156, 255, 0.22); color: #70b5ff; }
         body.dark-theme .tax-company-tag.pie { background: rgba(191, 90, 242, 0.22); color: #da8fff; }
         body.dark-theme .tax-company-tag.jpr { background: rgba(48, 209, 88, 0.2); color: #5eead4; }
+        body.dark-theme .tax-company-tag.smaregi { background: rgba(255, 159, 10, 0.22); color: #ffb340; }
         .tax-fee-zero { color: #1f8a4c; font-weight: 700; }
         .tax-fee-mid { color: var(--apple-blue); font-weight: 700; }
         .tax-fee-high { color: #c93400; font-weight: 700; }
@@ -1490,7 +1492,7 @@
                     <h3 class="accordion-trigger" onclick="toggleAccordion('acc-d2-harajuku')">原宿/青山</h3>
                     <div id="acc-d2-harajuku" class="accordion-content">
                         <p class="sub-item"><a href="https://catmocha.jp/shop/harajuku/" target="_blank">猫カフェMOCHA 原宿店</a> <a href="https://www.google.com/maps/search/?api=1&query=猫カフェMOCHA+原宿店" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
-                        <p class="sub-item">KAMO <a href="https://www.google.com/maps/search/?api=1&query=サッカーショップKAMO+原宿店" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://image.parco.jp/SCCWEB/image/sapporo/store/storage/w750/shop_kamo_newlogo.jpg" alt="KAMO"></p>
+                        <p class="sub-item">KAMO <a href="https://www.google.com/maps/search/?api=1&query=サッカーショップKAMO+原宿店" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://mgreen.jp/core/wp-content/uploads/2023/06/SOCCER_SHOP_KAMO.png" alt="KAMO"></p>
                         <p class="sub-item"><a href="https://www.nike.com/jp/retail/s/nike-harajuku" target="_blank">nike原宿</a> <a href="https://www.google.com/maps/search/?api=1&query=Nike+Harajuku" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" style="max-width: 128px;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/1280px-Logo_NIKE.svg.png" alt="Nike"></p>
                         <p class="sub-item"><a href="https://store.google.com/jp/magazine/google_store_omotesando?hl=ja&srsltid=AYCX9vJ4rTLq9Bff4tbGjWPqVuuTm1AmdkE77BENcsgz0lWKB03GLNLx" target="_blank">Google Store 表参道</a> <a href="https://www.google.com/maps/search/?api=1&query=Google+Store+Omotesando" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
                         <p class="sub-item"><a href="https://www.yoshidakaban.com/shopinfo/porter/omotesando/" target="_blank">PORTER OMOTESANDO</a> <a href="https://www.google.com/maps/search/?api=1&query=PORTER+OMOTESANDO" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span> <img class="inline-sub-logo" src="https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430" alt="Porter"></p>
@@ -2325,6 +2327,7 @@
                     <button type="button" class="tax-preset-btn" onclick="applyTaxCalcPreset(3, 0)">三宅一生 (免稅前 3%)</button>
                     <button type="button" class="tax-preset-btn" onclick="applyTaxCalcPreset(0, 10)">UNIQLO (10%稅額計 10%)</button>
                     <button type="button" class="tax-preset-btn" onclick="applyTaxCalcPreset(0, 16)">Kiddy Land / Hoka (稅額計 16%)</button>
+                    <button type="button" class="tax-preset-btn" onclick="applyTaxCalcPreset(0, 19.8)">SHIRO / Smaregi (稅額計 19.8%)</button>
                     <button type="button" class="tax-preset-btn" onclick="applyTaxCalcPreset(0, 24.2)">新宿 Lumine (稅額計 24.2%)</button>
                     <button type="button" class="tax-preset-btn" onclick="resetTaxCalc()" style="color:var(--apple-red); border-color:rgba(255,59,48,0.35);">🗑️ 重設歸零</button>
                 </div>
@@ -2448,6 +2451,7 @@
                         <button type="button" class="tax-filter-btn" onclick="setTaxStoreFilter('Global Blue', this)">Global Blue</button>
                         <button type="button" class="tax-filter-btn" onclick="setTaxStoreFilter('PIE VAT', this)">PIE VAT</button>
                         <button type="button" class="tax-filter-btn" onclick="setTaxStoreFilter('JPrefund', this)">JPrefund</button>
+                        <button type="button" class="tax-filter-btn" onclick="setTaxStoreFilter('Smaregi', this)">Smaregi</button>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
                         <select id="tax-store-category" class="tax-search-input" style="min-width:150px; cursor:pointer;" onchange="filterTaxStores()">
@@ -2486,13 +2490,16 @@
                             <tr data-company="J-TaxRefund" data-zero="true" data-trip="false"><td><strong>山田電機 LABI</strong></td><td>家電</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-zero">0%</td><td>可任選 J-TaxRefund 或 Ocean</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="true" data-trip="false"><td><strong>SUNDRUG (尚都樂客)</strong></td><td>藥妝</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-zero">0%</td><td>店家全額吸收手續費（部分分店如上野店可能為 Global Blue 1.56%）</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="true"><td><strong>松本清 / Cocokara Fine</strong><span class="trip-match-badge">優惠卷</span></td><td>藥妝</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">0.33%</td><td>僅酌收信用卡匯款第三方費用</td></tr>
+                            <tr data-company="J-TaxRefund" data-zero="false" data-trip="true"><td><strong>BEAMS (札幌ステラプレイス店)</strong><span class="trip-match-badge">行程</span></td><td>服飾</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">待確認</td><td>旅客實測回報：JR 札幌 Stellar Place 內 BEAMS 採用 J-TaxRefund</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="true"><td><strong>UNIQLO (ユニクロ)</strong><span class="trip-match-badge">行程/清單</span></td><td>時裝</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">退款額約 10%</td><td>約實退 9%（以退款額計；等同商品未稅價約 1%）</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="false"><td><strong>GU</strong></td><td>時裝</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">1.0%</td><td>未稅價基準</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="false"><td><strong>東武百貨店</strong></td><td>百貨</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">1.0%</td><td>百貨業最低之一（多數百貨已漲至 2.3%）</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="false"><td><strong>伊藤洋華堂</strong></td><td>百貨</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-mid">1.65%</td><td>未稅價基準</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="false"><td><strong>松屋銀座百貨</strong></td><td>百貨</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-high">2.15%</td><td>以含稅價計算</td></tr>
                             <tr data-company="J-TaxRefund" data-zero="false" data-trip="false"><td><strong>駿河屋</strong></td><td>動漫</td><td><span class="tax-company-tag jtax">J-TaxRefund</span></td><td class="tax-fee-high">4.0%</td><td>未稅價基準</td></tr>
-                            <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>大丸 / 松坂屋 / 近鐵 / 三越伊勢丹 (大丸東京・札幌 / 札幌三越)</strong><span class="trip-match-badge">行程</span></td><td>百貨</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>不排除級距式；務必退至 JCB 卡避開極差匯率（免 CVV）</td></tr>
+                            <tr data-company="Global Blue" data-zero="true" data-trip="true"><td><strong>大丸札幌店</strong><span class="trip-match-badge">行程</span></td><td>百貨</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-zero">0% (旅客實測更正)</td><td>旅客北海道實測回報未收取手續費；屬 Global Blue 仍建議退至 JCB 卡避開匯差</td></tr>
+                            <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>大丸東京 / 松坂屋 / 近鐵 / 三越伊勢丹 (札幌三越)</strong><span class="trip-match-badge">行程</span></td><td>百貨</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>不排除級距式；務必退至 JCB 卡避開極差匯率（免 CVV）</td></tr>
+                            <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>PLAZA (札幌ステラプレイス店)</strong><span class="trip-match-badge">行程</span></td><td>雜貨</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-mid">待回報</td><td>旅客北海道實測確認：JR 札幌 Stellar Place 內 PLAZA 採用 Global Blue</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>ヨドバシカメラ (Yodobashi 友都八喜)</strong><span class="trip-match-badge">行程</span></td><td>家電</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>11 間門市提供市區退現金（退稅額 5%，最低 ¥150／上限 ¥500）</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>東京車站一番街</strong><span class="trip-match-badge">行程</span></td><td>商場</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>未稅價基準；建議退 JCB 卡</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>ISSEY MIYAKE (三宅一生街邊店)</strong><span class="trip-match-badge">行程/清單</span></td><td>時裝</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">3.0%</td><td>建議退至 JCB 卡；登記免 CVV 與預授權</td></tr>
@@ -2528,6 +2535,7 @@
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>Fancl</strong></td><td>美妝</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-high">3.5%</td><td>未稅價基準</td></tr>
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>指南針 (らしんばん / Lashinbang)</strong></td><td>動漫</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-high">定額約 ¥320</td><td>採定額制，消費額較低時佔比較高</td></tr>
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>BOOKOFF / AOKI西服 / COSMOS藥妝 / AEON Mall</strong></td><td>綜合/藥妝</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-mid">待確認</td><td>AEON Mall 各分店可能不同（疑為定額制）</td></tr>
+                            <tr data-company="Smaregi" data-zero="false" data-trip="true"><td><strong>SHIRO (札幌ステラプレイス店 / 渋谷PARCO店)</strong><span class="trip-match-badge">行程/清單</span></td><td>美妝</td><td><span class="tax-company-tag smaregi">Smaregi (スマレギ)</span></td><td class="tax-fee-high">退稅額 19.8%</td><td>旅客實測：不支援現金退稅，僅支援退卡片／線上方式（所有方式均收 19.8% 服務費）</td></tr>
                             <tr data-company="其他" data-zero="false" data-trip="false"><td><strong>AEON 夢樂城 / Animate</strong></td><td>商場/動漫</td><td><span class="tax-company-tag other">Planet / Ocean</span></td><td class="tax-fee-mid">1.5% / 2.1%</td><td>Animate 另收提領費 ¥180 起</td></tr>
                         </tbody>
                     </table>
@@ -2832,51 +2840,26 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- =================== 🎫 TRAVEL INFO PANEL =================== -->
-        <div id="view-12" class="view-panel">
-            <!-- 1. 日本藥妝購物優惠卷 -->
+            <!-- 6. 旅客最新實測回報（北海道札幌・東京澀谷重點分店） -->
             <div class="store-group-container">
-                <div class="store-title">
-                    <span>🎟️ 日本藥妝免稅購物優惠卷（點擊圖片全螢幕放大）</span>
+                <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
+                    <span>🗣️ 旅客最新退稅實測回報（札幌・渋谷重點分店更正）</span>
+                    <span class="tax-pill-badge">行程高度相關</span>
                 </div>
-                <div class="coupon-grid">
-                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/08/satsudora2627coupon-1170x2532.webp')">
-                        <img src="https://img.letsgojp.com/2026/08/satsudora2627coupon-1170x2532.webp" alt="札幌藥妝 Satsudora 優惠卷">
-                        <div class="coupon-card-title">札幌藥妝 Satsudora 優惠卷</div>
+                <div class="tax-tips-grid">
+                    <div class="tax-tip-card">
+                        <strong>❄️ 旅客回報 ①：北海道札幌（大丸札幌 / Stellar Place）</strong>
+                        • <strong>大丸札幌店（更正！）</strong>：採用 <strong>Global Blue</strong>，實測<strong>未收取退稅手續費 (0%)</strong>（仍建議退至 JCB 卡避免匯差）。<br>
+                        • <strong>JR 札幌 Stellar Place 內 PLAZA</strong>：採用 <strong>Global Blue</strong>。<br>
+                        • <strong>JR 札幌 Stellar Place 內 BEAMS</strong>：採用 <strong>J-TaxRefund</strong>。<br>
+                        • <strong>JR 札幌 Stellar Place 內 SHIRO</strong>：採用 <strong>Smaregi Tax Refund（スマレギ）</strong>，<strong>不支援現金退稅，只支援退卡片</strong>。
                     </div>
-                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/07/daikokucoupon202607-855x1300.webp')">
-                        <img src="https://img.letsgojp.com/2026/07/daikokucoupon202607-855x1300.webp" alt="大國藥妝 Daikoku 優惠卷">
-                        <div class="coupon-card-title">大國藥妝 Daikoku 優惠卷</div>
+                    <div class="tax-tip-card">
+                        <strong>🛍️ 旅客回報 ②：東京渋谷 PARCO SHIRO 店</strong>
+                        • <strong>渋谷 PARCO SHIRO 店（香氛香水）</strong>：同樣採用 <strong>Smaregi Tax Refund（スマレギ）</strong>。<br>
+                        • <strong>退款方式與費率</strong>：提供多種線上／卡片退款方式（<strong>沒有現金退稅</strong>），不論選擇哪一種退款方式，皆收取<strong>退稅額 19.8% 服務費</strong>（相當於未稅價約 1.98%，實退約 8.02%）。
                     </div>
-                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/10/20261028matsuki_2026couponwhiletaxfree-855x1300-1793154656.webp')">
-                        <img src="https://img.letsgojp.com/2026/10/20261028matsuki_2026couponwhiletaxfree-855x1300-1793154656.webp" alt="松本清 Matsumoto Kiyoshi 優惠卷">
-                        <div class="coupon-card-title">松本清 Matsumoto Kiyoshi 優惠卷</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. YouTube 播放清單 -->
-            <div class="store-group-container">
-                <div class="store-title">
-                    <span>📺 行程參考影片 / YouTube 播放清單</span>
-                </div>
-                <div class="video-responsive">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=DQZVsP9RMX-Qu-TS&amp;list=PLEDiS5ZqnnBc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <!-- 3. 實用工具與即時運行資訊 -->
-            <div class="store-group-container">
-                <div class="store-title">
-                    <span>🔗 出行必備實用連結</span>
-                </div>
-                <div class="shopping-tag-list">
-                    <a class="tax-action-link" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank">🛂 Visit Japan Web</a>
-                    <a class="tax-action-link" href="https://www3.jrhokkaido.co.jp/webunkou/index_tc.html" target="_blank">🚆 JR 北海道即時運行情報</a>
-                    <a class="tax-action-link" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank">✈️ 新千歲機場官網</a>
-                    <a class="tax-action-link" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/" target="_blank">🚄 京成電鐵 Skyliner</a>
                 </div>
             </div>
         </div>
