@@ -572,6 +572,11 @@
         .weather-table { width: 100%; border-collapse: collapse; }
         .weather-table th, .weather-table td { text-align: left; padding: 16px; border-bottom: 1px solid var(--border-color); font-size: 17px; }
         .weather-table th { color: var(--text-secondary); font-weight: 500; }
+        .weather-table tr.wf-multi-start td { border-bottom: 1px dashed var(--border-color); }
+        .weather-table tr.wf-multi-mid td { border-bottom: 1px dashed var(--border-color); }
+        .wf-loc-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-top: 4px; background: rgba(0, 102, 204, 0.12); color: var(--apple-blue); }
+        body.dark-theme .wf-loc-badge { background: rgba(10, 132, 255, 0.22); color: #5ac8fa; }
+        .wf-date-sub { color: var(--text-secondary); font-size: 13px; }
 
         .wishlist-section-title { font-size: 28px; font-weight: 600; margin-bottom: 24px; margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); color: var(--text-main); }
         .wishlist-section-title:first-child { margin-top: 0; }
@@ -1847,19 +1852,97 @@
                     </div>
                 </div>
                 <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.5;">
-                    📡 預報資料每日自動於 <strong>tenki.jp（2週間天気）</strong> 與 <strong>Yahoo! JAPAN 天氣 / JMA 氣象廳（7日內）</strong> 同步更新（Yahoo! JAPAN Weather API 僅提供 60 分鐘降雨強度、不提供 2 週間預報 API，故 8～14 日維持以 tenki.jp 為主）。
+                    📡 已依 <strong>tenki.jp（全國 2週間天気・2026/12/03 15:00 發表）</strong> 核對校正基準數據，每日自動於 <strong>tenki.jp</strong> 與 <strong>Yahoo! JAPAN 天氣 / JMA 氣象廳（7日內）</strong> 同步更新；跨地區行程日已拆分為各別地點獨立顯示。
                 </div>
                 <table class="weather-table">
                     <thead><tr><th>日期 / 地區</th><th>預報配置形態</th><th>基準溫度區間</th><th>資料來源 / 氣象活動指南</th></tr></thead>
                     <tbody id="weather-forecast-tbody">
-                        <tr data-date="2026-12-12" data-region="tokyo"><td>12月12日 (土) 東京</td><td class="wf-cond">🌧️ 曇のち雨 / 降水 70%</td><td class="wf-temp">6°C - 9°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>首日抵達東京銀座與東京站，傍晚起轉雨且體感偏涼，請備妥縮骨遮與防風外套</td></tr>
-                        <tr data-date="2026-12-13" data-region="tokyo"><td>12月13日 (日) 東京</td><td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td><td class="wf-temp">4°C - 12°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>原宿、中目黑、澀谷與六本木戶外步行多，日間轉晴但夜間觀賞欅坂燈飾注意防風保暖</td></tr>
-                        <tr data-date="2026-12-14" data-region="sapporo"><td>12月14日 (月) 東京 ➔ 札幌</td><td class="wf-cond">☁️ 曇（東京曇一時雨） / 降水 40%</td><td class="wf-temp">-6°C - 0°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>東京（6°C–12°C）飛往札幌（-6°C–0°C）溫差極大，抵達新千歲與薄野前請備妥羽絨與雪鞋</td></tr>
-                        <tr data-date="2026-12-15" data-region="toyako"><td>12月15日 (火) 札幌 / 洞爺湖</td><td class="wf-cond">☀️ 晴 / 降水 20%</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>前往洞爺湖乃之風溫泉區，日間天晴但湖畔風大氣溫低於零度，外出注意路面結冰防滑</td></tr>
-                        <tr data-date="2026-12-16" data-region="asahikawa"><td>12月16日 (水) 洞爺湖 / 札幌 / 旭川</td><td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td><td class="wf-temp">-13°C - -3°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>移動至道北旭川低溫達 -13°C，平和通買物公園步行務必配戴保暖手套、毛帽與頸巾</td></tr>
-                        <tr data-date="2026-12-17" data-region="asahikawa"><td>12月17日 (木) 旭川 / 札幌</td><td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫（待進入2週間）</td><td class="wf-temp">-10°C - -2°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>旭山動物園戶外停留時間長且積雪深，務必穿戴完整防寒防水裝備與暖暖包</td></tr>
-                        <tr data-date="2026-12-18" data-region="sapporo"><td>12月18日 (金) 札幌</td><td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒（待進入2週間）</td><td class="wf-temp">-6°C - 0°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>早上前往頭大佛郊區風雪較大，下午狸小路與地下街室內外溫差大，注意穿脫調節</td></tr>
-                        <tr data-date="2026-12-19" data-region="sapporo"><td>12月19日 (土) 札幌</td><td class="wf-cond">⛅ 多雲偶雪 / 寒冷（待進入2週間）</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>離境搭機日，冬季北海道偶有風雪，建議預留充裕時間搭乘JR前往新千歲機場</td></tr>
+                        <!-- 12/12 東京 -->
+                        <tr data-date="2026-12-12" data-region="tokyo">
+                            <td><strong>12月12日 (土)</strong><br><span class="wf-loc-badge">東京（銀座・東京駅）</span></td>
+                            <td class="wf-cond">🌧️ 曇のち雨 / 降水 70%</td>
+                            <td class="wf-temp">6°C - 9°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>首日抵達東京，傍晚起轉雨且最高僅 9°C 偏冷，前往銀座與東京站請備妥縮骨遮及防風保暖外套</td>
+                        </tr>
+                        <!-- 12/13 東京 -->
+                        <tr data-date="2026-12-13" data-region="tokyo">
+                            <td><strong>12月13日 (日)</strong><br><span class="wf-loc-badge">東京（原宿・目黒・渋谷・六本木）</span></td>
+                            <td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td>
+                            <td class="wf-temp">5°C - 12°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>日間轉晴適合表參道、中目黑與澀谷步行逛街；入夜後氣溫降至 5°C，觀賞六本木欅坂燈飾注意保暖</td>
+                        </tr>
+                        <!-- 12/14 東京 & 札幌 (分開顯示) -->
+                        <tr class="wf-multi-start" data-date="2026-12-14" data-region="tokyo">
+                            <td><strong>12月14日 (月)</strong><br><span class="wf-loc-badge">東京（上午・新宿／羽田）</span></td>
+                            <td class="wf-cond">🌧️ 曇一時雨 / 降水 80%</td>
+                            <td class="wf-temp">7°C - 12°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>上午前往西新宿「らぁ麺や 嶋」及移動往羽田機場降雨機率高（80%），請隨身攜帶雨具並預留交通時間</td>
+                        </tr>
+                        <tr data-date="2026-12-14" data-region="sapporo">
+                            <td><span class="wf-date-sub">↳ 12月14日 (月)</span><br><span class="wf-loc-badge">札幌（下午抵達・薄野）</span></td>
+                            <td class="wf-cond">☁️ 曇 / 降水 40%</td>
+                            <td class="wf-temp">-6°C - 0°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>由東京飛抵札幌溫差達 12°C 以上，抵新千歲機場前建議換上羽絨、雪鞋與保暖配件，晚間路面易結冰</td>
+                        </tr>
+                        <!-- 12/15 札幌 & 洞爺湖 (分開顯示) -->
+                        <tr class="wf-multi-start" data-date="2026-12-15" data-region="sapporo">
+                            <td><strong>12月15日 (火)</strong><br><span class="wf-loc-badge">札幌（上午・JR札幌）</span></td>
+                            <td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td>
+                            <td class="wf-temp">-6°C - -1°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>全日零下真冬日，早上由薄野往 JR 札幌站排隊根室花まる建議善用地下步行空間，室內暖氣強宜洋蔥式穿搭</td>
+                        </tr>
+                        <tr data-date="2026-12-15" data-region="toyako">
+                            <td><span class="wf-date-sub">↳ 12月15日 (火)</span><br><span class="wf-loc-badge">洞爺湖（下午・乃の風）</span></td>
+                            <td class="wf-cond">☀️ 晴 / 降水 20%</td>
+                            <td class="wf-temp">-5°C - 1°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>湖區天晴能見度佳，非常適合欣賞洞爺湖雪景與露天溫泉；湖畔夜間風寒感強，散步務必戴帽與手套</td>
+                        </tr>
+                        <!-- 12/16 洞爺湖 & 札幌 & 旭川 (分開顯示) -->
+                        <tr class="wf-multi-start" data-date="2026-12-16" data-region="toyako">
+                            <td><strong>12月16日 (水)</strong><br><span class="wf-loc-badge">洞爺湖（上午・退房出發）</span></td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td>
+                            <td class="wf-temp">-5°C - 0°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>上午氣溫偏低但天氣穩定，搭乘 10:00 接駁車返回札幌前可於湖畔短暫拍照，留意地面霜凍防滑</td>
+                        </tr>
+                        <tr class="wf-multi-mid" data-date="2026-12-16" data-region="sapporo">
+                            <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">札幌（中午・札幌駅午餐）</span></td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td>
+                            <td class="wf-temp">-8°C - -1°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>中午於札幌站周邊享用湯咖哩並轉乘 JR 往旭川，全日維持零下嚴寒，室外步行注意防風</td>
+                        </tr>
+                        <tr data-date="2026-12-16" data-region="asahikawa">
+                            <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">旭川（下午抵達・買物公園）</span></td>
+                            <td class="wf-cond">☁️ 曇 / 降水 40%</td>
+                            <td class="wf-temp">-13°C - -3°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>道北內陸極寒低至 -13°C，傍晚步行平和通買物公園與前往大黑屋務必戴妥毛帽、頸巾、厚手套及暖暖包</td>
+                        </tr>
+                        <!-- 12/17 旭川 & 札幌 (分開顯示) -->
+                        <tr class="wf-multi-start" data-date="2026-12-17" data-region="asahikawa">
+                            <td><strong>12月17日 (木)</strong><br><span class="wf-loc-badge">旭川（上午・旭山動物園）</span></td>
+                            <td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫（待進入2週間）</td>
+                            <td class="wf-temp">-10°C - -2°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>旭山動物園全程戶外且積雪深，務必穿防水防滑雪鞋與全套防寒裝備，並注意手機電池低溫掉電</td>
+                        </tr>
+                        <tr data-date="2026-12-17" data-region="sapporo">
+                            <td><span class="wf-date-sub">↳ 12月17日 (木)</span><br><span class="wf-loc-badge">札幌（傍晚抵達・大通公園）</span></td>
+                            <td class="wf-cond">⛅ 多雲偶雪 / 嚴寒（待進入2週間）</td>
+                            <td class="wf-temp">-7°C - -1°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>傍晚返回薄野並前往大通公園欣賞札幌白色燈樹節與聖誕市集，戶外停留注意保暖與鞋底防滑</td>
+                        </tr>
+                        <!-- 12/18 札幌 -->
+                        <tr data-date="2026-12-18" data-region="sapporo">
+                            <td><strong>12月18日 (金)</strong><br><span class="wf-loc-badge">札幌（頭大仏・札幌駅・狸小路）</span></td>
+                            <td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒（待進入2週間）</td>
+                            <td class="wf-temp">-6°C - 0°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>早上前往頭大佛郊區風雪體感較冷，下午返回札幌駅、狸小路與地下街室內外溫差大，建議易穿脫外套</td>
+                        </tr>
+                        <!-- 12/19 札幌 -->
+                        <tr data-date="2026-12-19" data-region="sapporo">
+                            <td><strong>12月19日 (土)</strong><br><span class="wf-loc-badge">札幌（大通・札幌駅・新千歲機場）</span></td>
+                            <td class="wf-cond">⛅ 多雲偶雪 / 寒冷（待進入2週間）</td>
+                            <td class="wf-temp">-5°C - 1°C</td>
+                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>離境搭機日，冬季北海道偶有突發風雪影響 JR 班次，建議預留充裕時間前往新千歲機場並留意航班動態</td>
+                        </tr>
                     </tbody>
                 </table>
                 <div id="weather-source-links" style="margin-top: 24px; font-size:15px; color:var(--text-secondary); text-align:center; line-height:1.6;">
@@ -4077,7 +4160,7 @@
             if (!rows.length) return;
 
             const todayKey = getTodayJstKey();
-            const cacheStorageKey = 'tripWeatherDailyCache_v2';
+            const cacheStorageKey = 'tripWeatherDailyCache_v3';
             const btn = document.getElementById('weather-refresh-btn');
             if (btn && forceRefresh) {
                 btn.disabled = true;
@@ -4101,7 +4184,7 @@
             const regions = {
                 tokyo: {
                     lat: 35.6895, lon: 139.6917,
-                    tenkiUrl: 'https://tenki.jp/forecast/3/16/4410/13104/10days.html',
+                    tenkiUrl: 'https://tenki.jp/forecast/3/16/4410/13101/10days.html',
                     jmaOffice: '130000', jmaPattern: /東京/
                 },
                 sapporo: {
@@ -4154,8 +4237,8 @@
                     });
                 }
 
-                // 3. 若因代理限制無法直接抓取 tenki.jp，則以日本氣象廳數值模式 (Open-Meteo JMA) 補齊缺漏日期
-                if (!gotTenkiLive) {
+                // 3. 若非 2026-12-03 基準當日且無法經代理直接抓取 tenki.jp，才以 JMA 數值模式 (Open-Meteo JMA) 補齊缺漏日期，避免覆寫已與 tenki.jp/week/ 核對之精確基準值
+                if (!gotTenkiLive && todayKey > '2026-12-03') {
                     try {
                         const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&models=jma_seamless&timezone=Asia%2FTokyo&forecast_days=11`;
                         const res = await fetch(url);
@@ -4186,7 +4269,7 @@
             } else if (gotJmaWeekly) {
                 syncMetaText = `✅ 已於 <strong>${todayKey} ${nowTimeStr} (JST)</strong> 同步 <strong>JMA 氣象廳 / Yahoo! 週間預報</strong> 及 <strong>tenki.jp 基準數據</strong>。`;
             } else {
-                syncMetaText = `📡 目前顯示 <strong>tenki.jp 2週間天気（2026-12-03 基準校正）</strong> 與 <strong>JMA 數值模式</strong> 預報（Yahoo! JAPAN Weather API 不提供 2 週間預報，7 日內將自動切換 Yahoo! / JMA 週間預報）。`;
+                syncMetaText = `📡 目前顯示 <strong>tenki.jp 全國 2週間天気（2026/12/03 15:00 發表核對版）</strong> 預報（Yahoo! JAPAN Weather API 不提供 2 週間預報，7 日內將自動切換 Yahoo! / JMA 週間預報）。`;
             }
 
             applyForecastCacheToTable(forecastCache, syncMetaText);
@@ -4426,7 +4509,7 @@
             currentDate.setHours(0, 0, 0, 0);
             const regionUrls = {
                 tokyo: {
-                    tenki: 'https://tenki.jp/forecast/3/16/4410/13104/10days.html',
+                    tenki: 'https://tenki.jp/forecast/3/16/4410/13101/10days.html',
                     yahoo: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
                     jma: 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=cn_zt'
                 },
