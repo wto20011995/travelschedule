@@ -998,11 +998,22 @@
             cursor: grabbing;
         }
         .viewer-content img {
-            max-width: 100%;
+            max-width: 96vw;
+            max-height: calc(100vh - 140px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
             transition: transform 0.25s ease;
             transform-origin: center center;
             user-select: none;
             -webkit-user-drag: none;
+        }
+        .viewer-content img.fit-page {
+            width: 94vw;
+            height: calc(100vh - 140px);
+            max-width: 94vw;
+            max-height: calc(100vh - 140px);
+            object-fit: contain;
         }
         .viewer-content.is-dragging img {
             transition: none !important;
@@ -1111,6 +1122,56 @@
         .tax-preset-btn:hover {
             border-color: var(--apple-blue);
             color: var(--apple-blue);
+        }
+        .tax-cash-channel-wrap {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+        .tax-cash-channel-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tax-cash-channel-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tax-cash-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tax-cash-btn:hover {
+            border-color: var(--apple-blue);
+            color: var(--apple-blue);
+        }
+        .tax-cash-btn.active {
+            background: var(--apple-blue);
+            border-color: var(--apple-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 102, 204, 0.28);
+        }
+        .tax-cash-channel-note {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
         .tax-calc-results {
             display: grid;
@@ -2367,6 +2428,24 @@
                     </div>
                 </div>
 
+                <!-- Global Blue 4 大現金退稅管道額外手續費選擇 -->
+                <div class="tax-cash-channel-wrap">
+                    <div class="tax-cash-channel-title">
+                        <span>💴 5. 額外現金退稅手續費（可選 Global Blue 4 大現金退稅管道）</span>
+                        <span id="tax-calc-cash-badge" style="color:var(--apple-blue); font-weight:700;">目前：不領現 / 退信用卡 (¥0)</span>
+                    </div>
+                    <div class="tax-cash-channel-btns" id="tax-calc-cash-channels">
+                        <button type="button" class="tax-cash-btn active" data-channel="none" onclick="setTaxCalcCashChannel('none', this)">💳 不領現 / 退信用卡 (¥0)</button>
+                        <button type="button" class="tax-cash-btn" data-channel="airport" onclick="setTaxCalcCashChannel('airport', this)">✈️ 6大機場 Cash JAPAN (10%・¥100~¥500)</button>
+                        <button type="button" class="tax-cash-btn" data-channel="yodobashi" onclick="setTaxCalcCashChannel('yodobashi', this)">🏢 市區友都八喜 DTRO (5%・¥150~¥500)</button>
+                        <button type="button" class="tax-cash-btn" data-channel="laox" onclick="setTaxCalcCashChannel('laox', this)">🏬 東京 LAOX 銀座本店 (5%・¥150~¥500)</button>
+                        <button type="button" class="tax-cash-btn" data-channel="daimaru_shinsaibashi" onclick="setTaxCalcCashChannel('daimaru_shinsaibashi', this)">🛍️ 大丸心齋橋 9F (無額外現金費)</button>
+                    </div>
+                    <div class="tax-cash-channel-note" id="tax-calc-cash-note">
+                        未選擇現金退稅管道，僅計算上方店家免稅手續費（若為 Global Blue 退信用卡，強烈建議退至 JCB 卡避開匯差）。
+                    </div>
+                </div>
+
                 <div class="tax-calc-results">
                     <div class="tax-result-card">
                         <span class="tax-result-label">折後先付含稅額</span>
@@ -2503,6 +2582,7 @@
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>ヨドバシカメラ (Yodobashi 友都八喜)</strong><span class="trip-match-badge">行程</span></td><td>家電</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>11 間門市提供市區退現金（退稅額 5%，最低 ¥150／上限 ¥500）</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>東京車站一番街</strong><span class="trip-match-badge">行程</span></td><td>商場</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">2.3%</td><td>未稅價基準；建議退 JCB 卡</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong>ISSEY MIYAKE (三宅一生街邊店)</strong><span class="trip-match-badge">行程/清單</span></td><td>時裝</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-high">3.0%</td><td>建議退至 JCB 卡；登記免 CVV 與預授權</td></tr>
+                            <tr data-company="Global Blue" data-zero="false" data-trip="true"><td><strong><a href="https://www.taxfree.jp/zh-hk/tax-free-shops/kura-chika-by-porter/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">KURA CHIKA by PORTER</a></strong><span class="trip-match-badge">行程</span></td><td>服飾</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-mid">依分店確認</td><td>收錄於 Global Blue 官方店舖地圖；部分分店可能使用所在商場集中退稅櫃檯（<a href="https://www.taxfree.jp/zh-hk/tax-free-shops/kura-chika-by-porter/" target="_blank" style="color:var(--apple-blue);">查看 TaxFree.jp 指南</a>）</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="false"><td><strong>SUGI 藥局</strong></td><td>藥妝</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-mid">定額 ¥160</td><td>固定金額收費，買越多越划算</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="false"><td><strong>愛電王 EDION</strong></td><td>家電</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-mid">定額 ¥210</td><td>固定金額收費，買越多越划算</td></tr>
                             <tr data-company="Global Blue" data-zero="false" data-trip="false"><td><strong>SUNDRUG (部分分店如上野店)</strong></td><td>藥妝</td><td><span class="tax-company-tag gb">Global Blue</span></td><td class="tax-fee-mid">1.56%</td><td>部分分店僅提供 Global Blue QR 碼（其餘多數為 J-TaxRefund 0%）</td></tr>
@@ -2535,7 +2615,7 @@
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>Fancl</strong></td><td>美妝</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-high">3.5%</td><td>未稅價基準</td></tr>
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>指南針 (らしんばん / Lashinbang)</strong></td><td>動漫</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-high">定額約 ¥320</td><td>採定額制，消費額較低時佔比較高</td></tr>
                             <tr data-company="JPrefund" data-zero="false" data-trip="false"><td><strong>BOOKOFF / AOKI西服 / COSMOS藥妝 / AEON Mall</strong></td><td>綜合/藥妝</td><td><span class="tax-company-tag jpr">JPrefund</span></td><td class="tax-fee-mid">待確認</td><td>AEON Mall 各分店可能不同（疑為定額制）</td></tr>
-                            <tr data-company="Smaregi" data-zero="false" data-trip="true"><td><strong>SHIRO (札幌ステラプレイス店 / 渋谷PARCO店)</strong><span class="trip-match-badge">行程/清單</span></td><td>美妝</td><td><span class="tax-company-tag smaregi">Smaregi (スマレギ)</span></td><td class="tax-fee-high">退稅額 19.8%</td><td>旅客實測：不支援現金退稅，僅支援退卡片／線上方式（所有方式均收 19.8% 服務費）</td></tr>
+                            <tr data-company="Smaregi" data-zero="false" data-trip="true"><td><strong>SHIRO (札幌ステラプレイス店 / 渋谷PARCO店)</strong><span class="trip-match-badge">行程/清單</span></td><td>美妝</td><td><span class="tax-company-tag smaregi">Smaregi (スマレギ)</span></td><td class="tax-fee-high">退稅額 19.8%</td><td>旅客實測：不支援現金退稅，僅支援退卡片／線上方式（所有方式均收 19.8% 服務費；<a href="https://tax-refund.smaregi.jp/login" target="_blank" style="color:var(--apple-blue);">Smaregi 登入頁</a>）</td></tr>
                             <tr data-company="其他" data-zero="false" data-trip="false"><td><strong>AEON 夢樂城 / Animate</strong></td><td>商場/動漫</td><td><span class="tax-company-tag other">Planet / Ocean</span></td><td class="tax-fee-mid">1.5% / 2.1%</td><td>Animate 另收提領費 ¥180 起</td></tr>
                         </tbody>
                     </table>
@@ -2619,6 +2699,22 @@
                         <div class="tax-company-links">
                             <a class="tax-action-link" href="https://jprefund.jp/" target="_blank">🌐 退稅網頁</a>
                             <a class="tax-action-link" href="https://s-tar.net/" target="_blank">ℹ️ 公司官網</a>
+                        </div>
+                    </div>
+
+                    <div class="tax-company-card">
+                        <div class="tax-company-head">
+                            <span style="font-size:17px; font-weight:700;">5. Smaregi Tax Refund (スマレギ)</span>
+                            <span class="tax-pill-badge warn">僅退卡・無現金・19.8%</span>
+                        </div>
+                        <div class="tax-company-meta">
+                            • <strong>方式</strong>：純網頁登入辦理（支援多種線上／卡片退款方式）<br>
+                            • <strong>現金退稅</strong>：<strong>不支援現金退稅</strong>，只支援退卡片／線上方式<br>
+                            • <strong>手續費</strong>：不論選擇哪一種退款方式，皆收取<strong>退稅額 19.8%</strong> 服務費（約未稅價 1.98%）<br>
+                            • <strong>常見場域</strong>：<strong>SHIRO</strong>（札幌ステラプレイス店、渋谷PARCO店）
+                        </div>
+                        <div class="tax-company-links">
+                            <a class="tax-action-link" href="https://tax-refund.smaregi.jp/login" target="_blank">🌐 Smaregi Tax Refund 登入</a>
                         </div>
                     </div>
                 </div>
@@ -2856,10 +2952,46 @@
                         • <strong>JR 札幌 Stellar Place 內 SHIRO</strong>：採用 <strong>Smaregi Tax Refund（スマレギ）</strong>，<strong>不支援現金退稅，只支援退卡片</strong>。
                     </div>
                     <div class="tax-tip-card">
-                        <strong>🛍️ 旅客回報 ②：東京渋谷 PARCO SHIRO 店</strong>
-                        • <strong>渋谷 PARCO SHIRO 店（香氛香水）</strong>：同樣採用 <strong>Smaregi Tax Refund（スマレギ）</strong>。<br>
-                        • <strong>退款方式與費率</strong>：提供多種線上／卡片退款方式（<strong>沒有現金退稅</strong>），不論選擇哪一種退款方式，皆收取<strong>退稅額 19.8% 服務費</strong>（相當於未稅價約 1.98%，實退約 8.02%）。
+                        <strong>🛍️ 旅客回報 ②：東京渋谷 PARCO SHIRO 店（Smaregi Tax Refund）</strong>
+                        • <strong>渋谷 PARCO SHIRO 店（香氛香水）</strong>：採用 <strong>Smaregi Tax Refund（スマレギ）</strong>。<br>
+                        • <strong>退款方式與費率</strong>：有很多退款方式但<strong>沒有現金退稅（no 現金）</strong>，每一種退款方式皆收取<strong>退稅額 19.8% 服務費</strong>（相當於未稅價約 1.98%，實退約 8.02%）。<br>
+                        <div style="margin-top:8px;"><a class="tax-action-link" href="https://tax-refund.smaregi.jp/login" target="_blank">🔗 前往 Smaregi Tax Refund 登入頁</a></div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== 🎫 TRAVEL INFO & COUPONS PANEL =================== -->
+        <div id="view-12" class="view-panel">
+            <div class="store-group-container">
+                <div class="store-title">
+                    <span>🎟️ 日本藥妝店優惠卷（點擊圖片全螢幕放大）</span>
+                </div>
+                <div class="coupon-grid">
+                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/08/satsudora2627coupon-1170x2532.webp')">
+                        <img src="https://img.letsgojp.com/2026/08/satsudora2627coupon-1170x2532.webp" alt="札幌藥妝店優惠卷">
+                        <div class="coupon-card-title">札幌藥妝店 (Satsudora) 優惠卷</div>
+                    </div>
+                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/07/daikokucoupon202607-855x1300.webp')">
+                        <img src="https://img.letsgojp.com/2026/07/daikokucoupon202607-855x1300.webp" alt="大國藥妝優惠卷">
+                        <div class="coupon-card-title">大國藥妝 (Daikoku) 優惠卷</div>
+                    </div>
+                    <div class="coupon-card" onclick="openViewer('https://img.letsgojp.com/2026/10/20261028matsuki_2026couponwhiletaxfree-855x1300-1793154656.webp')">
+                        <img src="https://img.letsgojp.com/2026/10/20261028matsuki_2026couponwhiletaxfree-855x1300-1793154656.webp" alt="松本清優惠卷">
+                        <div class="coupon-card-title">松本清 (Matsumoto Kiyoshi) 優惠卷</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="store-group-container">
+                <div class="store-title">
+                    <span>🔗 實用旅行連結</span>
+                </div>
+                <div class="tax-company-links" style="gap: 12px;">
+                    <a class="tax-action-link" href="https://www.vjw.digital.go.jp/" target="_blank">🛂 Visit Japan Web (入境/海關免稅)</a>
+                    <a class="tax-action-link" href="https://povo.jp/" target="_blank">📶 Povo 2.0 官網</a>
+                    <a class="tax-action-link" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank">✈️ 新千歲機場官網</a>
+                    <a class="tax-action-link" href="https://www.jrhokkaido.co.jp/global/chinese/index.html" target="_blank">🚆 JR 北海道中文官網</a>
                 </div>
             </div>
         </div>
@@ -2964,41 +3096,84 @@
                         localStorage.setItem('packingListState', JSON.stringify(savedState));
                     } catch (e) {}
                 };
-                row.innerHTML = `<input type="checkbox" class="packing-checkbox" ${isChecked ? 'checked' : ''} tabindex="-1"><span class="packing-label">${idx + 1}. ${item}</span>`;
+
+                row.innerHTML = `
+                    <input type="checkbox" class="packing-checkbox" id="pack-${idx}" ${isChecked ? 'checked' : ''}>
+                    <span class="packing-label">${item}</span>
+                `;
                 container.appendChild(row);
             });
         }
 
-        // === 全域匯率與購物清單免稅計算狀態 ===
+        // === 即時匯率與購物清單全域狀態 ===
         let globalExchangeRate = 0.052;
         let isTaxFree = false;
 
         async function fetchLiveExchangeRate() {
-            const rateLabel = document.getElementById('exchange-rate-label');
-            const taxCalcRateLabel = document.getElementById('tax-calc-rate-label');
+            const labelEl = document.getElementById('exchange-rate-label');
+            const taxCalcRateEl = document.getElementById('tax-calc-rate-label');
             try {
                 const res = await fetch('https://open.er-api.com/v6/latest/JPY');
-                if (!res.ok) throw new Error('Exchange rate HTTP error');
+                if (!res.ok) throw new Error('FX fetch failed');
                 const data = await res.json();
                 if (data && data.rates && data.rates.HKD) {
                     globalExchangeRate = data.rates.HKD;
                     const ratePer100 = (globalExchangeRate * 100).toFixed(2);
-                    if (rateLabel) rateLabel.innerText = `即時匯率: ¥100 = HK$${ratePer100}`;
-                    if (taxCalcRateLabel) taxCalcRateLabel.innerText = `即時匯率: ¥100 = HK$${ratePer100}`;
+                    if (labelEl) labelEl.innerText = `即時匯率: ¥100 = HK$${ratePer100}`;
+                    if (taxCalcRateEl) taxCalcRateEl.innerText = `即時匯率: ¥100 = HK$${ratePer100}`;
                     calcWishlist();
                     calcTaxFreeGuide();
                     return;
                 }
-            } catch (e) {
-                // 若無法連線即時匯率則使用預設匯率
-            }
-            const fallbackPer100 = (globalExchangeRate * 100).toFixed(2);
-            if (rateLabel) rateLabel.innerText = `參考匯率: ¥100 = HK$${fallbackPer100}`;
-            if (taxCalcRateLabel) taxCalcRateLabel.innerText = `參考匯率: ¥100 = HK$${fallbackPer100}`;
+            } catch (e) {}
+            const fallbackRate = (globalExchangeRate * 100).toFixed(2);
+            if (labelEl) labelEl.innerText = `參考匯率: ¥100 = HK$${fallbackRate}`;
+            if (taxCalcRateEl) taxCalcRateEl.innerText = `參考匯率: ¥100 = HK$${fallbackRate}`;
         }
 
-        // === 免稅教學頁：日本免稅試算計算機 (支援 Cookie 自動記憶) ===
+        // === 免稅教學頁：日本免稅試算計算機 (支援 Cookie 自動記憶與 Global Blue 現金管道) ===
         const TAX_CALC_COOKIE_NAME = 'jpTaxCalcState';
+        let selectedCashChannel = 'none';
+
+        const CASH_CHANNEL_META = {
+            none: {
+                badge: '目前：不領現 / 退信用卡 (¥0)',
+                note: '未選擇現金退稅管道，僅計算上方店家免稅手續費（若為 Global Blue 退信用卡，強烈建議退至 JCB 卡避開匯差）。'
+            },
+            airport: {
+                badge: '目前：6大機場 Cash JAPAN (10%・¥100~¥500)',
+                note: '✈️ 機場 Cash JAPAN：按扣除店家費後之應退稅額收 10%（最低 ¥100、上限 ¥500），最終退稅額以 ¥50 取整（未滿 ¥25 捨去、¥25 以上進位）；新千歲機場國際線 3 樓可用。'
+            },
+            yodobashi: {
+                badge: '目前：市區友都八喜 DTRO (5%・¥150~¥500)',
+                note: '🏢 市區友都八喜 DTRO（含札幌店 2 樓）：按扣除店家費後之應退稅額收 5%（最低 ¥150、上限 ¥500），須綁定 VISA/Master 擔保，出境仍須過海關。'
+            },
+            laox: {
+                badge: '目前：東京 LAOX 銀座本店 3F (5%・¥150~¥500)',
+                note: '🏬 東京 LAOX 銀座本店 3 樓自助機：按扣除店家費後之應退稅額收 5%（最低 ¥150、上限 ¥500），可併退銀座周邊 Global Blue 合作店。'
+            },
+            daimaru_shinsaibashi: {
+                badge: '目前：大丸心齋橋 9F (無額外現金費)',
+                note: '🛍️ 大丸心齋橋店本館 9 樓：實測僅收原店家 2.3% 手續費，無額外現金手續費（限該店消費、須 VISA/Master 擔保，未過海關或退貨罰 15%）。'
+            }
+        };
+
+        function updateCashChannelUI(channel) {
+            selectedCashChannel = CASH_CHANNEL_META[channel] ? channel : 'none';
+            const btns = document.querySelectorAll('#tax-calc-cash-channels .tax-cash-btn');
+            btns.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-channel') === selectedCashChannel);
+            });
+            const badgeEl = document.getElementById('tax-calc-cash-badge');
+            const noteEl = document.getElementById('tax-calc-cash-note');
+            if (badgeEl) badgeEl.innerText = CASH_CHANNEL_META[selectedCashChannel].badge;
+            if (noteEl) noteEl.innerText = CASH_CHANNEL_META[selectedCashChannel].note;
+        }
+
+        function setTaxCalcCashChannel(channel, btnEl) {
+            updateCashChannelUI(channel);
+            calcTaxFreeGuide();
+        }
 
         function setTaxCalcCookie(name, value, days) {
             try {
@@ -3038,7 +3213,8 @@
                 voucher: document.getElementById('tax-calc-voucher')?.value || '0',
                 voucherMode: document.getElementById('tax-calc-voucher-mode')?.getAttribute('data-mode') || 'jpy',
                 feePre: document.getElementById('tax-calc-fee-pre')?.value || '0',
-                feeTax: document.getElementById('tax-calc-fee-tax')?.value || '0'
+                feeTax: document.getElementById('tax-calc-fee-tax')?.value || '0',
+                cashChannel: selectedCashChannel || 'none'
             };
             setTaxCalcCookie(TAX_CALC_COOKIE_NAME, JSON.stringify(state), 365);
         }
@@ -3072,6 +3248,7 @@
                         modeBtn.classList.remove('is-percent');
                     }
                 }
+                updateCashChannelUI(state.cashChannel || 'none');
             } catch (e) {}
         }
 
@@ -3093,6 +3270,7 @@
                 modeBtn.innerText = '¥';
                 modeBtn.classList.remove('is-percent');
             }
+            updateCashChannelUI('none');
             calcTaxFreeGuide();
         }
 
@@ -3126,34 +3304,61 @@
 
             const grossPrice = Math.max(0, parseFloat(priceEl.value) || 0);
             const taxRatePct = parseFloat(document.getElementById('tax-calc-rate')?.value) || 10;
-            const voucherRaw = String(document.getElementById('tax-calc-voucher')?.value || '').trim();
-            const voucherMode = document.getElementById('tax-calc-voucher-mode')?.getAttribute('data-mode') || 'jpy';
+            const voucherEl = document.getElementById('tax-calc-voucher');
+            const voucherModeBtn = document.getElementById('tax-calc-voucher-mode');
             const feePrePct = Math.max(0, parseFloat(document.getElementById('tax-calc-fee-pre')?.value) || 0);
             const feeOnTaxPct = Math.max(0, parseFloat(document.getElementById('tax-calc-fee-tax')?.value) || 0);
 
-            // 1. 先於免稅前扣除優惠劵（支援固定日圓金額或百分比折扣）
-            const isExplicitPercent = voucherRaw.endsWith('%');
-            const voucherNum = Math.max(0, parseFloat(voucherRaw.replace('%', '')) || 0);
+            // 1. 計算免稅前優惠劵 / 折扣
             let voucherDiscount = 0;
-            if (isExplicitPercent || voucherMode === 'percent') {
-                voucherDiscount = Math.round(grossPrice * (Math.min(100, voucherNum) / 100));
-            } else {
-                voucherDiscount = Math.min(grossPrice, Math.round(voucherNum));
+            if (voucherEl) {
+                const rawVal = String(voucherEl.value || '').trim();
+                const isExplicitPercent = rawVal.endsWith('%');
+                const mode = voucherModeBtn ? (voucherModeBtn.getAttribute('data-mode') || 'jpy') : 'jpy';
+                const numVal = Math.max(0, parseFloat(rawVal.replace('%', '')) || 0);
+                if (isExplicitPercent || mode === 'percent') {
+                    voucherDiscount = Math.round(grossPrice * (Math.min(100, numVal) / 100));
+                } else {
+                    voucherDiscount = Math.min(grossPrice, Math.round(numVal));
+                }
             }
 
-            const afterVoucherPrice = Math.max(0, grossPrice - voucherDiscount);
-
-            // 2. 計算免稅後所扣除的消費稅額（如 10% 含稅價中之稅額 = 折後含稅價 - 折後含稅價 / 1.1）
-            const taxFreeBase = afterVoucherPrice / (1 + taxRatePct / 100);
+            // 2. 折後含稅金額與原始免稅額
+            const afterVoucherPrice = Math.max(0, Math.round(grossPrice - voucherDiscount));
+            const taxDivisor = 1 + (taxRatePct / 100);
+            const taxFreeBase = afterVoucherPrice / taxDivisor;
             const rawTaxAmount = afterVoucherPrice - taxFreeBase;
 
-            // 3. 分別計算兩種基準的免稅手續費
+            // 3. 分別計算兩種基準的店家免稅手續費
             const feeFromPreTax = afterVoucherPrice * (feePrePct / 100);
             const feeFromTaxAmount = rawTaxAmount * (feeOnTaxPct / 100);
-            const totalFee = Math.round(feeFromPreTax + feeFromTaxAmount);
+            const storeFee = Math.round(feeFromPreTax + feeFromTaxAmount);
+            const refundBeforeCashFee = Math.max(0, Math.round(rawTaxAmount - storeFee));
 
-            // 4. 實際可獲退稅額與退稅後最終淨消費
-            const netRefundJpy = Math.max(0, Math.round(rawTaxAmount - totalFee));
+            // 4. 計算 Global Blue 4 大現金退稅管道額外手續費
+            let extraCashFee = 0;
+            let netRefundJpy = refundBeforeCashFee;
+
+            if (refundBeforeCashFee > 0) {
+                if (selectedCashChannel === 'airport') {
+                    // 6大機場 Cash JAPAN：應退稅額 10%，最低 ¥100、上限 ¥500，最終實退金額以 ¥50 取整
+                    const baseCashFee = Math.min(500, Math.max(100, Math.round(refundBeforeCashFee * 0.10)));
+                    const rawNetAfterCash = Math.max(0, refundBeforeCashFee - baseCashFee);
+                    netRefundJpy = Math.round(rawNetAfterCash / 50) * 50;
+                    extraCashFee = Math.max(0, refundBeforeCashFee - netRefundJpy);
+                } else if (selectedCashChannel === 'yodobashi' || selectedCashChannel === 'laox') {
+                    // 市區友都八喜 DTRO / 東京 LAOX 銀座本店：應退稅額 5%，最低 ¥150、上限 ¥500
+                    const baseCashFee = Math.min(500, Math.max(150, Math.round(refundBeforeCashFee * 0.05)));
+                    extraCashFee = Math.min(refundBeforeCashFee, baseCashFee);
+                    netRefundJpy = Math.max(0, refundBeforeCashFee - extraCashFee);
+                } else if (selectedCashChannel === 'daimaru_shinsaibashi') {
+                    // 大丸心齋橋本館 9F：無額外現金手續費
+                    extraCashFee = 0;
+                    netRefundJpy = refundBeforeCashFee;
+                }
+            }
+
+            const totalFee = storeFee + extraCashFee;
             const finalCostJpy = Math.max(0, Math.round(afterVoucherPrice - netRefundJpy));
             const effectiveRate = afterVoucherPrice > 0 ? ((netRefundJpy / afterVoucherPrice) * 100).toFixed(2) : '0.00';
 
@@ -3169,7 +3374,9 @@
 
             document.getElementById('res-fee-jpy').innerText = `¥${totalFee.toLocaleString()}`;
             document.getElementById('res-fee-hkd').innerText = `約 HK$${totalFeeHkd}`;
-            document.getElementById('res-fee-sub').innerText = `原${taxRatePct}%稅額: ¥${Math.round(rawTaxAmount).toLocaleString()}`;
+            document.getElementById('res-fee-sub').innerText = (selectedCashChannel !== 'none' && selectedCashChannel !== 'daimaru_shinsaibashi')
+                ? `店家費 ¥${storeFee.toLocaleString()} ＋ 現金費 ¥${extraCashFee.toLocaleString()}`
+                : `原${taxRatePct}%稅額: ¥${Math.round(rawTaxAmount).toLocaleString()}`;
 
             document.getElementById('res-refund-jpy').innerText = `¥${netRefundJpy.toLocaleString()}`;
             document.getElementById('res-refund-hkd').innerText = `約 HK$${netRefundHkd}`;
@@ -3592,11 +3799,14 @@
         let isDraggingViewer = false;
         let startDragX = 0;
         let startDragY = 0;
-
-        function openViewer(src) {
+        function openViewer(src, fitToPage = true) {
             const viewer = document.getElementById('couponViewer');
-            if (typeof src === 'string') {
-                document.getElementById('viewerImage').src = src;
+            const img = document.getElementById('viewerImage');
+            if (typeof src === 'string' && img) {
+                img.src = src;
+            }
+            if (img) {
+                img.classList.toggle('fit-page', !!fitToPage);
             }
             viewer.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -3900,15 +4110,19 @@
                 sep2.style.display = 'inline';
                 linkNhk.style.display = 'inline';
             }
-            // 階段 2：距離行程一個月前至七日前 (8日 ~ 30日) -> 切換為 tenki.jp 「2週間天気」
+            // 階段 2：距離行程一個月前至七日前 (8日 ~ 30日) -> 由於 Yahoo! JAPAN Weather API 不提供 2 週間預報，繼續使用 tenki.jp 「2週間天気」
             else if (remainingDays > 7 && remainingDays <= 30) {
-                sourceBadge.innerText = "中期預報模式 (一個月前~7日前: tenki.jp 2週間天気)";
+                sourceBadge.innerText = "中期預報模式 (tenki.jp 2週間天気・Yahoo API 無2週預報)";
                 linkTenki.style.display = 'inline';
+                sep3.style.display = 'inline';
+                linkYahoo.style.display = 'inline';
             }
             // 階段 3：距離行程七日前起 (<= 7日) -> 切換為 Yahoo! JAPAN 天氣
             else {
                 sourceBadge.innerText = "近期精確模式 (≤7日: Yahoo! JAPAN 天氣)";
                 linkYahoo.style.display = 'inline';
+                sep4.style.display = 'inline';
+                linkTenki.style.display = 'inline';
             }
 
             // 同步更新天氣預報表格每一列之資料來源標籤與即時預報數據
@@ -3951,11 +4165,76 @@
 
                 if (dayDiff <= 7) {
                     tagEl.innerHTML = `<a href="${urls.yahoo}" target="_blank" style="color:inherit; text-decoration:none;">Yahoo! 天氣</a>`;
+                } else if (dayDiff <= 14) {
+                    tagEl.innerHTML = `<a href="${urls.tenki}" target="_blank" style="color:inherit; text-decoration:none;">tenki.jp 2週間</a>`;
                 } else if (dayDiff <= 30) {
                     tagEl.innerHTML = `<a href="${urls.tenki}" target="_blank" style="color:inherit; text-decoration:none;">tenki.jp</a>`;
                 } else {
                     tagEl.innerHTML = `<a href="${urls.jma}" target="_blank" style="color:inherit; text-decoration:none;">JMA 統計</a>`;
                 }
+            });
+        }
+
+        // === 2 週間即時預報資料引擎 (Open-Meteo JMA 模式，自動更新未來 14~16 日內行程天氣) ===
+        function mapWmoWeatherCode(code) {
+            if (code === 0) return '☀️ 晴朗';
+            if (code === 1 || code === 2) return '⛅ 晴時多雲';
+            if (code === 3) return '☁️ 陰天多雲';
+            if (code === 45 || code === 48) return '🌫️ 有霧';
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️ 有雨';
+            if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️ 降雪';
+            if (code >= 95) return '⛈️ 雷雨/陣風';
+            return '⛅ 多雲';
+        }
+
+        async function fetchTwoWeekForecast() {
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
+            if (!rows.length) return;
+
+            const regionCoords = {
+                tokyo: { lat: 35.6895, lon: 139.6917 },
+                sapporo: { lat: 43.0618, lon: 141.3545 },
+                toyako: { lat: 42.5640, lon: 140.8240 },
+                asahikawa: { lat: 43.7706, lon: 142.3650 }
+            };
+
+            const forecastCache = {};
+            const regionKeys = Object.keys(regionCoords);
+
+            await Promise.all(regionKeys.map(async (key) => {
+                const { lat, lon } = regionCoords[key];
+                try {
+                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+                    const res = await fetch(url);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data && data.daily && Array.isArray(data.daily.time)) {
+                        const byDate = {};
+                        data.daily.time.forEach((d, idx) => {
+                            byDate[d] = {
+                                code: data.daily.weather_code[idx],
+                                max: Math.round(data.daily.temperature_2m_max[idx]),
+                                min: Math.round(data.daily.temperature_2m_min[idx]),
+                                rain: data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[idx] : null
+                            };
+                        });
+                        forecastCache[key] = byDate;
+                    }
+                } catch (e) {}
+            }));
+
+            rows.forEach(row => {
+                const dateStr = row.getAttribute('data-date');
+                const regionKey = row.getAttribute('data-region');
+                const dayData = forecastCache[regionKey] && forecastCache[regionKey][dateStr];
+                if (!dayData) return;
+
+                const condEl = row.querySelector('.wf-cond');
+                const tempEl = row.querySelector('.wf-temp');
+                const rainText = (dayData.rain !== null && dayData.rain !== undefined) ? ` / 降水 ${dayData.rain}%` : '';
+
+                if (condEl) condEl.innerText = `${mapWmoWeatherCode(dayData.code)}${rainText}`;
+                if (tempEl) tempEl.innerText = `${dayData.min}°C - ${dayData.max}°C`;
             });
         }
 
@@ -3988,6 +4267,7 @@
                 fetchLiveWeather();
                 setInterval(fetchLiveWeather, 60000);
             } catch(e) {}
+            try { fetchTwoWeekForecast(); } catch(e) {}
             try { calcWishlist(); } catch(e) {}
             try {
                 loadTaxCalcState();
