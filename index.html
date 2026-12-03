@@ -1841,28 +1841,34 @@
                         <img style="max-height:50px; object-fit:contain;" src="https://ds.data.jma.go.jp/wmc/images/jma_logo.svg" alt="JMA">
                         <h3 style="font-weight:600; font-size: clamp(16px, 4vw, 20px); margin: 0;">東京・北海道（札幌/洞爺湖/旭川）氣象觀測與預報矩陣</h3>
                     </div>
-                    <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">遠期統計模式 (JMA 歷史大數據)</div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">中期預報模式 (tenki.jp 2週間天気)</div>
+                        <button type="button" id="weather-refresh-btn" class="tax-preset-btn" onclick="fetchTwoWeekForecast(true)" style="font-size:12px; padding:4px 10px;">🔄 立即同步最新預報</button>
+                    </div>
+                </div>
+                <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.5;">
+                    📡 預報資料每日自動於 <strong>tenki.jp（2週間天気）</strong> 與 <strong>Yahoo! JAPAN 天氣 / JMA 氣象廳（7日內）</strong> 同步更新（Yahoo! JAPAN Weather API 僅提供 60 分鐘降雨強度、不提供 2 週間預報 API，故 8～14 日維持以 tenki.jp 為主）。
                 </div>
                 <table class="weather-table">
                     <thead><tr><th>日期 / 地區</th><th>預報配置形態</th><th>基準溫度區間</th><th>資料來源 / 氣象活動指南</th></tr></thead>
                     <tbody id="weather-forecast-tbody">
-                        <tr data-date="2026-12-12" data-region="tokyo"><td>12月12日 (土) 東京</td><td class="wf-cond">☀️ 晴時多雲 / 乾冷舒適</td><td class="wf-temp">5°C - 13°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>首日抵達東京銀座與東京站，早晚溫差大，室內暖氣充足建議洋蔥式穿搭</td></tr>
-                        <tr data-date="2026-12-13" data-region="tokyo"><td>12月13日 (日) 東京</td><td class="wf-cond">☀️ 冬日晴朗 / 乾燥微風</td><td class="wf-temp">4°C - 12°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>原宿、中目黑、澀谷與六本木戶外步行多，夜間觀賞欅坂燈飾注意防風保暖</td></tr>
-                        <tr data-date="2026-12-14" data-region="sapporo"><td>12月14日 (月) 東京 ➔ 札幌</td><td class="wf-cond">☀️ 東京晴 ➔ 🌨️ 札幌有雪</td><td class="wf-temp">-4°C - 12°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>下午飛往北海道溫差極大，抵達新千歲與薄野前請備妥防寒羽絨與防滑鞋</td></tr>
-                        <tr data-date="2026-12-15" data-region="toyako"><td>12月15日 (火) 札幌 / 洞爺湖</td><td class="wf-cond">🌨️ 陰時有雪 / 湖畔風大</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>前往洞爺湖乃之風溫泉區，戶外及湖畔體感溫度低，外出注意路面結冰防滑</td></tr>
-                        <tr data-date="2026-12-16" data-region="asahikawa"><td>12月16日 (水) 洞爺湖 / 札幌 / 旭川</td><td class="wf-cond">❄️ 持續降雪 / 道北嚴寒</td><td class="wf-temp">-8°C - -2°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>移動至道北旭川氣溫明顯下降，平和通買物公園步行請配戴保暖手套、毛帽與圍巾</td></tr>
-                        <tr data-date="2026-12-17" data-region="asahikawa"><td>12月17日 (木) 旭川 / 札幌</td><td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫</td><td class="wf-temp">-7°C - -1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>旭山動物園戶外停留時間長且積雪深，務必穿戴完整防寒防水裝備與暖暖包</td></tr>
-                        <tr data-date="2026-12-18" data-region="sapporo"><td>12月18日 (金) 札幌</td><td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>早上前往頭大佛郊區風雪較大，下午狸小路與地下街室內外溫差大，注意穿脫調節</td></tr>
-                        <tr data-date="2026-12-19" data-region="sapporo"><td>12月19日 (土) 札幌</td><td class="wf-cond">⛅ 多雲偶雪 / 寒冷</td><td class="wf-temp">-4°C - 2°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">JMA 統計</span>離境搭機日，冬季北海道偶有風雪，建議預留充裕時間搭乘JR前往新千歲機場</td></tr>
+                        <tr data-date="2026-12-12" data-region="tokyo"><td>12月12日 (土) 東京</td><td class="wf-cond">🌧️ 曇のち雨 / 降水 70%</td><td class="wf-temp">6°C - 9°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>首日抵達東京銀座與東京站，傍晚起轉雨且體感偏涼，請備妥縮骨遮與防風外套</td></tr>
+                        <tr data-date="2026-12-13" data-region="tokyo"><td>12月13日 (日) 東京</td><td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td><td class="wf-temp">4°C - 12°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>原宿、中目黑、澀谷與六本木戶外步行多，日間轉晴但夜間觀賞欅坂燈飾注意防風保暖</td></tr>
+                        <tr data-date="2026-12-14" data-region="sapporo"><td>12月14日 (月) 東京 ➔ 札幌</td><td class="wf-cond">☁️ 曇（東京曇一時雨） / 降水 40%</td><td class="wf-temp">-6°C - 0°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>東京（6°C–12°C）飛往札幌（-6°C–0°C）溫差極大，抵達新千歲與薄野前請備妥羽絨與雪鞋</td></tr>
+                        <tr data-date="2026-12-15" data-region="toyako"><td>12月15日 (火) 札幌 / 洞爺湖</td><td class="wf-cond">☀️ 晴 / 降水 20%</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>前往洞爺湖乃之風溫泉區，日間天晴但湖畔風大氣溫低於零度，外出注意路面結冰防滑</td></tr>
+                        <tr data-date="2026-12-16" data-region="asahikawa"><td>12月16日 (水) 洞爺湖 / 札幌 / 旭川</td><td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td><td class="wf-temp">-13°C - -3°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>移動至道北旭川低溫達 -13°C，平和通買物公園步行務必配戴保暖手套、毛帽與頸巾</td></tr>
+                        <tr data-date="2026-12-17" data-region="asahikawa"><td>12月17日 (木) 旭川 / 札幌</td><td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫（待進入2週間）</td><td class="wf-temp">-10°C - -2°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>旭山動物園戶外停留時間長且積雪深，務必穿戴完整防寒防水裝備與暖暖包</td></tr>
+                        <tr data-date="2026-12-18" data-region="sapporo"><td>12月18日 (金) 札幌</td><td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒（待進入2週間）</td><td class="wf-temp">-6°C - 0°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>早上前往頭大佛郊區風雪較大，下午狸小路與地下街室內外溫差大，注意穿脫調節</td></tr>
+                        <tr data-date="2026-12-19" data-region="sapporo"><td>12月19日 (土) 札幌</td><td class="wf-cond">⛅ 多雲偶雪 / 寒冷（待進入2週間）</td><td class="wf-temp">-5°C - 1°C</td><td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>離境搭機日，冬季北海道偶有風雪，建議預留充裕時間搭乘JR前往新千歲機場</td></tr>
                     </tbody>
                 </table>
                 <div id="weather-source-links" style="margin-top: 24px; font-size:15px; color:var(--text-secondary); text-align:center; line-height:1.6;">
                     官方氣象觀測與即時數據源：<br>
                     <a id="link-jma" href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=cn_zt" target="_blank" style="color:var(--apple-blue); text-decoration:none;">日本氣象廳 (JMA)</a><span id="sep-1"> | </span>
                     <a id="link-jnto" href="https://www.japan.travel/hk/weather/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">JNTO 國家旅遊局</a><span id="sep-2"> | </span>
-                    <a id="link-tenki" href="https://tenki.jp/forecast/3/16/4410/13104/10days.html" target="_blank" style="color:var(--apple-blue); text-decoration:none;">tenki.jp (東京/北海道 2週間天気)</a><span id="sep-3"> | </span>
+                    <a id="link-tenki" href="https://tenki.jp/week/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">tenki.jp (全國 2週間天気)</a><span id="sep-3"> | </span>
                     <a id="link-tsuku" href="https://weather.tsukumijima.net/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">Tsukumijima API</a><br id="br-1">
-                    <a id="link-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank" style="color:var(--apple-blue); text-decoration:none;">Yahoo! JAPAN 天氣 (東京/北海道)</a><span id="sep-4"> | </span>
+                    <a id="link-yahoo" href="https://weather.yahoo.co.jp/weather/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">Yahoo! JAPAN 天氣 (東京/北海道)</a><span id="sep-4"> | </span>
                     <a id="link-nhk" href="https://news.web.nhk/kishou-saigai/weather/" target="_blank" style="color:var(--apple-blue); text-decoration:none;">NHK 氣象與災害</a>
                 </div>
             </div>
@@ -2087,7 +2093,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="77000" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/hp63jf248?variant=48108065259738" target="_blank">HOMME PLISSÉ ISSEY MIYAKE BLEND OF LIGHTS (Blue, Size 2)</a></h4>
-                            <p>商品番號：HP63JF248（Blue, Size 2）。直線與平行雙向漸層條紋長褲，猶如兩條長褲一體化的立體剪裁，外側重疊褲管亦可穿搭，隨觀看角度展現豐富光影變化。</p>
+                            <p>商品番號：HP63JF248（Blue, Size 2）。<br>長褲的特色在於條紋圖案在直線和平行兩個方向上呈現漸變效果。採用兩條褲管融為一體的廓形，外側疊加的褲管部分亦可穿著。隨著觀看角度或視角的變化，條紋圖案會呈現不同的視覺效果。兩側分別設有口袋，腰部設有抽繩。前門襟為羈扣款式。本商品每一件的圖案各不相同。敬請周知。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥77,000（税込）</span>
                                 <div class="qty-control">
@@ -2109,7 +2115,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="29700" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/hp63jk113" target="_blank">HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER(Black, Size 2)</a></h4>
-                            <p>商品番號：HP63JK113（Black, Size 2）。11月季節限定色調皺褶上衣，具備聚酯纖維特有的速乾性、輕盈便攜與舒適穿著感。</p>
+                            <p>商品番號：HP63JK113（Black, Size 2）。<br>半高領長袖上衣採用清澈空氣中灑落的柔和光線為靈感的配色。布料具有聚酯纖維特有的速乾性，同時輕盈易攜，穿著輕盈舒適。既適合單穿，也易於與其他單品搭配，方便疊穿。兩側均設有開衩。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥29,700（税込）</span>
                                 <div class="qty-control">
@@ -2131,7 +2137,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="46200" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/hp63jf217" target="_blank">HOMME PLISSÉ ISSEY MIYAKE SLANT CARGO (Shadow Navy, Size 2)</a></h4>
-                            <p>商品番號：HP63JF217（Shadow Navy, Size 2）。結合斜向剪裁口袋設計的工裝風格皺褶長褲，兼具俐落立體輪廓與機能美感。</p>
+                            <p>商品番號：HP63JF217（Shadow Navy, Size 2）。<br>直筒長褲以光線折射為靈感的翻蓋口袋設計為特色。有別於常規翻蓋口袋的製作方式，將褶襉設計成翻蓋的形式，兼具輕盈感與優美的褶襉線條。兩側設有口袋，腰部配有抽繩。採用前開立扣設計。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥46,200（税込）</span>
                                 <div class="qty-control">
@@ -2153,7 +2159,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="48400" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/hp63jf124?variant=69083745485018" target="_blank">HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : DECEMBER (Black, Size 2)</a></h4>
-                            <p>商品番號：HP63JF124（Black, Size 2）。12月季節限定色調皺褶長褲。</p>
+                            <p>商品番號：HP63JF124（Black, Size 2）。<br>中縫線長褲採用細膩而有層次感的深邃配色。布料具有聚酯纖維特有的速乾性，同時輕盈易攜，穿著輕盈舒適。簡約的設計更凸顯了色彩的層次感與輪廓之美。兩側設有口袋，腰部配有抽繩。採用前開立扣設計。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥48,400（税込）</span>
                                 <div class="qty-control">
@@ -2175,7 +2181,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="55000" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/hp63jf207?" target="_blank">HOMME PLISSÉ ISSEY MIYAKE FADING (Darkness Brown, Size 2)</a></h4>
-                            <p>商品番號：HP63JF207（Darkness Brown, Size 2）。漸層色調皺褶長褲。</p>
+                            <p>商品番號：HP63JF207（Darkness Brown, Size 2）。<br>長褲透過服裝設計表現光照區域與隱於陰影中的區域之間的對比。受光部分的服裝細節清晰浮現，而光線無法觸及的部分則彷彿逐漸融入一整片布料之中，呈現出不對稱的設計。兩側均設有口袋。採用前開立扣設計。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥55,000（税込）</span>
                                 <div class="qty-control">
@@ -2197,7 +2203,7 @@
                         <input type="checkbox" class="item-checkbox" data-price="104500" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
                             <h4><a href="https://www.isseymiyake.com/products/la63ff332?" target="_blank">IM MEN SELVEDGE WOOL(Black, Size 2)</a></h4>
-                            <p>商品番號：LA63FF332（Black, Size 2）。IM MEN 赤耳羊毛長褲。</p>
+                            <p>商品番號：LA63FF332（Black, Size 2）。<br>長褲採用來自日本著名毛織物產地尾州的羊毛布料，布邊處織有「IM MEN」字樣。其設計以可折疊成正方形的結構為基礎，穿著時會自然形成富有流動感的褶皺與垂墜效果。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥104,500（税込）</span>
                                 <div class="qty-control">
@@ -2940,21 +2946,26 @@
             <!-- 6. 旅客最新實測回報（北海道札幌・東京澀谷重點分店） -->
             <div class="store-group-container">
                 <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
-                    <span>🗣️ 旅客最新退稅實測回報（札幌・渋谷重點分店更正）</span>
+                    <span>🗣️ 旅客最新退稅實測回報（札幌・渋谷重點分店）</span>
                     <span class="tax-pill-badge">行程高度相關</span>
                 </div>
                 <div class="tax-tips-grid">
                     <div class="tax-tip-card">
-                        <strong>❄️ 旅客回報 ①：北海道札幌（大丸札幌 / Stellar Place）</strong>
-                        • <strong>大丸札幌店（更正！）</strong>：採用 <strong>Global Blue</strong>，實測<strong>未收取退稅手續費 (0%)</strong>（仍建議退至 JCB 卡避免匯差）。<br>
-                        • <strong>JR 札幌 Stellar Place 內 PLAZA</strong>：採用 <strong>Global Blue</strong>。<br>
-                        • <strong>JR 札幌 Stellar Place 內 BEAMS</strong>：採用 <strong>J-TaxRefund</strong>。<br>
-                        • <strong>JR 札幌 Stellar Place 內 SHIRO</strong>：採用 <strong>Smaregi Tax Refund（スマレギ）</strong>，<strong>不支援現金退稅，只支援退卡片</strong>。
+                        <strong>❄️ 北海道札幌（大丸札幌・JR 札幌 Stellar Place）</strong>
+                        <ul class="tax-store-card-list" style="margin-top:6px;">
+                            <li style="margin-bottom:6px;">• <strong>大丸札幌店</strong><br>系統：Global Blue｜手續費：0%（免手續費）<br><span style="font-size:13px; color:var(--text-secondary);">備註：仍建議退至 JCB 卡避免匯率差損</span></li>
+                            <li style="margin-bottom:6px;">• <strong>Stellar Place — PLAZA</strong><br>系統：Global Blue</li>
+                            <li style="margin-bottom:6px;">• <strong>Stellar Place — BEAMS</strong><br>系統：J-TaxRefund</li>
+                            <li>• <strong>Stellar Place — SHIRO</strong><br>系統：Smaregi Tax Refund（スマレギ）<br>退款方式：不支援現金，僅支援退回卡片</li>
+                        </ul>
                     </div>
                     <div class="tax-tip-card">
-                        <strong>🛍️ 旅客回報 ②：東京渋谷 PARCO SHIRO 店（Smaregi Tax Refund）</strong>
-                        • <strong>渋谷 PARCO SHIRO 店（香氛香水）</strong>：採用 <strong>Smaregi Tax Refund（スマレギ）</strong>。<br>
-                        • <strong>退款方式與費率</strong>：有很多退款方式但<strong>沒有現金退稅（no 現金）</strong>，每一種退款方式皆收取<strong>退稅額 19.8% 服務費</strong>（相當於未稅價約 1.98%，實退約 8.02%）。<br>
+                        <strong>🛍️ 東京渋谷 PARCO（SHIRO 香氛專門店）</strong>
+                        <ul class="tax-store-card-list" style="margin-top:6px;">
+                            <li style="margin-bottom:6px;">• <strong>退稅系統</strong>：Smaregi Tax Refund（スマレギ）</li>
+                            <li style="margin-bottom:6px;">• <strong>退款方式</strong>：支援多種線上與卡片退款，不設現金退稅</li>
+                            <li style="margin-bottom:8px;">• <strong>手續費率</strong>：不論選擇任何方式，一律收取退稅額 19.8% 服務費（約未稅價 1.98%，實退約 8.02%）</li>
+                        </ul>
                         <div style="margin-top:8px;"><a class="tax-action-link" href="https://tax-refund.smaregi.jp/login" target="_blank">🔗 前往 Smaregi Tax Refund 登入頁</a></div>
                     </div>
                 </div>
@@ -3840,72 +3851,357 @@
         // === 終極即時天氣引擎 (依日本時間自動切換：東京 -> 札幌薄野 -> 洞爺湖 -> 旭川 -> 札幌薄野) ===
         function getActiveWeatherRegion() {
             const now = new Date();
-            // 日本標準時間 (JST, UTC+9) 切換時間點
-            const tSapporo1 = new Date('2026-12-14T15:00:00+09:00');
-            const tToyako   = new Date('2026-12-15T13:30:00+09:00');
-            const tAsahikawa= new Date('2026-12-16T10:00:00+09:00');
-            const tSapporo2 = new Date('2026-12-17T15:00:00+09:00');
+            // 日本標準時間 (JST, UTC+9) 切換時間點：14/12/2026 14:00 起自動切換為札幌即時天氣
+            const tSapporo1  = new Date('2026-12-14T14:00:00+09:00');
+            const tToyako    = new Date('2026-12-15T13:30:00+09:00');
+            const tAsahikawa = new Date('2026-12-16T10:00:00+09:00');
+            const tSapporo2  = new Date('2026-12-17T15:00:00+09:00');
 
             if (now >= tSapporo2) {
                 return {
                     name: '札幌薄野',
-                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
                     amedasId: '14163',
                     tsukuCityId: '016010',
+                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
                     defaultEmoji: '❄️',
-                    defaultTemp: '0',
-                    defaultMax: '2',
-                    defaultMin: '-4',
-                    defaultRain: '40'
+                    defaultTemp: -2,
+                    defaultMax: 0,
+                    defaultMin: -6,
+                    defaultRain: 40
                 };
             } else if (now >= tAsahikawa) {
                 return {
                     name: '旭川',
-                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1200.html',
                     amedasId: '12442',
                     tsukuCityId: '012010',
+                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1200.html',
                     defaultEmoji: '❄️',
-                    defaultTemp: '-4',
-                    defaultMax: '-2',
-                    defaultMin: '-8',
-                    defaultRain: '60'
+                    defaultTemp: -6,
+                    defaultMax: -3,
+                    defaultMin: -13,
+                    defaultRain: 30
                 };
             } else if (now >= tToyako) {
                 return {
                     name: '洞爺湖',
+                    amedasId: '21291',
+                    tsukuCityId: '015010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/2100/1584.html',
-                    amedasId: '21261',
-                    tsukuCityId: '015020',
-                    defaultEmoji: '🌨️',
-                    defaultTemp: '-1',
-                    defaultMax: '1',
-                    defaultMin: '-5',
-                    defaultRain: '50'
+                    defaultEmoji: '❄️',
+                    defaultTemp: -1,
+                    defaultMax: 1,
+                    defaultMin: -5,
+                    defaultRain: 30
                 };
             } else if (now >= tSapporo1) {
                 return {
                     name: '札幌薄野',
-                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
                     amedasId: '14163',
                     tsukuCityId: '016010',
+                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
                     defaultEmoji: '❄️',
-                    defaultTemp: '0',
-                    defaultMax: '2',
-                    defaultMin: '-4',
-                    defaultRain: '40'
+                    defaultTemp: -2,
+                    defaultMax: 0,
+                    defaultMin: -6,
+                    defaultRain: 40
                 };
             } else {
                 return {
                     name: '東京',
-                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
                     amedasId: '44132',
                     tsukuCityId: '130010',
-                    defaultEmoji: '☀️',
-                    defaultTemp: '12',
-                    defaultMax: '13',
-                    defaultMin: '5',
-                    defaultRain: '10'
+                    yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
+                    defaultEmoji: '⛅',
+                    defaultTemp: 11,
+                    defaultMax: 13,
+                    defaultMin: 6,
+                    defaultRain: 20
                 };
+            }
+        }
+
+        // === 每日自動同步預報引擎：優先直接讀取 tenki.jp（2週間天気）及 Yahoo! 天氣 / JMA 氣象廳（7日內），失敗時降級至 JMA 數值模式 ===
+        function mapWmoWeatherCode(code) {
+            if (code === 0) return '☀️ 晴朗';
+            if (code === 1 || code === 2) return '⛅ 晴時多雲';
+            if (code === 3) return '☁️ 陰天多雲';
+            if (code === 45 || code === 48) return '🌫️ 有霧';
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️ 有雨';
+            if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return '❄️ 降雪';
+            if (code >= 95) return '⛈️ 雷雨/陣風';
+            return '⛅ 多雲';
+        }
+
+        function addWeatherEmoji(jpText) {
+            if (!jpText) return '⛅ 多雲';
+            if (jpText.includes('雪')) return `❄️ ${jpText}`;
+            if (jpText.includes('雷')) return `⛈️ ${jpText}`;
+            if (jpText.includes('雨')) return `🌧️ ${jpText}`;
+            if (jpText.includes('晴') && jpText.includes('曇')) return `⛅ ${jpText}`;
+            if (jpText.includes('晴')) return `☀️ ${jpText}`;
+            if (jpText.includes('曇')) return `☁️ ${jpText}`;
+            return `⛅ ${jpText}`;
+        }
+
+        function getTodayJstKey() {
+            try {
+                return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
+            } catch (e) {
+                return new Date().toISOString().slice(0, 10);
+            }
+        }
+
+        async function fetchHtmlViaProxy(targetUrl) {
+            const proxies = [
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+            ];
+            for (const proxyUrl of proxies) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 6500);
+                    const res = await fetch(proxyUrl, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (res.ok) {
+                        const text = await res.text();
+                        if (text && text.length > 500) return text;
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        // 解析 tenki.jp 2週間天気 網頁資料 (涵蓋 1～14 日)
+        function parseTenki10DaysHtml(htmlText) {
+            const result = {};
+            try {
+                const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+                const rows = doc.querySelectorAll('table.forecast-point-10days tr, .forecast-days-wrap table tr, tr');
+                rows.forEach(tr => {
+                    const text = tr.textContent.replace(/\s+/g, ' ').trim();
+                    const dayMatch = text.match(/(\d{1,2})日\([月火水木金土日]\)/);
+                    if (!dayMatch) return;
+                    const dayNum = parseInt(dayMatch[1], 10);
+                    if (dayNum < 12 || dayNum > 19) return;
+                    const dateStr = `2026-12-${String(dayNum).padStart(2, '0')}`;
+
+                    // 解析天氣文字、最高/最低溫、降水機率
+                    const highEl = tr.querySelector('.high-temp, .temp-high, .high');
+                    const lowEl = tr.querySelector('.low-temp, .temp-low, .low');
+                    const probEl = tr.querySelector('.prob-precip, .precip');
+                    const telopEl = tr.querySelector('.forecast-telop, .weather-telop, img[alt]');
+
+                    let maxT = highEl ? parseInt(highEl.textContent, 10) : NaN;
+                    let minT = lowEl ? parseInt(lowEl.textContent, 10) : NaN;
+                    let rain = probEl ? parseInt(probEl.textContent, 10) : NaN;
+                    let telop = telopEl ? (telopEl.getAttribute('alt') || telopEl.textContent || '').trim() : '';
+
+                    if (!isNaN(maxT) && !isNaN(minT)) {
+                        result[dateStr] = {
+                            cond: addWeatherEmoji(telop || '曇'),
+                            min: minT,
+                            max: maxT,
+                            rain: isNaN(rain) ? null : rain,
+                            source: 'tenki.jp 2週間'
+                        };
+                    }
+                });
+            } catch (e) {}
+            return result;
+        }
+
+        // 讀取日本氣象廳官方 7 日週間預報 JSON (Yahoo! JAPAN 天氣週間預報之上游官方來源，原生支援 CORS)
+        async function fetchJmaWeeklyForecast(jmaOfficeCode, targetAreaNamePattern) {
+            const result = {};
+            try {
+                const res = await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${jmaOfficeCode}.json`);
+                if (!res.ok) return result;
+                const data = await res.json();
+                const weekly = data && data[1];
+                if (!weekly || !weekly.timeSeries) return result;
+
+                const weatherSeries = weekly.timeSeries[0];
+                const tempSeries = weekly.timeSeries[1];
+                const dates = (weatherSeries.timeDefines || []).map(d => d.slice(0, 10));
+                const areaWeather = weatherSeries.areas.find(a => targetAreaNamePattern.test(a.area.name)) || weatherSeries.areas[0];
+                const areaTemp = tempSeries && (tempSeries.areas.find(a => targetAreaNamePattern.test(a.area.name)) || tempSeries.areas[0]);
+
+                dates.forEach((dateStr, idx) => {
+                    if (!dateStr.startsWith('2026-12-')) return;
+                    const minStr = areaTemp && areaTemp.tempsMin ? areaTemp.tempsMin[idx] : '';
+                    const maxStr = areaTemp && areaTemp.tempsMax ? areaTemp.tempsMax[idx] : '';
+                    const popStr = areaWeather && areaWeather.pops ? areaWeather.pops[idx] : '';
+                    const minT = parseInt(minStr, 10);
+                    const maxT = parseInt(maxStr, 10);
+                    const rain = parseInt(popStr, 10);
+                    if (!isNaN(minT) && !isNaN(maxT)) {
+                        result[dateStr] = {
+                            cond: null,
+                            min: minT,
+                            max: maxT,
+                            rain: isNaN(rain) ? null : rain,
+                            source: 'Yahoo! / JMA 週間'
+                        };
+                    }
+                });
+            } catch (e) {}
+            return result;
+        }
+
+        function applyForecastCacheToTable(forecastCache, syncMetaText) {
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
+            rows.forEach(row => {
+                const dateStr = row.getAttribute('data-date');
+                const regionKey = row.getAttribute('data-region');
+                const dayData = forecastCache[regionKey] && forecastCache[regionKey][dateStr];
+                if (!dayData) return;
+
+                const condEl = row.querySelector('.wf-cond');
+                const tempEl = row.querySelector('.wf-temp');
+                const rainText = (dayData.rain !== null && dayData.rain !== undefined) ? ` / 降水 ${dayData.rain}%` : '';
+
+                if (condEl && dayData.cond) condEl.innerText = `${dayData.cond}${rainText}`;
+                if (tempEl && dayData.min !== undefined && dayData.max !== undefined) {
+                    tempEl.innerText = `${dayData.min}°C - ${dayData.max}°C`;
+                }
+            });
+
+            const syncEl = document.getElementById('weather-sync-status');
+            if (syncEl && syncMetaText) {
+                syncEl.innerHTML = syncMetaText;
+            }
+        }
+
+        async function fetchTwoWeekForecast(forceRefresh = false) {
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
+            if (!rows.length) return;
+
+            const todayKey = getTodayJstKey();
+            const cacheStorageKey = 'tripWeatherDailyCache_v2';
+            const btn = document.getElementById('weather-refresh-btn');
+            if (btn && forceRefresh) {
+                btn.disabled = true;
+                btn.innerText = '⏳ 同步中...';
+            }
+
+            // 檢查今日（JST）是否已完成自動抓取快取
+            if (!forceRefresh) {
+                try {
+                    const cachedRaw = localStorage.getItem(cacheStorageKey);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && cached.dateKey === todayKey && cached.data) {
+                            applyForecastCacheToTable(cached.data, cached.metaText);
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const regions = {
+                tokyo: {
+                    lat: 35.6895, lon: 139.6917,
+                    tenkiUrl: 'https://tenki.jp/forecast/3/16/4410/13104/10days.html',
+                    jmaOffice: '130000', jmaPattern: /東京/
+                },
+                sapporo: {
+                    lat: 43.0618, lon: 141.3545,
+                    tenkiUrl: 'https://tenki.jp/forecast/1/2/1400/1100/10days.html',
+                    jmaOffice: '016000', jmaPattern: /札幌|石狩/
+                },
+                toyako: {
+                    lat: 42.5640, lon: 140.8240,
+                    tenkiUrl: 'https://tenki.jp/forecast/1/4/2100/1584/10days.html',
+                    jmaOffice: '015000', jmaPattern: /室蘭|胆振/
+                },
+                asahikawa: {
+                    lat: 43.7706, lon: 142.3650,
+                    tenkiUrl: 'https://tenki.jp/forecast/1/1/1200/1204/10days.html',
+                    jmaOffice: '012000', jmaPattern: /旭川|上川/
+                }
+            };
+
+            const forecastCache = { tokyo: {}, sapporo: {}, toyako: {}, asahikawa: {} };
+            let gotTenkiLive = false;
+            let gotJmaWeekly = false;
+
+            await Promise.all(Object.keys(regions).map(async (key) => {
+                const cfg = regions[key];
+
+                // 1. 優先嘗試直接抓取 tenki.jp 2週間天気 網頁
+                const tenkiHtml = await fetchHtmlViaProxy(cfg.tenkiUrl);
+                if (tenkiHtml) {
+                    const parsed = parseTenki10DaysHtml(tenkiHtml);
+                    if (Object.keys(parsed).length > 0) {
+                        gotTenkiLive = true;
+                        Object.assign(forecastCache[key], parsed);
+                    }
+                }
+
+                // 2. 7日內行程以日本氣象廳官方週間預報（Yahoo! 天氣上游）覆寫提升精準度
+                const jmaWeekly = await fetchJmaWeeklyForecast(cfg.jmaOffice, cfg.jmaPattern);
+                if (Object.keys(jmaWeekly).length > 0) {
+                    gotJmaWeekly = true;
+                    Object.keys(jmaWeekly).forEach(d => {
+                        const existing = forecastCache[key][d] || {};
+                        forecastCache[key][d] = {
+                            cond: existing.cond || '⛅ 多雲',
+                            min: jmaWeekly[d].min,
+                            max: jmaWeekly[d].max,
+                            rain: jmaWeekly[d].rain !== null ? jmaWeekly[d].rain : existing.rain,
+                            source: jmaWeekly[d].source
+                        };
+                    });
+                }
+
+                // 3. 若因代理限制無法直接抓取 tenki.jp，則以日本氣象廳數值模式 (Open-Meteo JMA) 補齊缺漏日期
+                if (!gotTenkiLive) {
+                    try {
+                        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&models=jma_seamless&timezone=Asia%2FTokyo&forecast_days=11`;
+                        const res = await fetch(url);
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data && data.daily && Array.isArray(data.daily.time)) {
+                                data.daily.time.forEach((d, idx) => {
+                                    if (!forecastCache[key][d] && data.daily.temperature_2m_max[idx] !== null) {
+                                        forecastCache[key][d] = {
+                                            cond: mapWmoWeatherCode(data.daily.weather_code[idx]),
+                                            max: Math.round(data.daily.temperature_2m_max[idx]),
+                                            min: Math.round(data.daily.temperature_2m_min[idx]),
+                                            rain: data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[idx] : null,
+                                            source: 'JMA 數值模式'
+                                        };
+                                    }
+                                });
+                            }
+                        }
+                    } catch (e) {}
+                }
+            }));
+
+            const nowTimeStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
+            let syncMetaText = '';
+            if (gotTenkiLive) {
+                syncMetaText = `✅ 已於 <strong>${todayKey} ${nowTimeStr} (JST)</strong> 自動同步 <strong>tenki.jp 2週間天気</strong>${gotJmaWeekly ? ' 及 <strong>Yahoo! / JMA 週間預報</strong>' : ''} 最新數據（每日自動更新一次）。`;
+            } else if (gotJmaWeekly) {
+                syncMetaText = `✅ 已於 <strong>${todayKey} ${nowTimeStr} (JST)</strong> 同步 <strong>JMA 氣象廳 / Yahoo! 週間預報</strong> 及 <strong>tenki.jp 基準數據</strong>。`;
+            } else {
+                syncMetaText = `📡 目前顯示 <strong>tenki.jp 2週間天気（2026-12-03 基準校正）</strong> 與 <strong>JMA 數值模式</strong> 預報（Yahoo! JAPAN Weather API 不提供 2 週間預報，7 日內將自動切換 Yahoo! / JMA 週間預報）。`;
+            }
+
+            applyForecastCacheToTable(forecastCache, syncMetaText);
+
+            try {
+                localStorage.setItem(cacheStorageKey, JSON.stringify({
+                    dateKey: todayKey,
+                    data: forecastCache,
+                    metaText: syncMetaText
+                }));
+            } catch (e) {}
+
+            if (btn && forceRefresh) {
+                btn.disabled = false;
+                btn.innerText = '🔄 立即同步最新預報';
             }
         }
 
@@ -4172,69 +4468,6 @@
                 } else {
                     tagEl.innerHTML = `<a href="${urls.jma}" target="_blank" style="color:inherit; text-decoration:none;">JMA 統計</a>`;
                 }
-            });
-        }
-
-        // === 2 週間即時預報資料引擎 (Open-Meteo JMA 模式，自動更新未來 14~16 日內行程天氣) ===
-        function mapWmoWeatherCode(code) {
-            if (code === 0) return '☀️ 晴朗';
-            if (code === 1 || code === 2) return '⛅ 晴時多雲';
-            if (code === 3) return '☁️ 陰天多雲';
-            if (code === 45 || code === 48) return '🌫️ 有霧';
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️ 有雨';
-            if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️ 降雪';
-            if (code >= 95) return '⛈️ 雷雨/陣風';
-            return '⛅ 多雲';
-        }
-
-        async function fetchTwoWeekForecast() {
-            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
-            if (!rows.length) return;
-
-            const regionCoords = {
-                tokyo: { lat: 35.6895, lon: 139.6917 },
-                sapporo: { lat: 43.0618, lon: 141.3545 },
-                toyako: { lat: 42.5640, lon: 140.8240 },
-                asahikawa: { lat: 43.7706, lon: 142.3650 }
-            };
-
-            const forecastCache = {};
-            const regionKeys = Object.keys(regionCoords);
-
-            await Promise.all(regionKeys.map(async (key) => {
-                const { lat, lon } = regionCoords[key];
-                try {
-                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
-                    const res = await fetch(url);
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    if (data && data.daily && Array.isArray(data.daily.time)) {
-                        const byDate = {};
-                        data.daily.time.forEach((d, idx) => {
-                            byDate[d] = {
-                                code: data.daily.weather_code[idx],
-                                max: Math.round(data.daily.temperature_2m_max[idx]),
-                                min: Math.round(data.daily.temperature_2m_min[idx]),
-                                rain: data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[idx] : null
-                            };
-                        });
-                        forecastCache[key] = byDate;
-                    }
-                } catch (e) {}
-            }));
-
-            rows.forEach(row => {
-                const dateStr = row.getAttribute('data-date');
-                const regionKey = row.getAttribute('data-region');
-                const dayData = forecastCache[regionKey] && forecastCache[regionKey][dateStr];
-                if (!dayData) return;
-
-                const condEl = row.querySelector('.wf-cond');
-                const tempEl = row.querySelector('.wf-temp');
-                const rainText = (dayData.rain !== null && dayData.rain !== undefined) ? ` / 降水 ${dayData.rain}%` : '';
-
-                if (condEl) condEl.innerText = `${mapWmoWeatherCode(dayData.code)}${rainText}`;
-                if (tempEl) tempEl.innerText = `${dayData.min}°C - ${dayData.max}°C`;
             });
         }
 
