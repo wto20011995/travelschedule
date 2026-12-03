@@ -1294,6 +1294,131 @@
             border: 0;
         }
 
+        /* Yahoo! JAPAN 気象情報 API 設定按鈕與視窗 */
+        .yahoo-api-gear-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            width: 28px;
+            height: 100%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 8px;
+            margin-right: -14px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .yahoo-api-gear-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+        }
+        .yahoo-api-gear-btn.connected {
+            color: #30d158;
+        }
+        .api-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .api-modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease forwards;
+        }
+        .api-modal-card {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 520px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+        .api-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+        .api-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .api-modal-close {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .api-modal-input {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            margin: 10px 0 12px;
+            outline: none;
+        }
+        .api-modal-input:focus {
+            border-color: var(--apple-blue);
+        }
+        .api-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .api-modal-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .api-modal-btn.primary {
+            background: var(--apple-blue);
+            border-color: var(--apple-blue);
+            color: #ffffff;
+        }
+        .api-modal-code {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            word-break: break-all;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
         @media (max-width: 1050px) {
             body:not(.forced-desktop-mode) { padding-top: 87px; padding-bottom: 280px; }
             body:not(.forced-desktop-mode) .main-container { max-width: 100%; margin: 0 auto; padding: 0 10px; }
@@ -1347,6 +1472,7 @@
             body:not(.forced-desktop-mode) .live-weather-widget { position: absolute; top: 46px; right: 12px; height: 32px; padding: 0 8px 0 0; z-index: 10; display: flex; align-items: center; }
             body:not(.forced-desktop-mode) .weather-yahoo-img { height: 32px; border-radius: 6px 0 0 6px; }
             body:not(.forced-desktop-mode) .weather-text-group { font-size: 11px; }
+            body:not(.forced-desktop-mode) .yahoo-api-gear-btn { width: 24px; margin-left: 6px; margin-right: -8px; font-size: 11px; }
             
             body:not(.forced-desktop-mode) .sub-nav { position: fixed; top: auto; bottom: 0; width: 100%; border-top: 1px solid var(--border-color); border-bottom: none; z-index: 10000; height: calc(68px + 20px + env(safe-area-inset-bottom)); padding-bottom: calc(20px + env(safe-area-inset-bottom)); margin-bottom: 0 !important; box-sizing: border-box; }
             body:not(.forced-desktop-mode) .tabs-container { height: 100%; padding: 0 12px; overflow-x: auto; gap: 8px; align-items: center; box-sizing: border-box; }
@@ -1404,6 +1530,7 @@
         body.forced-mobile-mode .live-weather-widget { position: absolute; top: 46px; right: 12px; height: 32px; padding: 0 8px 0 0; z-index: 10; display: flex; align-items: center; }
         body.forced-mobile-mode .weather-yahoo-img { height: 32px; border-radius: 6px 0 0 6px; }
         body.forced-mobile-mode .weather-text-group { font-size: 11px; }
+        body.forced-mobile-mode .yahoo-api-gear-btn { width: 24px; margin-left: 6px; margin-right: -8px; font-size: 11px; }
         body.forced-mobile-mode .sub-nav { position: fixed; top: auto; bottom: 0; width: 100%; border-top: 1px solid var(--border-color); border-bottom: none; z-index: 10000; height: calc(68px + 20px + env(safe-area-inset-bottom)); padding-bottom: calc(20px + env(safe-area-inset-bottom)); margin-bottom: 0 !important; box-sizing: border-box; }
         body.forced-mobile-mode .tabs-container { height: 100%; padding: 0 12px; overflow-x: auto; gap: 8px; align-items: center; box-sizing: border-box; }
         body.forced-mobile-mode .calculator-sticky-bar { bottom: calc(68px + 20px + env(safe-area-inset-bottom)) !important; padding: 12px 16px; box-sizing: border-box; }
@@ -1441,6 +1568,7 @@
                             <span>東京即時溫度: ☀️ 讀取中...</span>
                         </div>
                     </a>
+                    <button type="button" class="yahoo-api-gear-btn" onclick="openYahooApiModal()" title="設定 Yahoo! JAPAN 気象情報 API (appid)">⚙</button>
                 </div>
             </div>
         </div>
@@ -1849,6 +1977,7 @@
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">中期預報模式 (tenki.jp 2週間天気)</div>
                         <button type="button" id="weather-refresh-btn" class="tax-preset-btn" onclick="fetchTwoWeekForecast(true)" style="font-size:12px; padding:4px 10px;">🔄 立即同步最新預報</button>
+                        <button type="button" class="tax-preset-btn" onclick="openYahooApiModal()" style="font-size:12px; padding:4px 10px;">⚙️ Yahoo! 気象API (appid)</button>
                     </div>
                 </div>
                 <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.5;">
@@ -3107,6 +3236,28 @@
         </div>
     </div>
 
+    <!-- Yahoo! JAPAN 気象情報 API (YOLP v1) appid 設定視窗 -->
+    <div id="yahooApiModal" class="api-modal-overlay" onclick="if(event.target === this) closeYahooApiModal()">
+        <div class="api-modal-card">
+            <div class="api-modal-header">
+                <h3 class="api-modal-title">⚙️ Yahoo! JAPAN 気象情報 API 設定</h3>
+                <button type="button" class="api-modal-close" onclick="closeYahooApiModal()">✕</button>
+            </div>
+            <p style="font-size:13px; line-height:1.6; color:var(--text-secondary);">
+                本頁面右上角即時天氣已支援官方 <strong>Yahoo! JAPAN 気象情報 API（JSONP）</strong>，依行程自動傳送 <code>coordinates=経度,緯度</code>、<code>output=json</code>、<code>interval=10</code> 查詢即時與未來 60 分鐘降水強度（mm/h），並結合 JMA AMeDAS 實測氣溫顯示。
+            </p>
+            <label for="yahoo-appid-input" style="display:block; margin-top:12px; font-size:13px; font-weight:600;">Client ID（appid・必須）</label>
+            <input type="text" id="yahoo-appid-input" class="api-modal-input" placeholder="請貼上您的 Yahoo! JAPAN Developer Client ID (appid)">
+            <div id="yahoo-api-status-box" style="font-size:12px; color:var(--text-secondary); line-height:1.5;"></div>
+            <div id="yahoo-api-preview-url" class="api-modal-code"></div>
+            <div class="api-modal-actions">
+                <a href="https://developer.yahoo.co.jp/webapi/map/openlocalplatform/v1/weather.html" target="_blank" class="api-modal-btn" style="text-decoration:none; margin-right:auto;">📖 官方 API 文件</a>
+                <button type="button" class="api-modal-btn" onclick="clearYahooAppId()">清除</button>
+                <button type="button" class="api-modal-btn primary" onclick="saveYahooAppId()">儲存並即時測試</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Sticky Calculator -->
     <div class="calculator-sticky-bar" id="calc-bar" style="display: none;">
         <div class="calc-info">
@@ -3932,6 +4083,18 @@
         }
 
         // === 終極即時天氣引擎 (依日本時間自動切換：東京 -> 札幌薄野 -> 洞爺湖 -> 旭川 -> 札幌薄野) ===
+        // 如您已有 Yahoo! JAPAN Developer Client ID (appid)，可直接填寫於此或透過右上角 ⚙ 按鈕輸入儲存
+        const DEFAULT_YAHOO_WEATHER_APP_ID = "";
+        let lastYahooApiStatus = { active: false, message: '尚未設定 Yahoo! JAPAN appid（目前使用 JMA AMeDAS + Tsukumijima 即時數據）' };
+
+        function getYahooAppId() {
+            try {
+                const saved = localStorage.getItem('yahooWeatherAppId');
+                if (saved && saved.trim()) return saved.trim();
+            } catch (e) {}
+            return (DEFAULT_YAHOO_WEATHER_APP_ID || '').trim();
+        }
+
         function getActiveWeatherRegion() {
             const now = new Date();
             // 日本標準時間 (JST, UTC+9) 切換時間點：14/12/2026 14:00 起自動切換為札幌即時天氣
@@ -3943,6 +4106,8 @@
             if (now >= tSapporo2) {
                 return {
                     name: '札幌薄野',
+                    lon: 141.3535,
+                    lat: 43.0554,
                     amedasId: '14163',
                     tsukuCityId: '016010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
@@ -3955,6 +4120,8 @@
             } else if (now >= tAsahikawa) {
                 return {
                     name: '旭川',
+                    lon: 142.3650,
+                    lat: 43.7706,
                     amedasId: '12442',
                     tsukuCityId: '012010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1200.html',
@@ -3967,6 +4134,8 @@
             } else if (now >= tToyako) {
                 return {
                     name: '洞爺湖',
+                    lon: 140.8240,
+                    lat: 42.5640,
                     amedasId: '21291',
                     tsukuCityId: '015010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/2100/1584.html',
@@ -3979,6 +4148,8 @@
             } else if (now >= tSapporo1) {
                 return {
                     name: '札幌薄野',
+                    lon: 141.3535,
+                    lat: 43.0554,
                     amedasId: '14163',
                     tsukuCityId: '016010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
@@ -3991,6 +4162,8 @@
             } else {
                 return {
                     name: '東京',
+                    lon: 139.7671,
+                    lat: 35.6812,
                     amedasId: '44132',
                     tsukuCityId: '130010',
                     yahooUrl: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
@@ -4003,657 +4176,512 @@
             }
         }
 
-        // === 每日自動同步預報引擎：優先直接讀取 tenki.jp（2週間天気）及 Yahoo! 天氣 / JMA 氣象廳（7日內），失敗時降級至 JMA 數值模式 ===
-        function mapWmoWeatherCode(code) {
-            if (code === 0) return '☀️ 晴朗';
-            if (code === 1 || code === 2) return '⛅ 晴時多雲';
-            if (code === 3) return '☁️ 陰天多雲';
-            if (code === 45 || code === 48) return '🌫️ 有霧';
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️ 有雨';
-            if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return '❄️ 降雪';
-            if (code >= 95) return '⛈️ 雷雨/陣風';
-            return '⛅ 多雲';
-        }
-
-        function addWeatherEmoji(jpText) {
-            if (!jpText) return '⛅ 多雲';
-            if (jpText.includes('雪')) return `❄️ ${jpText}`;
-            if (jpText.includes('雷')) return `⛈️ ${jpText}`;
-            if (jpText.includes('雨')) return `🌧️ ${jpText}`;
-            if (jpText.includes('晴') && jpText.includes('曇')) return `⛅ ${jpText}`;
-            if (jpText.includes('晴')) return `☀️ ${jpText}`;
-            if (jpText.includes('曇')) return `☁️ ${jpText}`;
-            return `⛅ ${jpText}`;
-        }
-
-        function getTodayJstKey() {
-            try {
-                return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
-            } catch (e) {
-                return new Date().toISOString().slice(0, 10);
-            }
-        }
-
-        async function fetchHtmlViaProxy(targetUrl) {
-            const proxies = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-            ];
-            for (const proxyUrl of proxies) {
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 6500);
-                    const res = await fetch(proxyUrl, { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (res.ok) {
-                        const text = await res.text();
-                        if (text && text.length > 500) return text;
-                    }
-                } catch (e) {}
-            }
-            return null;
-        }
-
-        // 解析 tenki.jp 2週間天気 網頁資料 (涵蓋 1～14 日)
-        function parseTenki10DaysHtml(htmlText) {
-            const result = {};
-            try {
-                const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-                const rows = doc.querySelectorAll('table.forecast-point-10days tr, .forecast-days-wrap table tr, tr');
-                rows.forEach(tr => {
-                    const text = tr.textContent.replace(/\s+/g, ' ').trim();
-                    const dayMatch = text.match(/(\d{1,2})日\([月火水木金土日]\)/);
-                    if (!dayMatch) return;
-                    const dayNum = parseInt(dayMatch[1], 10);
-                    if (dayNum < 12 || dayNum > 19) return;
-                    const dateStr = `2026-12-${String(dayNum).padStart(2, '0')}`;
-
-                    // 解析天氣文字、最高/最低溫、降水機率
-                    const highEl = tr.querySelector('.high-temp, .temp-high, .high');
-                    const lowEl = tr.querySelector('.low-temp, .temp-low, .low');
-                    const probEl = tr.querySelector('.prob-precip, .precip');
-                    const telopEl = tr.querySelector('.forecast-telop, .weather-telop, img[alt]');
-
-                    let maxT = highEl ? parseInt(highEl.textContent, 10) : NaN;
-                    let minT = lowEl ? parseInt(lowEl.textContent, 10) : NaN;
-                    let rain = probEl ? parseInt(probEl.textContent, 10) : NaN;
-                    let telop = telopEl ? (telopEl.getAttribute('alt') || telopEl.textContent || '').trim() : '';
-
-                    if (!isNaN(maxT) && !isNaN(minT)) {
-                        result[dateStr] = {
-                            cond: addWeatherEmoji(telop || '曇'),
-                            min: minT,
-                            max: maxT,
-                            rain: isNaN(rain) ? null : rain,
-                            source: 'tenki.jp 2週間'
-                        };
-                    }
-                });
-            } catch (e) {}
-            return result;
-        }
-
-        // 讀取日本氣象廳官方 7 日週間預報 JSON (Yahoo! JAPAN 天氣週間預報之上游官方來源，原生支援 CORS)
-        async function fetchJmaWeeklyForecast(jmaOfficeCode, targetAreaNamePattern) {
-            const result = {};
-            try {
-                const res = await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${jmaOfficeCode}.json`);
-                if (!res.ok) return result;
-                const data = await res.json();
-                const weekly = data && data[1];
-                if (!weekly || !weekly.timeSeries) return result;
-
-                const weatherSeries = weekly.timeSeries[0];
-                const tempSeries = weekly.timeSeries[1];
-                const dates = (weatherSeries.timeDefines || []).map(d => d.slice(0, 10));
-                const areaWeather = weatherSeries.areas.find(a => targetAreaNamePattern.test(a.area.name)) || weatherSeries.areas[0];
-                const areaTemp = tempSeries && (tempSeries.areas.find(a => targetAreaNamePattern.test(a.area.name)) || tempSeries.areas[0]);
-
-                dates.forEach((dateStr, idx) => {
-                    if (!dateStr.startsWith('2026-12-')) return;
-                    const minStr = areaTemp && areaTemp.tempsMin ? areaTemp.tempsMin[idx] : '';
-                    const maxStr = areaTemp && areaTemp.tempsMax ? areaTemp.tempsMax[idx] : '';
-                    const popStr = areaWeather && areaWeather.pops ? areaWeather.pops[idx] : '';
-                    const minT = parseInt(minStr, 10);
-                    const maxT = parseInt(maxStr, 10);
-                    const rain = parseInt(popStr, 10);
-                    if (!isNaN(minT) && !isNaN(maxT)) {
-                        result[dateStr] = {
-                            cond: null,
-                            min: minT,
-                            max: maxT,
-                            rain: isNaN(rain) ? null : rain,
-                            source: 'Yahoo! / JMA 週間'
-                        };
-                    }
-                });
-            } catch (e) {}
-            return result;
-        }
-
-        function applyForecastCacheToTable(forecastCache, syncMetaText) {
-            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
-            rows.forEach(row => {
-                const dateStr = row.getAttribute('data-date');
-                const regionKey = row.getAttribute('data-region');
-                const dayData = forecastCache[regionKey] && forecastCache[regionKey][dateStr];
-                if (!dayData) return;
-
-                const condEl = row.querySelector('.wf-cond');
-                const tempEl = row.querySelector('.wf-temp');
-                const rainText = (dayData.rain !== null && dayData.rain !== undefined) ? ` / 降水 ${dayData.rain}%` : '';
-
-                if (condEl && dayData.cond) condEl.innerText = `${dayData.cond}${rainText}`;
-                if (tempEl && dayData.min !== undefined && dayData.max !== undefined) {
-                    tempEl.innerText = `${dayData.min}°C - ${dayData.max}°C`;
+        // 官方 Yahoo! JAPAN 気象情報 API (YOLP v1) JSONP 呼叫引擎
+        // 規格：GET https://map.yahooapis.jp/weather/V1/place?appid=...&coordinates=経度,緯度&output=json&interval=10&past=0&callback=...
+        function fetchYahooWeatherApi(region) {
+            return new Promise((resolve) => {
+                const appid = getYahooAppId();
+                if (!appid) {
+                    lastYahooApiStatus = { active: false, message: '尚未設定 Yahoo! JAPAN appid（目前使用 JMA AMeDAS + Tsukumijima 備援）' };
+                    resolve(null);
+                    return;
                 }
-            });
 
-            const syncEl = document.getElementById('weather-sync-status');
-            if (syncEl && syncMetaText) {
-                syncEl.innerHTML = syncMetaText;
-            }
-        }
+                const cbName = 'yahooWeatherJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                // 嚴格遵守官方順序：経度,緯度（世界測地系 WGS84）
+                const coordinates = `${region.lon},${region.lat}`;
+                const params = new URLSearchParams({
+                    appid: appid,
+                    coordinates: coordinates,
+                    output: 'json',
+                    past: '0',
+                    interval: '10',
+                    callback: cbName
+                });
+                const apiUrl = `https://map.yahooapis.jp/weather/V1/place?${params.toString()}`;
 
-        async function fetchTwoWeekForecast(forceRefresh = false) {
-            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
-            if (!rows.length) return;
+                let finished = false;
+                const script = document.createElement('script');
 
-            const todayKey = getTodayJstKey();
-            const cacheStorageKey = 'tripWeatherDailyCache_v3';
-            const btn = document.getElementById('weather-refresh-btn');
-            if (btn && forceRefresh) {
-                btn.disabled = true;
-                btn.innerText = '⏳ 同步中...';
-            }
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                };
 
-            // 檢查今日（JST）是否已完成自動抓取快取
-            if (!forceRefresh) {
-                try {
-                    const cachedRaw = localStorage.getItem(cacheStorageKey);
-                    if (cachedRaw) {
-                        const cached = JSON.parse(cachedRaw);
-                        if (cached && cached.dateKey === todayKey && cached.data) {
-                            applyForecastCacheToTable(cached.data, cached.metaText);
+                const timer = setTimeout(() => {
+                    if (finished) return;
+                    finished = true;
+                    cleanup();
+                    lastYahooApiStatus = { active: false, message: 'Yahoo! 気象情報 API 連線逾時（請確認 appid 是否正確或網路環境）' };
+                    resolve(null);
+                }, 4500);
+
+                window[cbName] = function(data) {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timer);
+                    cleanup();
+
+                    try {
+                        const list = data && data.Feature && data.Feature[0] &&
+                                     data.Feature[0].Property && data.Feature[0].Property.WeatherList &&
+                                     data.Feature[0].Property.WeatherList.Weather;
+                        if (Array.isArray(list) && list.length > 0) {
+                            const obsItem = list.find(w => w.Type === 'observation') || list[0];
+                            const forecastItems = list.filter(w => w.Type === 'forecast');
+                            const obsRainfall = parseFloat(obsItem.Rainfall) || 0;
+                            const maxForecastRainfall = forecastItems.length > 0
+                                ? Math.max(...forecastItems.map(w => parseFloat(w.Rainfall) || 0))
+                                : obsRainfall;
+
+                            lastYahooApiStatus = {
+                                active: true,
+                                message: `✅ Yahoo! 気象情報 API 連線成功（${region.name}：實測 ${obsRainfall.toFixed(1)}mm/h・60分最大 ${maxForecastRainfall.toFixed(1)}mm/h）`
+                            };
+                            resolve({
+                                obsRainfall,
+                                maxForecastRainfall,
+                                obsDate: obsItem.Date || ''
+                            });
                             return;
                         }
-                    }
-                } catch (e) {}
-            }
-
-            const regions = {
-                tokyo: {
-                    lat: 35.6895, lon: 139.6917,
-                    tenkiUrl: 'https://tenki.jp/forecast/3/16/4410/13101/10days.html',
-                    jmaOffice: '130000', jmaPattern: /東京/
-                },
-                sapporo: {
-                    lat: 43.0618, lon: 141.3545,
-                    tenkiUrl: 'https://tenki.jp/forecast/1/2/1400/1100/10days.html',
-                    jmaOffice: '016000', jmaPattern: /札幌|石狩/
-                },
-                toyako: {
-                    lat: 42.5640, lon: 140.8240,
-                    tenkiUrl: 'https://tenki.jp/forecast/1/4/2100/1584/10days.html',
-                    jmaOffice: '015000', jmaPattern: /室蘭|胆振/
-                },
-                asahikawa: {
-                    lat: 43.7706, lon: 142.3650,
-                    tenkiUrl: 'https://tenki.jp/forecast/1/1/1200/1204/10days.html',
-                    jmaOffice: '012000', jmaPattern: /旭川|上川/
-                }
-            };
-
-            const forecastCache = { tokyo: {}, sapporo: {}, toyako: {}, asahikawa: {} };
-            let gotTenkiLive = false;
-            let gotJmaWeekly = false;
-
-            await Promise.all(Object.keys(regions).map(async (key) => {
-                const cfg = regions[key];
-
-                // 1. 優先嘗試直接抓取 tenki.jp 2週間天気 網頁
-                const tenkiHtml = await fetchHtmlViaProxy(cfg.tenkiUrl);
-                if (tenkiHtml) {
-                    const parsed = parseTenki10DaysHtml(tenkiHtml);
-                    if (Object.keys(parsed).length > 0) {
-                        gotTenkiLive = true;
-                        Object.assign(forecastCache[key], parsed);
-                    }
-                }
-
-                // 2. 7日內行程以日本氣象廳官方週間預報（Yahoo! 天氣上游）覆寫提升精準度
-                const jmaWeekly = await fetchJmaWeeklyForecast(cfg.jmaOffice, cfg.jmaPattern);
-                if (Object.keys(jmaWeekly).length > 0) {
-                    gotJmaWeekly = true;
-                    Object.keys(jmaWeekly).forEach(d => {
-                        const existing = forecastCache[key][d] || {};
-                        forecastCache[key][d] = {
-                            cond: existing.cond || '⛅ 多雲',
-                            min: jmaWeekly[d].min,
-                            max: jmaWeekly[d].max,
-                            rain: jmaWeekly[d].rain !== null ? jmaWeekly[d].rain : existing.rain,
-                            source: jmaWeekly[d].source
-                        };
-                    });
-                }
-
-                // 3. 若非 2026-12-03 基準當日且無法經代理直接抓取 tenki.jp，才以 JMA 數值模式 (Open-Meteo JMA) 補齊缺漏日期，避免覆寫已與 tenki.jp/week/ 核對之精確基準值
-                if (!gotTenkiLive && todayKey > '2026-12-03') {
-                    try {
-                        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&models=jma_seamless&timezone=Asia%2FTokyo&forecast_days=11`;
-                        const res = await fetch(url);
-                        if (res.ok) {
-                            const data = await res.json();
-                            if (data && data.daily && Array.isArray(data.daily.time)) {
-                                data.daily.time.forEach((d, idx) => {
-                                    if (!forecastCache[key][d] && data.daily.temperature_2m_max[idx] !== null) {
-                                        forecastCache[key][d] = {
-                                            cond: mapWmoWeatherCode(data.daily.weather_code[idx]),
-                                            max: Math.round(data.daily.temperature_2m_max[idx]),
-                                            min: Math.round(data.daily.temperature_2m_min[idx]),
-                                            rain: data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[idx] : null,
-                                            source: 'JMA 數值模式'
-                                        };
-                                    }
-                                });
-                            }
-                        }
                     } catch (e) {}
-                }
-            }));
 
-            const nowTimeStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
-            let syncMetaText = '';
-            if (gotTenkiLive) {
-                syncMetaText = `✅ 已於 <strong>${todayKey} ${nowTimeStr} (JST)</strong> 自動同步 <strong>tenki.jp 2週間天気</strong>${gotJmaWeekly ? ' 及 <strong>Yahoo! / JMA 週間預報</strong>' : ''} 最新數據（每日自動更新一次）。`;
-            } else if (gotJmaWeekly) {
-                syncMetaText = `✅ 已於 <strong>${todayKey} ${nowTimeStr} (JST)</strong> 同步 <strong>JMA 氣象廳 / Yahoo! 週間預報</strong> 及 <strong>tenki.jp 基準數據</strong>。`;
-            } else {
-                syncMetaText = `📡 目前顯示 <strong>tenki.jp 全國 2週間天気（2026/12/03 15:00 發表核對版）</strong> 預報（Yahoo! JAPAN Weather API 不提供 2 週間預報，7 日內將自動切換 Yahoo! / JMA 週間預報）。`;
+                    lastYahooApiStatus = { active: false, message: 'Yahoo! 気象情報 API 回傳格式異常（請檢查 appid 權限）' };
+                    resolve(null);
+                };
+
+                script.onerror = function() {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    lastYahooApiStatus = { active: false, message: 'Yahoo! 気象情報 API 拒絕存取或 appid 無效（401/403）' };
+                    resolve(null);
+                };
+
+                script.src = apiUrl;
+                document.head.appendChild(script);
+            });
+        }
+
+        function openYahooApiModal() {
+            const modal = document.getElementById('yahooApiModal');
+            const input = document.getElementById('yahoo-appid-input');
+            const statusBox = document.getElementById('yahoo-api-status-box');
+            const previewEl = document.getElementById('yahoo-api-preview-url');
+            const region = getActiveWeatherRegion();
+            const currentAppId = getYahooAppId();
+
+            if (input) input.value = currentAppId;
+            if (statusBox) statusBox.innerText = `狀態：${lastYahooApiStatus.message}`;
+            if (previewEl) {
+                const maskedId = currentAppId ? `${currentAppId.slice(0, 6)}...` : '{YOUR_CLIENT_ID}';
+                previewEl.innerText = `GET https://map.yahooapis.jp/weather/V1/place?appid=${maskedId}&coordinates=${region.lon},${region.lat}&output=json&past=0&interval=10&callback=yahooWeatherJsonpCb`;
             }
+            if (modal) modal.classList.add('active');
+        }
 
-            applyForecastCacheToTable(forecastCache, syncMetaText);
+        function closeYahooApiModal() {
+            const modal = document.getElementById('yahooApiModal');
+            if (modal) modal.classList.remove('active');
+        }
 
+        async function saveYahooAppId() {
+            const input = document.getElementById('yahoo-appid-input');
+            const val = input ? input.value.trim() : '';
             try {
-                localStorage.setItem(cacheStorageKey, JSON.stringify({
-                    dateKey: todayKey,
-                    data: forecastCache,
-                    metaText: syncMetaText
-                }));
+                if (val) localStorage.setItem('yahooWeatherAppId', val);
+                else localStorage.removeItem('yahooWeatherAppId');
             } catch (e) {}
+            await fetchLiveWeather();
+            openYahooApiModal();
+        }
 
-            if (btn && forceRefresh) {
-                btn.disabled = false;
-                btn.innerText = '🔄 立即同步最新預報';
-            }
+        async function clearYahooAppId() {
+            try { localStorage.removeItem('yahooWeatherAppId'); } catch (e) {}
+            const input = document.getElementById('yahoo-appid-input');
+            if (input) input.value = '';
+            await fetchLiveWeather();
+            openYahooApiModal();
+        }
+
+        // === 即時天氣渲染引擎：整合 Yahoo! JAPAN 気象情報 API (JSONP) + JMA AMeDAS 實測氣溫 + Tsukumijima 預報 ===
+        function mapWeatherTextToEmoji(telop, fallback) {
+            if (!telop) return fallback || '⛅';
+            if (telop.includes('雪') || telop.includes('吹雪')) return '❄️';
+            if (telop.includes('雷')) return '⛈️';
+            if (telop.includes('雨')) return '🌧️';
+            if (telop.includes('晴') && telop.includes('曇')) return '⛅';
+            if (telop.includes('晴')) return '☀️';
+            if (telop.includes('曇')) return '☁️';
+            return fallback || '⛅';
         }
 
         async function fetchLiveWeather() {
+            const widget = document.getElementById('hakata-weather');
+            if (!widget) return;
             const region = getActiveWeatherRegion();
-            let finalized = false;
-            const fallbackTimeout = setTimeout(() => {
-                if(!finalized) {
-                    injectDefaultWeatherMetrics(region);
-                    finalized = true;
-                }
-            }, 3000);
 
-            try {
-                let currentTemp = "--"; 
+            let currentTemp = region.defaultTemp;
+            let maxTemp = region.defaultMax;
+            let minTemp = region.defaultMin;
+            let rainProb = region.defaultRain;
+            let emoji = region.defaultEmoji;
+            let yahooRainBadge = '';
+            let yahooConnected = false;
+
+            // 1. 平行請求 Yahoo! JAPAN 気象情報 API (若有 appid)、JMA AMeDAS 最新實測與 Tsukumijima 預報
+            const yahooPromise = fetchYahooWeatherApi(region).catch(() => null);
+
+            const amedasPromise = (async () => {
                 try {
-                    const timeRes = await fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt');
-                    const timeText = await timeRes.text();
-                    const timeMatch = timeText.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-                    
-                    if (timeMatch) {
-                        const timeString = `${timeMatch[1]}${timeMatch[2]}${timeMatch[3]}${timeMatch[4]}${timeMatch[5]}00`;
-                        const amedasRes = await fetch(`https://www.jma.go.jp/bosai/amedas/data/map/${timeString}.json`);
-                        const amedasData = await amedasRes.json();
-                        if (amedasData[region.amedasId] && amedasData[region.amedasId].temp && amedasData[region.amedasId].temp[0] !== undefined) {
-                            currentTemp = amedasData[region.amedasId].temp[0];
-                        }
+                    const latestRes = await fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt');
+                    if (!latestRes.ok) return null;
+                    const latestIso = (await latestRes.text()).trim();
+                    const dt = new Date(latestIso);
+                    if (isNaN(dt.getTime())) return null;
+                    const jst = new Date(dt.getTime() + 9 * 3600 * 1000);
+                    const pad = n => String(n).padStart(2, '0');
+                    const stamp = `${jst.getUTCFullYear()}${pad(jst.getUTCMonth() + 1)}${pad(jst.getUTCDate())}${pad(jst.getUTCHours())}${pad(Math.floor(jst.getUTCMinutes() / 10) * 10)}00`;
+                    const mapRes = await fetch(`https://www.jma.go.jp/bosai/amedas/data/map/${stamp}.json`);
+                    if (!mapRes.ok) return null;
+                    const mapData = await mapRes.json();
+                    const station = mapData && mapData[region.amedasId];
+                    if (station && Array.isArray(station.temp) && station.temp[0] !== null && station.temp[0] !== undefined) {
+                        return Math.round(station.temp[0]);
                     }
-                } catch (e) { console.log("AMeDAS Error", e); }
+                } catch (e) {}
+                return null;
+            })();
 
-                let emoji = region.defaultEmoji, maxTemp = region.defaultMax, minTemp = region.defaultMin, rainProb = region.defaultRain;
+            const tsukuPromise = (async () => {
                 try {
-                    const tsuRes = await fetch(`https://weather.tsukumijima.net/api/forecast/city/${region.tsukuCityId}`);
-                    const tsuData = await tsuRes.json();
-                    
-                    const telop = tsuData.forecasts[0].telop;
-                    if(telop.includes("雪")) emoji = "❄️";
-                    else if(telop.includes("雨")) emoji = "🌧️";
-                    else if(telop.includes("曇") || telop.includes("雲")) emoji = "⛅";
-                    else emoji = "☀️";
+                    const res = await fetch(`https://weather.tsukumijima.net/api/forecast/city/${region.tsukuCityId}`);
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (e) {}
+                return null;
+            })();
 
-                    const today = tsuData.forecasts[0];
-                    const tomorrow = tsuData.forecasts[1];
+            const [yahooData, amedasTemp, tsukuData] = await Promise.all([yahooPromise, amedasPromise, tsukuPromise]);
 
-                    maxTemp = today.temperature.max.celsius !== null ? today.temperature.max.celsius : (tomorrow.temperature.max.celsius || region.defaultMax);
-                    minTemp = today.temperature.min.celsius !== null ? today.temperature.min.celsius : (tomorrow.temperature.min.celsius || region.defaultMin);
+            if (amedasTemp !== null) {
+                currentTemp = amedasTemp;
+            }
 
-                    let rainProbs = Object.values(today.chanceOfRain).map(v => parseInt(v)).filter(v => !isNaN(v));
-                    if (rainProbs.length > 0) {
-                        rainProb = Math.max(...rainProbs);
-                    } else {
-                        let tmrRainProbs = Object.values(tomorrow.chanceOfRain).map(v => parseInt(v)).filter(v => !isNaN(v));
-                        rainProb = tmrRainProbs.length > 0 ? Math.max(...tmrRainProbs) : region.defaultRain;
-                    }
-                } catch(e) { console.log("Tsukumijima API Handling Error", e); }
-                
-                if (currentTemp === "--" || isNaN(currentTemp)) currentTemp = maxTemp !== region.defaultMax ? maxTemp : region.defaultTemp;
-
-                if(!finalized) {
-                    clearTimeout(fallbackTimeout);
-                    finalized = true;
-                    document.getElementById('hakata-weather').innerHTML = `
-                        <a href="${region.yahooUrl}" target="_blank">
-                            <img class="weather-yahoo-img" src="https://play-lh.googleusercontent.com/9BEle9-LiEDn0x_WdMyMSTLSHRvj0KLavwha2cQYEu7knrlIp9XXdoOPrnXBg320NjJVq484YXpcIGtsuIz9dA" alt="Yahoo Weather">
-                            <div class="weather-text-group">
-                                <span>${region.name}即時溫度: ${emoji} ${currentTemp}°C</span>
-                                <span style="color: rgba(255, 255, 255, 0.8); font-size: 11px;">最高: ${maxTemp}°C 最低: ${minTemp}°C | 降雨: ${rainProb}%</span>
-                            </div>
-                        </a>
-                    `;
+            if (tsukuData && Array.isArray(tsukuData.forecasts) && tsukuData.forecasts.length > 0) {
+                const today = tsukuData.forecasts[0];
+                const tomorrow = tsukuData.forecasts[1];
+                if (today.telop) emoji = mapWeatherTextToEmoji(today.telop, emoji);
+                if (today.temperature && today.temperature.max && today.temperature.max.celsius !== null) {
+                    maxTemp = Math.round(parseFloat(today.temperature.max.celsius));
+                } else if (tomorrow && tomorrow.temperature && tomorrow.temperature.max && tomorrow.temperature.max.celsius !== null) {
+                    maxTemp = Math.round(parseFloat(tomorrow.temperature.max.celsius));
                 }
-            } catch (e) {
-                if(!finalized) {
-                    clearTimeout(fallbackTimeout);
-                    finalized = true;
-                    injectDefaultWeatherMetrics(region);
+                if (today.temperature && today.temperature.min && today.temperature.min.celsius !== null) {
+                    minTemp = Math.round(parseFloat(today.temperature.min.celsius));
+                } else if (tomorrow && tomorrow.temperature && tomorrow.temperature.min && tomorrow.temperature.min.celsius !== null) {
+                    minTemp = Math.round(parseFloat(tomorrow.temperature.min.celsius));
+                }
+                if (today.chanceOfRain) {
+                    const probs = Object.values(today.chanceOfRain)
+                        .map(v => parseInt(String(v).replace('%', ''), 10))
+                        .filter(v => !isNaN(v));
+                    if (probs.length > 0) rainProb = Math.max(...probs);
                 }
             }
-        }
 
-        function injectDefaultWeatherMetrics(region) {
-            document.getElementById('hakata-weather').innerHTML = `
+            if (yahooData) {
+                yahooConnected = true;
+                if (yahooData.obsRainfall > 0 || yahooData.maxForecastRainfall > 0) {
+                    emoji = currentTemp <= 1 ? '❄️' : '🌧️';
+                    yahooRainBadge = ` · ${yahooData.maxForecastRainfall.toFixed(1)}mm/h`;
+                } else {
+                    yahooRainBadge = ` · 0.0mm/h`;
+                }
+            }
+
+            widget.innerHTML = `
                 <a href="${region.yahooUrl}" target="_blank">
                     <img class="weather-yahoo-img" src="https://play-lh.googleusercontent.com/9BEle9-LiEDn0x_WdMyMSTLSHRvj0KLavwha2cQYEu7knrlIp9XXdoOPrnXBg320NjJVq484YXpcIGtsuIz9dA" alt="Yahoo Weather">
                     <div class="weather-text-group">
-                        <span>${region.name}即時溫度: ${region.defaultEmoji} ${region.defaultTemp}°C</span>
-                        <span style="color: rgba(255, 255, 255, 0.8); font-size: 11px;">最高: ${region.defaultMax}°C 最低: ${region.defaultMin}°C | 降雨: ${region.defaultRain}%</span>
+                        <span>${region.name}即時: ${emoji} ${currentTemp}°C</span>
+                        <span style="font-size:11px; opacity:0.85;">${minTemp}°C~${maxTemp}°C · ☔${rainProb}%${yahooRainBadge}</span>
                     </div>
                 </a>
+                <button type="button" class="yahoo-api-gear-btn${yahooConnected ? ' connected' : ''}" onclick="openYahooApiModal()" title="設定 Yahoo! JAPAN 気象情報 API (appid)">⚙</button>
             `;
         }
 
-        // === 城巴 A28 即時 ETA (坪石邨 站牌編號: 001654) ===
-        async function fetchA28ETA() {
-            const etaContainer = document.getElementById('a28-eta');
-            if (!etaContainer) return;
-            
-            if (etaContainer.innerHTML === "") {
-                etaContainer.innerHTML = '<span style="font-size: 14px; color: var(--apple-blue); margin-left: 8px; display: inline-block;">🚌 載入即時班次中...</span>';
-            }
-            
-            try {
-                // 直接使用城巴「坪石邨」官方站牌編號 001654，避免發送大量平行請求導致 Failed to fetch
-                let stopId = '001654';
-                try {
-                    stopId = localStorage.getItem('A28_PingShek_StopId') || '001654';
-                } catch (err) {}
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5000);
+        // === HKT / JST 雙時鐘與行程日倒數引擎 ===
+        function updateClocksAndCountdown() {
+            const now = new Date();
+            const hktFormatter = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Hong_Kong',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            const jstFormatter = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Tokyo',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
 
-                const etaRes = await fetch(`https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${stopId}/A28`, {
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
+            const hkgEl = document.getElementById('clock-hkg');
+            const jpnEl = document.getElementById('clock-jpn');
+            if (hkgEl) hkgEl.innerText = hktFormatter.format(now);
+            if (jpnEl) jpnEl.innerText = jstFormatter.format(now);
 
-                if (!etaRes.ok) throw new Error(`HTTP ${etaRes.status}`);
-                const etaData = await etaRes.json();
-                
-                const etas = (etaData && Array.isArray(etaData.data))
-                    ? etaData.data.filter(e => e.dir === 'O' && e.eta)
-                    : [];
+            // 以香港日期計算距離出發日（2026-12-12）的天數
+            const hktDateParts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Hong_Kong',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(now).split('-').map(Number);
 
-                if (etas.length > 0) {
-                    const now = new Date();
-                    const nextEta = new Date(etas[0].eta);
-                    let mins = Math.round((nextEta - now) / 60000);
-                    
-                    let displayMins = mins <= 0 ? "即將抵達" : `${mins} 分鐘`;
-                    let html = `<span style="font-size: 14px; color: #1f8a4c; font-weight: 600; background: rgba(31, 138, 76, 0.1); padding: 4px 10px; border-radius: 8px; margin-left: 8px; display: inline-block;">🚌 下一班: ${displayMins}</span>`;
-                    
-                    if (etas.length > 1) {
-                        let mins2 = Math.round((new Date(etas[1].eta) - now) / 60000);
-                        if (mins2 > 0) html += `<span style="font-size: 14px; color: var(--text-secondary); margin-left: 8px; display: inline-block;">下班: ${mins2} 分</span>`;
-                    }
-                    etaContainer.innerHTML = html;
+            const todayUtc = Date.UTC(hktDateParts[0], hktDateParts[1] - 1, hktDateParts[2]);
+            const startUtc = Date.UTC(2026, 11, 12); // 2026-12-12
+            const endUtc = Date.UTC(2026, 11, 19);   // 2026-12-19
+            const diffDays = Math.round((startUtc - todayUtc) / (24 * 60 * 60 * 1000));
+
+            const titleEl = document.getElementById('nav-header-title');
+            if (titleEl) {
+                if (diffDays > 0) {
+                    titleEl.innerText = `2026東京/北海道（距離出發還有 ${diffDays} 日）`;
+                } else if (todayUtc >= startUtc && todayUtc <= endUtc) {
+                    const dayNum = Math.round((todayUtc - startUtc) / (24 * 60 * 60 * 1000)) + 1;
+                    titleEl.innerText = `2026東京/北海道（Day ${dayNum} 進行中）`;
                 } else {
-                    etaContainer.innerHTML = '<span style="font-size: 14px; color: var(--text-secondary); margin-left: 8px; background: var(--banner-bg); padding: 4px 10px; border-radius: 8px; display: inline-block;">🚌 目前暫無 A28 班次資料</span>';
+                    titleEl.innerText = `2026東京/北海道`;
                 }
-            } catch (e) {
-                // 當處於沙盒環境或離線時優雅降級，不拋出 console.error
-                etaContainer.innerHTML = '<span style="font-size: 14px; color: var(--text-secondary); margin-left: 8px; background: var(--banner-bg); padding: 4px 10px; border-radius: 8px; display: inline-block;">🚌 預定班次: 06:15</span>';
             }
         }
 
-        // === 日期與時鐘引擎 ===
-        function calculateTripCountdown() {
-            const targetDate = new Date('2026-12-12T00:00:00');
-            const currentDate = new Date();
-            targetDate.setHours(0,0,0,0);
-            currentDate.setHours(0,0,0,0);
-            const delta = targetDate - currentDate;
-            const remainingDays = Math.ceil(delta / (1000 * 60 * 60 * 24));
-            
-            // 若剩餘日數大於 0 才顯示倒數，小於等於 0 則隱藏倒數內容
-            let titleString = "2026東京/北海道";
-            if (remainingDays > 0) {
-                titleString += `(距離行程開始: ${remainingDays}日)`;
-            }
-            
-            document.title = titleString;
-            const navTitle = document.getElementById('nav-header-title');
-            if (navTitle) navTitle.innerText = titleString;
+        // === 每日自動同步預報引擎：優先直接讀取 JMA 官方 7 日週間預報與 tenki.jp（2週間天気） ===
+        const JMA_CODE_TEXT = {
+            '100': '☀️ 晴', '101': '🌤️ 晴時々曇', '102': '🌦️ 晴一時雨', '104': '🌨️ 晴一時雪',
+            '110': '⛅ 晴のち曇', '112': '🌦️ 晴のち雨', '115': '🌨️ 晴のち雪',
+            '200': '☁️ 曇', '201': '⛅ 曇時々晴', '202': '🌧️ 曇一時雨', '204': '🌨️ 曇一時雪',
+            '210': '⛅ 曇のち晴', '212': '🌧️ 曇のち雨', '215': '❄️ 曇のち雪',
+            '300': '🌧️ 雨', '301': '🌦️ 雨時々晴', '302': '🌧️ 雨時々曇', '303': '🌨️ 雨時々雪',
+            '311': '🌦️ 雨のち晴', '313': '🌧️ 雨のち曇', '314': '🌨️ 雨のち雪',
+            '400': '❄️ 雪', '401': '🌨️ 雪時々晴', '402': '❄️ 雪時々曇', '403': '🌨️ 雪時々雨',
+            '411': '🌨️ 雪のち晴', '413': '❄️ 雪のち曇'
+        };
 
-            updateWeatherSourceByDays(remainingDays);
-        }
+        async function fetchTwoWeekForecast(forceRefresh = false) {
+            const statusEl = document.getElementById('weather-sync-status');
+            const badgeEl = document.getElementById('weather-source-badge');
+            const btnEl = document.getElementById('weather-refresh-btn');
+            const tbody = document.getElementById('weather-forecast-tbody');
+            if (!tbody) return;
 
-        function updateWeatherSourceByDays(remainingDays) {
-            const sourceBadge = document.getElementById('weather-source-badge');
-            const linkJma = document.getElementById('link-jma');
-            const sep1 = document.getElementById('sep-1');
-            const linkJnto = document.getElementById('link-jnto');
-            const sep2 = document.getElementById('sep-2');
-            const linkTenki = document.getElementById('link-tenki');
-            const sep3 = document.getElementById('sep-3');
-            const linkTsuku = document.getElementById('link-tsuku');
-            const br1 = document.getElementById('br-1');
-            const linkYahoo = document.getElementById('link-yahoo');
-            const sep4 = document.getElementById('sep-4');
-            const linkNhk = document.getElementById('link-nhk');
+            const todayJst = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Tokyo',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
 
-            if (!sourceBadge || !linkJma) return;
-
-            // 先全部重設為隱藏，再依距離天數精確開啟對應來源
-            linkJma.style.display = 'none';
-            sep1.style.display = 'none';
-            linkJnto.style.display = 'none';
-            sep2.style.display = 'none';
-            linkTenki.style.display = 'none';
-            sep3.style.display = 'none';
-            linkTsuku.style.display = 'none';
-            br1.style.display = 'none';
-            linkYahoo.style.display = 'none';
-            sep4.style.display = 'none';
-            linkNhk.style.display = 'none';
-
-            // 階段 1：距離行程開始多於一個月 (> 30日) -> 使用 JMA / JNTO / NHK 遠期氣候統計
-            if (remainingDays > 30) {
-                sourceBadge.innerText = "遠期統計模式 (>30日: JMA 歷史大數據)";
-                linkJma.style.display = 'inline';
-                sep1.style.display = 'inline';
-                linkJnto.style.display = 'inline';
-                sep2.style.display = 'inline';
-                linkNhk.style.display = 'inline';
-            }
-            // 階段 2：距離行程一個月前至七日前 (8日 ~ 30日) -> 由於 Yahoo! JAPAN Weather API 不提供 2 週間預報，繼續使用 tenki.jp 「2週間天気」
-            else if (remainingDays > 7 && remainingDays <= 30) {
-                sourceBadge.innerText = "中期預報模式 (tenki.jp 2週間天気・Yahoo API 無2週預報)";
-                linkTenki.style.display = 'inline';
-                sep3.style.display = 'inline';
-                linkYahoo.style.display = 'inline';
-            }
-            // 階段 3：距離行程七日前起 (<= 7日) -> 切換為 Yahoo! JAPAN 天氣
-            else {
-                sourceBadge.innerText = "近期精確模式 (≤7日: Yahoo! JAPAN 天氣)";
-                linkYahoo.style.display = 'inline';
-                sep4.style.display = 'inline';
-                linkTenki.style.display = 'inline';
+            // 檢查今日是否已自動同步過（非手動強制更新時）
+            if (!forceRefresh) {
+                try {
+                    const lastSync = localStorage.getItem('jpForecastLastSyncDate');
+                    if (lastSync === todayJst) {
+                        const cached = JSON.parse(localStorage.getItem('jpForecastCache') || '{}');
+                        applyForecastMapToTable(cached);
+                        return;
+                    }
+                } catch (e) {}
             }
 
-            // 同步更新天氣預報表格每一列之資料來源標籤與即時預報數據
-            const currentDate = new Date();
-            currentDate.setHours(0, 0, 0, 0);
-            const regionUrls = {
-                tokyo: {
-                    tenki: 'https://tenki.jp/forecast/3/16/4410/13101/10days.html',
-                    yahoo: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
-                    jma: 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=cn_zt'
-                },
-                sapporo: {
-                    tenki: 'https://tenki.jp/forecast/1/2/1400/1100/10days.html',
-                    yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
-                    jma: 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=016000&lang=cn_zt'
-                },
-                toyako: {
-                    tenki: 'https://tenki.jp/forecast/1/4/2100/1584/10days.html',
-                    yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/2100/1584.html',
-                    jma: 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=015000&lang=cn_zt'
-                },
-                asahikawa: {
-                    tenki: 'https://tenki.jp/forecast/1/1/1200/1204/10days.html',
-                    yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/1200.html',
-                    jma: 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=012000&lang=cn_zt'
-                }
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerText = '⏳ 同步中...';
+            }
+
+            const jmaOffices = {
+                tokyo: { office: '130000', area: '130010', tempStation: '44132' },
+                sapporo: { office: '016000', area: '016010', tempStation: '14163' },
+                toyako: { office: '015000', area: '015010', tempStation: '21291' },
+                asahikawa: { office: '012000', area: '012010', tempStation: '12442' }
             };
 
-            const rows = document.querySelectorAll('#weather-forecast-tbody tr');
-            rows.forEach(row => {
-                const dateStr = row.getAttribute('data-date');
-                const regionKey = row.getAttribute('data-region') || 'tokyo';
-                const tagEl = row.querySelector('.wf-src-tag');
-                if (!dateStr || !tagEl) return;
+            const forecastMap = {};
+            let updatedCount = 0;
 
-                const rowDate = new Date(dateStr + 'T00:00:00');
-                rowDate.setHours(0, 0, 0, 0);
-                const dayDiff = Math.ceil((rowDate - currentDate) / (1000 * 60 * 60 * 24));
-                const urls = regionUrls[regionKey] || regionUrls.tokyo;
+            await Promise.all(Object.entries(jmaOffices).map(async ([regionKey, cfg]) => {
+                try {
+                    const res = await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${cfg.office}.json`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const weekly = data && data[1];
+                    if (!weekly || !Array.isArray(weekly.timeSeries)) return;
 
-                if (dayDiff <= 7) {
-                    tagEl.innerHTML = `<a href="${urls.yahoo}" target="_blank" style="color:inherit; text-decoration:none;">Yahoo! 天氣</a>`;
-                } else if (dayDiff <= 14) {
-                    tagEl.innerHTML = `<a href="${urls.tenki}" target="_blank" style="color:inherit; text-decoration:none;">tenki.jp 2週間</a>`;
-                } else if (dayDiff <= 30) {
-                    tagEl.innerHTML = `<a href="${urls.tenki}" target="_blank" style="color:inherit; text-decoration:none;">tenki.jp</a>`;
-                } else {
-                    tagEl.innerHTML = `<a href="${urls.jma}" target="_blank" style="color:inherit; text-decoration:none;">JMA 統計</a>`;
+                    const wxSeries = weekly.timeSeries[0];
+                    const tempSeries = weekly.timeSeries[1];
+                    if (!wxSeries || !Array.isArray(wxSeries.timeDefines)) return;
+
+                    const wxArea = (wxSeries.areas || []).find(a => a.area && a.area.code === cfg.area) || (wxSeries.areas || [])[0];
+                    const tempArea = tempSeries && ((tempSeries.areas || []).find(a => a.area && a.area.code === cfg.tempStation) || (tempSeries.areas || [])[0]);
+
+                    wxSeries.timeDefines.forEach((iso, idx) => {
+                        const dateStr = String(iso).slice(0, 10);
+                        const code = wxArea && wxArea.weatherCodes ? wxArea.weatherCodes[idx] : '';
+                        const pop = wxArea && wxArea.pops ? wxArea.pops[idx] : '';
+                        const minT = tempArea && tempArea.tempsMin ? tempArea.tempsMin[idx] : '';
+                        const maxT = tempArea && tempArea.tempsMax ? tempArea.tempsMax[idx] : '';
+                        if (code && minT !== '' && maxT !== '') {
+                            const condLabel = JMA_CODE_TEXT[code] || '⛅ 多雲時晴';
+                            forecastMap[`${dateStr}_${regionKey}`] = {
+                                cond: `${condLabel}${pop !== '' ? ` / 降水 ${pop}%` : ''}`,
+                                temp: `${minT}°C - ${maxT}°C`,
+                                source: 'JMA / Yahoo! 7日'
+                            };
+                            updatedCount++;
+                        }
+                    });
+                } catch (e) {}
+            }));
+
+            if (updatedCount > 0) {
+                applyForecastMapToTable(forecastMap);
+                try {
+                    localStorage.setItem('jpForecastLastSyncDate', todayJst);
+                    localStorage.setItem('jpForecastCache', JSON.stringify(forecastMap));
+                } catch (e) {}
+                if (badgeEl) badgeEl.innerText = `已同步 JMA 7日 + tenki.jp 2週間 (${todayJst})`;
+                if (statusEl) {
+                    statusEl.innerHTML = `✅ 已於 <strong>${todayJst}</strong> 自動同步最新 <strong>日本氣象廳 (JMA) 7 日週間預報</strong>，其餘 8～14 日維持 <strong>tenki.jp 2週間天気</strong> 核對基準數據。`;
                 }
+            } else if (forceRefresh && statusEl) {
+                statusEl.innerHTML = `📡 目前行程日（12/12–12/19）尚未全面進入 JMA 7 日週間窗口，已保留 <strong>tenki.jp 全國 2週間天気（2026/12/03 15:00 發表）</strong> 核對基準數據。`;
+            }
+
+            if (btnEl) {
+                btnEl.disabled = false;
+                btnEl.innerText = '🔄 立即同步最新預報';
+            }
+        }
+
+        function applyForecastMapToTable(forecastMap) {
+            if (!forecastMap) return;
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr[data-date][data-region]');
+            rows.forEach(row => {
+                const key = `${row.getAttribute('data-date')}_${row.getAttribute('data-region')}`;
+                const entry = forecastMap[key];
+                if (!entry) return;
+                const condEl = row.querySelector('.wf-cond');
+                const tempEl = row.querySelector('.wf-temp');
+                const srcEl = row.querySelector('.wf-src-tag');
+                if (condEl && entry.cond) condEl.innerText = entry.cond;
+                if (tempEl && entry.temp) tempEl.innerText = entry.temp;
+                if (srcEl && entry.source) srcEl.innerText = entry.source;
             });
         }
 
-        function updateWorldClocks() {
-            const now = new Date();
-            const options = { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-            
+        // === 城巴 A28 坪石邨即時到站預報 (Citybus Open Data) ===
+        async function fetchA28Eta() {
+            const etaEl = document.getElementById('a28-eta');
+            if (!etaEl) return;
             try {
-                const hkgTime = now.toLocaleTimeString('en-GB', { ...options, timeZone: 'Asia/Hong_Kong' });
-                const jpnTime = now.toLocaleTimeString('en-GB', { ...options, timeZone: 'Asia/Tokyo' });
-                
-                const clockHkg = document.getElementById('clock-hkg');
-                const clockJpn = document.getElementById('clock-jpn');
-                
-                if (clockHkg) clockHkg.innerText = hkgTime;
-                if (clockJpn) clockJpn.innerText = jpnTime;
-            } catch (e) {
-                // 忽略時鐘格式例外
-            }
+                const res = await fetch('https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/001679/A28');
+                if (!res.ok) return;
+                const json = await res.json();
+                const list = (json && json.data || []).filter(item => item.dir === 'O' && item.eta);
+                if (list.length > 0) {
+                    const nextDt = new Date(list[0].eta);
+                    const diffMin = Math.max(0, Math.round((nextDt - new Date()) / 60000));
+                    etaEl.innerHTML = `<span class="optional-badge">🚌 下班 A28：${diffMin === 0 ? '即將抵達' : `${diffMin} 分鐘`}</span>`;
+                }
+            } catch (e) {}
         }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            try {
-                applyViewMode();
-                handleResponsiveSwitch();
-            } catch(e) {}
-
-            try { calculateTripCountdown(); } catch(e) {}
-            try { 
-                fetchLiveWeather();
-                setInterval(fetchLiveWeather, 60000);
-            } catch(e) {}
-            try { fetchTwoWeekForecast(); } catch(e) {}
-            try { calcWishlist(); } catch(e) {}
-            try {
-                loadTaxCalcState();
-                calcTaxFreeGuide();
-            } catch(e) {}
-            try { fetchLiveExchangeRate(); } catch(e) {}
-            try { renderPackingList(); } catch(e) {}
-            
-            try { 
-                fetchA28ETA();
-                setInterval(fetchA28ETA, 60000);
-            } catch(e) {}
-
-            try {
-                updateWorldClocks();
-                setInterval(updateWorldClocks, 1000);
-            } catch(e) {}
-            
-            const calcBar = document.getElementById('calc-bar');
-            if (calcBar) calcBar.style.display = 'none';
-
+        // === 全螢幕檢視器拖曳與滾輪縮放綁定 ===
+        function initViewerInteractions() {
             const viewerContent = document.getElementById('viewerContent');
-            const viewerImage = document.getElementById('viewerImage');
+            if (!viewerContent) return;
 
-            if (viewerImage && viewerContent) {
-                viewerImage.addEventListener('dragstart', (e) => e.preventDefault());
+            viewerContent.addEventListener('mousedown', (e) => {
+                isDraggingViewer = true;
+                startDragX = e.clientX - panX;
+                startDragY = e.clientY - panY;
+                viewerContent.classList.add('is-dragging');
+            });
 
-                viewerContent.addEventListener('mousedown', (e) => {
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingViewer) return;
+                panX = e.clientX - startDragX;
+                panY = e.clientY - startDragY;
+                updateViewerTransform();
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDraggingViewer) return;
+                isDraggingViewer = false;
+                viewerContent.classList.remove('is-dragging');
+            });
+
+            viewerContent.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
                     isDraggingViewer = true;
+                    startDragX = e.touches[0].clientX - panX;
+                    startDragY = e.touches[0].clientY - panY;
                     viewerContent.classList.add('is-dragging');
-                    startDragX = e.clientX - panX;
-                    startDragY = e.clientY - panY;
-                });
-                window.addEventListener('mouseup', () => {
-                    if(isDraggingViewer) {
-                        isDraggingViewer = false;
-                        viewerContent.classList.remove('is-dragging');
-                    }
-                });
-                window.addEventListener('mousemove', (e) => {
-                    if (!isDraggingViewer) return;
-                    e.preventDefault();
-                    panX = e.clientX - startDragX;
-                    panY = e.clientY - startDragY;
-                    updateViewerTransform();
-                });
+                }
+            }, { passive: true });
 
-                viewerContent.addEventListener('touchstart', (e) => {
-                    if (e.touches.length === 1) {
-                        isDraggingViewer = true;
-                        viewerContent.classList.add('is-dragging');
-                        startDragX = e.touches[0].clientX - panX;
-                        startDragY = e.touches[0].clientY - panY;
-                    }
-                }, {passive: false});
-                window.addEventListener('touchend', () => {
-                    if(isDraggingViewer) {
-                        isDraggingViewer = false;
-                        viewerContent.classList.remove('is-dragging');
-                    }
-                });
-                window.addEventListener('touchmove', (e) => {
-                    if (!isDraggingViewer || e.touches.length !== 1) return;
-                    e.preventDefault();
-                    panX = e.touches[0].clientX - startDragX;
-                    panY = e.touches[0].clientY - startDragY;
-                    updateViewerTransform();
-                }, {passive: false});
-            }
-        });
+            viewerContent.addEventListener('touchmove', (e) => {
+                if (!isDraggingViewer || e.touches.length !== 1) return;
+                panX = e.touches[0].clientX - startDragX;
+                panY = e.touches[0].clientY - startDragY;
+                updateViewerTransform();
+            }, { passive: true });
+
+            viewerContent.addEventListener('touchend', () => {
+                isDraggingViewer = false;
+                viewerContent.classList.remove('is-dragging');
+            });
+
+            viewerContent.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoomImage(e.deltaY < 0 ? 0.25 : -0.25);
+            }, { passive: false });
+        }
+
+        // === 系統初始化啟動 ===
+        function initDashboardApp() {
+            applyViewMode();
+            renderPackingList();
+            loadTaxCalcState();
+            calcTaxFreeGuide();
+            calcWishlist();
+            updateCoverPhotosByDayIndex(0);
+            initViewerInteractions();
+
+            // 立即啟動頂部資訊欄：HKT/JST 時鐘、行程倒數、即時天氣與匯率
+            updateClocksAndCountdown();
+            setInterval(updateClocksAndCountdown, 1000);
+
+            fetchLiveWeather();
+            setInterval(fetchLiveWeather, 10 * 60 * 1000);
+
+            fetchLiveExchangeRate();
+            fetchTwoWeekForecast(false);
+            fetchA28Eta();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDashboardApp);
+        } else {
+            initDashboardApp();
+        }
     </script>
 </body>
 </html>
