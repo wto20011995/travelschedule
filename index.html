@@ -1714,8 +1714,8 @@
                 <div class="timeline-item"><div class="time-box">15:38 - 17:41</div><div class="content-box"><div class="text-block">
                     <h3 class="accordion-trigger" onclick="toggleAccordion('acc-d2-shibuya')">渋谷</h3>
                     <div id="acc-d2-shibuya" class="accordion-content">
+                        <p class="sub-item"><a id="plan-link-shibuyaCafe" href="https://tabelog.com/tokyo/A1303/A130301/13230664/" target="_blank">果実園リーベル 渋谷店</a> <a id="plan-map-shibuyaCafe" href="https://maps.app.goo.gl/a2LJcB7C2QcbwLKUA" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span><button type="button" class="backup-toggle-btn" onclick="toggleBackupPlan('shibuyaCafe', this)">🔄 後備方案</button></p>
                         <p class="sub-item"><a href="https://info.hands.net/ch2/list/shibuya-sq/" target="_blank">Hands SHIBUYA SCRAMBLE SQUARE店</a> <a href="https://www.google.com/maps/search/?api=1&query=ハンズ+渋谷スクランブルスクエア店" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span> <img class="inline-sub-logo" src="https://info.hands.net/corporate_common/img/ogp.png" alt="Hands"></p>
-                        <p class="sub-item"><a href="https://www.harbs.co.jp/shop_kanto/" target="_blank">Harbs 渋谷サクラステージ店</a> <a href="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%A1%9C%E3%83%B6%E4%B8%98%E7%94%BA%EF%BC%91-%EF%BC%94++SHIBUYA%E3%82%B5%E3%82%A4%E3%83%89%EF%BC%92F+%E3%83%8F%E3%83%BC%E3%83%96%E3%82%B9%E6%B8%8B%E8%B0%B7%E3%82%B5%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E5%BA%97" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span></p>
                         <p class="sub-item"><a href="https://www.beams.co.jp/shop/js/" target="_blank">ビームス ジャパン 渋谷</a> <a href="https://maps.app.goo.gl/2frpjxEsvAA8BGTa8" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" style="max-width: 128px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt06V9NPrCnjWWkW_drze1cuFi7-D1OU0JqeHNl9Rcojn_rB2gsQV6JkU&s=10" alt="Beams Japan"></p>
                         <p class="sub-item">PARCO <a href="https://www.google.com/maps/search/?api=1&query=SHIBUYA+PARCO" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
                         <p class="sub-item">&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.nintendo.com/jp/officialstore/index.html" target="_blank">nintendo TOKYO</a> <img class="inline-sub-logo" style="max-width: 338px; max-height: 110px;" src="https://www.nintendo.com/jp/officialstore/img/info_logo_tokyo.png" alt="Nintendo"></p>
@@ -3886,6 +3886,19 @@
 
         // === UI 與排版引擎 ===
         const backupPlansData = {
+            shibuyaCafe: {
+                isBackup: false,
+                primary: {
+                    name: '果実園リーベル 渋谷店',
+                    url: 'https://tabelog.com/tokyo/A1303/A130301/13230664/',
+                    map: 'https://maps.app.goo.gl/a2LJcB7C2QcbwLKUA'
+                },
+                backup: {
+                    name: 'ロクシタンカフェ SHIBUYA TOKYO',
+                    url: 'https://tabelog.com/tokyo/A1303/A130301/13225574/',
+                    map: 'https://maps.app.goo.gl/YZ7N8j7REXCWF9LDA'
+                }
+            },
             curry: {
                 isBackup: false,
                 primary: {
