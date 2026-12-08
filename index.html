@@ -577,6 +577,12 @@
         .wf-loc-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-top: 4px; background: rgba(0, 102, 204, 0.12); color: var(--apple-blue); }
         body.dark-theme .wf-loc-badge { background: rgba(10, 132, 255, 0.22); color: #5ac8fa; }
         .wf-date-sub { color: var(--text-secondary); font-size: 13px; }
+        .wf-src-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-right: 6px; text-decoration: none; vertical-align: middle; transition: opacity 0.2s ease; }
+        .wf-src-tag:hover { opacity: 0.85; text-decoration: underline; }
+        .wf-src-tag.src-yahoo { background: rgba(255, 59, 48, 0.12); color: #d70015; border: 1px solid rgba(255, 59, 48, 0.28); }
+        body.dark-theme .wf-src-tag.src-yahoo { background: rgba(255, 69, 58, 0.22); color: #ff6961; border-color: rgba(255, 69, 58, 0.4); }
+        .wf-src-tag.src-tenki { background: rgba(0, 102, 204, 0.12); color: var(--apple-blue); border: 1px solid rgba(0, 102, 204, 0.24); }
+        body.dark-theme .wf-src-tag.src-tenki { background: rgba(10, 132, 255, 0.2); color: #5ac8fa; border-color: rgba(10, 132, 255, 0.35); }
 
         .wishlist-section-title { font-size: 28px; font-weight: 600; margin-bottom: 24px; margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); color: var(--text-main); }
         .wishlist-section-title:first-child { margin-top: 0; }
@@ -657,11 +663,49 @@
         .packing-item.checked .packing-label { text-decoration: line-through; }
 
         /* === 免稅教學懶人包專屬樣式 (支援深淺色模式與響應式) === */
+        #view-11 .store-group-container {
+            padding: 36px 38px;
+            margin-bottom: 32px;
+        }
+        #view-11 .store-title {
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            font-size: 22px;
+        }
+        .tax-quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.03);
+        }
+        .tax-quick-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .tax-quick-btn:hover {
+            border-color: var(--apple-blue);
+            color: var(--apple-blue);
+            transform: translateY(-1px);
+        }
         .tax-hero-banner {
             background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(52, 199, 89, 0.08));
             border: 1px solid rgba(0, 102, 204, 0.25);
-            border-radius: 18px;
-            padding: 20px 24px;
+            border-radius: 20px;
+            padding: 26px 30px;
             margin-bottom: 24px;
         }
         body.dark-theme .tax-hero-banner {
@@ -715,18 +759,18 @@
         }
         .tax-free-store-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-top: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
         }
         .tax-store-card {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px 16px;
+            border-radius: 16px;
+            padding: 18px 20px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
         .tax-store-card-header {
             display: flex;
@@ -735,6 +779,43 @@
             gap: 8px;
             font-weight: 700;
             font-size: 16px;
+            color: var(--text-main);
+        }
+        .tax-store-card-list {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-main);
+            list-style: none;
+        }
+        .tax-company-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .tax-company-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .tax-company-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .tax-company-logo-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tax-company-meta {
+            font-size: 14px;
+            line-height: 1.78;
             color: var(--text-main);
         }
         .tax-store-card-list {
@@ -814,16 +895,22 @@
         }
         .tax-tips-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
         }
         .tax-tip-card {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 16px;
+            border-radius: 16px;
+            padding: 20px 22px;
             font-size: 14px;
-            line-height: 1.65;
+            line-height: 1.75;
+            color: var(--text-main);
+        }
+        .tax-tip-card strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 8px;
             color: var(--text-main);
         }
         .tax-tip-card strong {
@@ -894,11 +981,14 @@
         .tax-store-table th,
         .tax-store-table td {
             text-align: left;
-            padding: 12px 14px;
+            padding: 14px 16px;
             border-bottom: 1px solid var(--border-color);
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
             vertical-align: middle;
+        }
+        .tax-store-table tbody tr:hover {
+            background: rgba(134, 134, 139, 0.06);
         }
         .tax-store-table th {
             background: var(--bg-color);
@@ -1483,7 +1573,10 @@
             body:not(.forced-desktop-mode) .tax-company-grid { grid-template-columns: 1fr; }
             body:not(.forced-desktop-mode) .tax-calc-grid { grid-template-columns: 1fr; }
             body:not(.forced-desktop-mode) .tax-calc-results { grid-template-columns: repeat(2, 1fr); }
-            body:not(.forced-desktop-mode) .tax-hero-banner { padding: 16px; }
+            body:not(.forced-desktop-mode) #view-11 .store-group-container { padding: 20px 16px !important; margin-bottom: 20px !important; }
+            body:not(.forced-desktop-mode) .tax-quick-nav { padding: 12px; gap: 8px; margin-bottom: 18px; }
+            body:not(.forced-desktop-mode) .tax-quick-btn { font-size: 12px; padding: 6px 10px; }
+            body:not(.forced-desktop-mode) .tax-hero-banner { padding: 18px 16px; }
             body:not(.forced-desktop-mode) .tax-search-input { width: 100%; }
             body:not(.forced-desktop-mode) .tax-store-table th,
             body:not(.forced-desktop-mode) .tax-store-table td { font-size: 13px !important; padding: 10px 8px !important; }
@@ -1540,7 +1633,10 @@
         body.forced-mobile-mode .tax-company-grid { grid-template-columns: 1fr; }
         body.forced-mobile-mode .tax-calc-grid { grid-template-columns: 1fr; }
         body.forced-mobile-mode .tax-calc-results { grid-template-columns: repeat(2, 1fr); }
-        body.forced-mobile-mode .tax-hero-banner { padding: 16px; }
+        body.forced-mobile-mode #view-11 .store-group-container { padding: 20px 16px !important; margin-bottom: 20px !important; }
+        body.forced-mobile-mode .tax-quick-nav { padding: 12px; gap: 8px; margin-bottom: 18px; }
+        body.forced-mobile-mode .tax-quick-btn { font-size: 12px; padding: 6px 10px; }
+        body.forced-mobile-mode .tax-hero-banner { padding: 18px 16px; }
         body.forced-mobile-mode .tax-search-input { width: 100%; }
         body.forced-mobile-mode .tax-store-table th,
         body.forced-mobile-mode .tax-store-table td { font-size: 13px !important; padding: 10px 8px !important; }
@@ -1984,12 +2080,12 @@
                         <h3 style="font-weight:600; font-size: clamp(16px, 4vw, 20px); margin: 0;">東京・北海道（札幌/洞爺湖/旭川）氣象觀測與預報矩陣</h3>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">中期預報模式 (tenki.jp 2週間天気)</div>
+                        <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">7日內：Yahoo! JAPAN 天氣 ｜ 8日以上：tenki.jp 2週間</div>
                         <button type="button" id="weather-refresh-btn" class="tax-preset-btn" onclick="fetchTwoWeekForecast(true)" style="font-size:12px; padding:4px 10px;">🔄 立即同步最新預報</button>
                     </div>
                 </div>
-                <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.5;">
-                    📡 已依 <strong>tenki.jp（全國 2週間天気・2026/12/03 15:00 發表）</strong> 核對校正基準數據，每日自動於 <strong>tenki.jp</strong> 與 <strong>Yahoo! JAPAN 天氣 / JMA 氣象廳（7日內）</strong> 同步更新；跨地區行程日已拆分為各別地點獨立顯示。
+                <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.6;">
+                    📡 系統自動依日本時間判斷：<strong>距離行程日 ≤ 7 日</strong>時自動改用 <strong>Yahoo! JAPAN 天氣（週間天気）</strong> 作為預報來源；<strong>&gt; 7 日</strong>則使用 <strong>tenki.jp（2週間天気）</strong>；跨地區行程日已拆分為各別地點獨立顯示。
                 </div>
                 <table class="weather-table">
                     <thead><tr><th>日期 / 地區</th><th>預報配置形態</th><th>基準溫度區間</th><th>資料來源 / 氣象活動指南</th></tr></thead>
@@ -1997,88 +2093,88 @@
                         <!-- 12/12 東京 -->
                         <tr data-date="2026-12-12" data-region="tokyo">
                             <td><strong>12月12日 (土)</strong><br><span class="wf-loc-badge">東京（銀座・東京駅）</span></td>
-                            <td class="wf-cond">🌧️ 曇のち雨 / 降水 70%</td>
-                            <td class="wf-temp">6°C - 9°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>首日抵達東京，傍晚起轉雨且最高僅 9°C 偏冷，前往銀座與東京站請備妥縮骨遮及防風保暖外套</td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 20%</td>
+                            <td class="wf-temp">7°C - 14°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>首日抵達東京，日間多雲時晴、氣溫約 7–14°C，傍晚前往銀座與東京站建議攜帶防風保暖外套</td>
                         </tr>
                         <!-- 12/13 東京 -->
                         <tr data-date="2026-12-13" data-region="tokyo">
                             <td><strong>12月13日 (日)</strong><br><span class="wf-loc-badge">東京（原宿・目黒・渋谷・六本木）</span></td>
-                            <td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td>
-                            <td class="wf-temp">5°C - 12°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>日間轉晴適合表參道、中目黑與澀谷步行逛街；入夜後氣溫降至 5°C，觀賞六本木欅坂燈飾注意保暖</td>
+                            <td class="wf-cond">🌧️ 曇一時雨 / 降水 50%</td>
+                            <td class="wf-temp">6°C - 13°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>原宿、中目黑與澀谷步行逛街請隨身攜帶縮骨遮；入夜後氣溫降至 6°C，觀賞六本木欅坂燈飾注意保暖</td>
                         </tr>
                         <!-- 12/14 東京 & 札幌 (分開顯示) -->
                         <tr class="wf-multi-start" data-date="2026-12-14" data-region="tokyo">
                             <td><strong>12月14日 (月)</strong><br><span class="wf-loc-badge">東京（上午・新宿／羽田）</span></td>
-                            <td class="wf-cond">🌧️ 曇一時雨 / 降水 80%</td>
-                            <td class="wf-temp">7°C - 12°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>上午前往西新宿「らぁ麺や 嶋」及移動往羽田機場降雨機率高（80%），請隨身攜帶雨具並預留交通時間</td>
+                            <td class="wf-cond">🌧️ 曇一時雨 / 降水 50%</td>
+                            <td class="wf-temp">7°C - 13°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>上午前往西新宿「らぁ麺や 嶋」及移動往羽田機場有短暫陣雨機率，請隨身攜帶雨具並預留交通時間</td>
                         </tr>
                         <tr data-date="2026-12-14" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月14日 (月)</span><br><span class="wf-loc-badge">札幌（下午抵達・薄野）</span></td>
                             <td class="wf-cond">☁️ 曇 / 降水 40%</td>
-                            <td class="wf-temp">-6°C - 0°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>由東京飛抵札幌溫差達 12°C 以上，抵新千歲機場前建議換上羽絨、雪鞋與保暖配件，晚間路面易結冰</td>
+                            <td class="wf-temp">-5°C - 0°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html" target="_blank">Yahoo! 天氣</a>由東京飛抵札幌溫差達 12°C 以上，抵新千歲機場前建議換上羽絨、雪鞋與保暖配件，晚間路面易結冰</td>
                         </tr>
                         <!-- 12/15 札幌 & 洞爺湖 (分開顯示) -->
                         <tr class="wf-multi-start" data-date="2026-12-15" data-region="sapporo">
                             <td><strong>12月15日 (火)</strong><br><span class="wf-loc-badge">札幌（上午・JR札幌）</span></td>
                             <td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td>
                             <td class="wf-temp">-6°C - -1°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>全日零下真冬日，早上由薄野往 JR 札幌站排隊根室花まる建議善用地下步行空間，室內暖氣強宜洋蔥式穿搭</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html" target="_blank">Yahoo! 天氣</a>全日零下真冬日，早上由薄野往 JR 札幌站排隊根室花まる建議善用地下步行空間，室內暖氣強宜洋蔥式穿搭</td>
                         </tr>
                         <tr data-date="2026-12-15" data-region="toyako">
                             <td><span class="wf-date-sub">↳ 12月15日 (火)</span><br><span class="wf-loc-badge">洞爺湖（下午・乃の風）</span></td>
                             <td class="wf-cond">☀️ 晴 / 降水 20%</td>
                             <td class="wf-temp">-5°C - 1°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>湖區天晴能見度佳，非常適合欣賞洞爺湖雪景與露天溫泉；湖畔夜間風寒感強，散步務必戴帽與手套</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/2100/1584.html" target="_blank">Yahoo! 天氣</a>湖區天晴能見度佳，非常適合欣賞洞爺湖雪景與露天溫泉；湖畔夜間風寒感強，散步務必戴帽與手套</td>
                         </tr>
                         <!-- 12/16 洞爺湖 & 札幌 & 旭川 (分開顯示) -->
                         <tr class="wf-multi-start" data-date="2026-12-16" data-region="toyako">
                             <td><strong>12月16日 (水)</strong><br><span class="wf-loc-badge">洞爺湖（上午・退房出發）</span></td>
                             <td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td>
                             <td class="wf-temp">-5°C - 0°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>上午氣溫偏低但天氣穩定，搭乘 10:00 接駁車返回札幌前可於湖畔短暫拍照，留意地面霜凍防滑</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/4/2100/1584/10days.html" target="_blank">tenki.jp 2週間</a>上午氣溫偏低但天氣穩定，搭乘 10:00 接駁車返回札幌前可於湖畔短暫拍照，留意地面霜凍防滑</td>
                         </tr>
                         <tr class="wf-multi-mid" data-date="2026-12-16" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">札幌（中午・札幌駅午餐）</span></td>
                             <td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td>
                             <td class="wf-temp">-8°C - -1°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>中午於札幌站周邊享用湯咖哩並轉乘 JR 往旭川，全日維持零下嚴寒，室外步行注意防風</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>中午於札幌站周邊享用湯咖哩並轉乘 JR 往旭川，全日維持零下嚴寒，室外步行注意防風</td>
                         </tr>
                         <tr data-date="2026-12-16" data-region="asahikawa">
                             <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">旭川（下午抵達・買物公園）</span></td>
                             <td class="wf-cond">☁️ 曇 / 降水 40%</td>
                             <td class="wf-temp">-13°C - -3°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp 2週間</span>道北內陸極寒低至 -13°C，傍晚步行平和通買物公園與前往大黑屋務必戴妥毛帽、頸巾、厚手套及暖暖包</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/1/1200/1204/10days.html" target="_blank">tenki.jp 2週間</a>道北內陸極寒低至 -13°C，傍晚步行平和通買物公園與前往大黑屋務必戴妥毛帽、頸巾、厚手套及暖暖包</td>
                         </tr>
                         <!-- 12/17 旭川 & 札幌 (分開顯示) -->
                         <tr class="wf-multi-start" data-date="2026-12-17" data-region="asahikawa">
                             <td><strong>12月17日 (木)</strong><br><span class="wf-loc-badge">旭川（上午・旭山動物園）</span></td>
-                            <td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫（待進入2週間）</td>
+                            <td class="wf-cond">❄️ 粉雪紛飛 / 極地低溫</td>
                             <td class="wf-temp">-10°C - -2°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>旭山動物園全程戶外且積雪深，務必穿防水防滑雪鞋與全套防寒裝備，並注意手機電池低溫掉電</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/1/1200/1204/10days.html" target="_blank">tenki.jp 2週間</a>旭山動物園全程戶外且積雪深，務必穿防水防滑雪鞋與全套防寒裝備，並注意手機電池低溫掉電</td>
                         </tr>
                         <tr data-date="2026-12-17" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月17日 (木)</span><br><span class="wf-loc-badge">札幌（傍晚抵達・大通公園）</span></td>
-                            <td class="wf-cond">⛅ 多雲偶雪 / 嚴寒（待進入2週間）</td>
+                            <td class="wf-cond">⛅ 多雲偶雪 / 嚴寒</td>
                             <td class="wf-temp">-7°C - -1°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>傍晚返回薄野並前往大通公園欣賞札幌白色燈樹節與聖誕市集，戶外停留注意保暖與鞋底防滑</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>傍晚返回薄野並前往大通公園欣賞札幌白色燈樹節與聖誕市集，戶外停留注意保暖與鞋底防滑</td>
                         </tr>
                         <!-- 12/18 札幌 -->
                         <tr data-date="2026-12-18" data-region="sapporo">
                             <td><strong>12月18日 (金)</strong><br><span class="wf-loc-badge">札幌（頭大仏・札幌駅・狸小路）</span></td>
-                            <td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒（待進入2週間）</td>
+                            <td class="wf-cond">⛅ 多雲時雪 / 乾冷嚴寒</td>
                             <td class="wf-temp">-6°C - 0°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>早上前往頭大佛郊區風雪體感較冷，下午返回札幌駅、狸小路與地下街室內外溫差大，建議易穿脫外套</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>早上前往頭大佛郊區風雪體感較冷，下午返回札幌駅、狸小路與地下街室內外溫差大，建議易穿脫外套</td>
                         </tr>
                         <!-- 12/19 札幌 -->
                         <tr data-date="2026-12-19" data-region="sapporo">
                             <td><strong>12月19日 (土)</strong><br><span class="wf-loc-badge">札幌（大通・札幌駅・新千歲機場）</span></td>
-                            <td class="wf-cond">⛅ 多雲偶雪 / 寒冷（待進入2週間）</td>
+                            <td class="wf-cond">⛅ 多雲偶雪 / 寒冷</td>
                             <td class="wf-temp">-5°C - 1°C</td>
-                            <td><span class="wf-src-tag" style="display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--banner-bg); color:var(--apple-blue); margin-right:6px;">tenki.jp</span>離境搭機日，冬季北海道偶有突發風雪影響 JR 班次，建議預留充裕時間前往新千歲機場並留意航班動態</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>離境搭機日，冬季北海道偶有突發風雪影響 JR 班次，建議預留充裕時間前往新千歲機場並留意航班動態</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2668,13 +2764,25 @@
                 <p class="tax-hero-desc">
                     日本免稅改為<strong>「購物時先付 10% 含稅價，出境經海關確認後退款」</strong>，取消消耗品密封包裝，且不分物品種類。採用哪間退稅公司與手續費由店家決定，出發前先掌握 <strong>9 間 0% 免手續費店家</strong>與<strong>主流退稅系統</strong>，回程於新千歲機場即可極速完成海關確認！
                 </p>
-                <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
+                <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
                     <a class="tax-action-link" href="https://linshibi.com/?p=53059#%E5%85%8D%E9%80%80%E7%A8%85%E6%89%8B%E7%BA%8C%E8%B2%BB%E7%9A%84%E6%97%A5%E6%9C%AC%E5%95%86%E5%AE%B6%E6%95%B4%E7%90%86_116_8AM%E6%9B%B4%E6%96%B0" target="_blank">🔗 查看林氏璧原文：免退稅手續費日本商家整理</a>
                 </div>
             </div>
 
+            <!-- 快速章節導覽列 -->
+            <div class="tax-quick-nav">
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-calc')">🧮 免稅計算機</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-zero')">🏆 9間0%免手續費</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-table')">📋 商店費率總表</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-systems')">🏢 5大退稅系統</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-gb')">🔵 Global Blue 攻略</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-compare')">⚖️ 退現金 vs 信用卡</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-hsbc')">💳 HSBC Debit 實測</button>
+                <button type="button" class="tax-quick-btn" onclick="scrollToTaxSection('tax-sec-feedback')">🗣️ 旅客實測回報</button>
+            </div>
+
             <!-- 0. 日本新制免稅計算機 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-calc">
                 <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
                     <span>🧮 日本免稅試算計算機（即時換算港幣）</span>
                     <span id="tax-calc-rate-label" style="font-size:13px; font-weight:500; color:var(--text-secondary);">匯率: ¥100 = HK$5.20</span>
@@ -2770,8 +2878,11 @@
                         <span class="tax-result-hkd" id="res-final-hkd">約 HK$0.00</span>
                         <span class="tax-result-sub">已扣優惠劵及實收退稅</span>
                     </div>
+                </div>
+            </div>
+
             <!-- 1. 9 間免手續費店家 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-zero">
                 <div class="store-title">
                     <span>🏆 9 間 0% 免退稅手續費友善店家（拿回全部 10% 消費稅！）</span>
                 </div>
@@ -2816,7 +2927,7 @@
             </div>
 
             <!-- 2. 各已知商店退稅公司及手續費總表 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-table">
                 <div class="store-title">
                     <span>📋 各已知商店所屬免稅公司及手續費總整理</span>
                 </div>
@@ -2926,9 +3037,9 @@
             </div>
 
             <!-- 3. 四大主流退稅系統比較 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-systems">
                 <div class="store-title">
-                    <span>🏢 日本四大主流退稅系統比較</span>
+                    <span>🏢 日本五大主流退稅系統比較</span>
                 </div>
                 <div class="tax-company-grid">
                     <div class="tax-company-card">
@@ -3034,7 +3145,7 @@
             </div>
 
             <!-- 4. Global Blue (環球藍聯) 深度攻略：信用卡避雷 × 4 大現金退稅管道 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-gb">
                 <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
                     <span>🔵 Global Blue（環球藍聯）深度攻略：信用卡必選 JCB × 4 大領現管道</span>
                     <span class="tax-pill-badge warn">付款與退款方式完全脫鈎</span>
@@ -3161,7 +3272,7 @@
             </div>
 
             <!-- 4.5 機場退現金 vs 退信用卡 優缺點總決策 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-compare">
                 <div class="store-title">
                     <span>⚖️ 終極抉擇：日本退稅應該「機場退現金」還是「退信用卡」？</span>
                 </div>
@@ -3202,7 +3313,7 @@
             </div>
 
             <!-- 5. HSBC World Debit Card 退稅實測 -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-hsbc">
                 <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
                     <span>💳 HSBC World Debit Card 日本退稅實測紀錄</span>
                     <span class="tax-pill-badge blue">11/3 回港 ➔ 11/9 入帳（約 6 日）</span>
@@ -3286,7 +3397,7 @@
             </div>
 
             <!-- 6. 旅客最新實測回報（北海道札幌・東京澀谷重點分店） -->
-            <div class="store-group-container">
+            <div class="store-group-container" id="tax-sec-feedback">
                 <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
                     <span>🗣️ 旅客最新退稅實測回報（札幌・渋谷重點分店）</span>
                     <span class="tax-pill-badge">行程高度相關</span>
@@ -4023,13 +4134,221 @@
             if (content) content.classList.toggle('expanded');
         }
 
+        function scrollToTaxSection(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const yOffset = -135;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
+        // === 免稅教學：商店手續費總表篩選與搜尋 ===
+        // === 每日自動同步預報引擎：距離行程日 <= 7 日改用 Yahoo! JAPAN 天氣，> 7 日維持 tenki.jp 2週間天気 ===
+        const JMA_CODE_TEXT = {
+            '100': '☀️ 晴', '101': '🌤️ 晴時々曇', '102': '🌦️ 晴一時雨', '104': '🌨️ 晴一時雪',
+            '110': '⛅ 晴のち曇', '112': '🌦️ 晴のち雨', '115': '🌨️ 晴のち雪',
+            '200': '☁️ 曇', '201': '⛅ 曇時々晴', '202': '🌧️ 曇一時雨', '204': '🌨️ 曇一時雪',
+            '210': '⛅ 曇のち晴', '212': '🌧️ 曇のち雨', '215': '❄️ 曇のち雪',
+            '300': '🌧️ 雨', '301': '🌦️ 雨時々晴', '302': '🌧️ 雨時々曇', '303': '🌨️ 雨時々雪',
+            '311': '🌦️ 雨のち晴', '313': '🌧️ 雨のち曇', '314': '🌨️ 雨のち雪',
+            '400': '❄️ 雪', '401': '🌨️ 雪時々晴', '402': '❄️ 雪時々曇', '403': '🌨️ 雪時々雨',
+            '411': '🌨️ 雪のち晴', '413': '❄️ 雪のち曇'
+        };
+
+        const FORECAST_REGION_LINKS = {
+            tokyo: {
+                yahoo: 'https://weather.yahoo.co.jp/weather/jp/13/4410.html',
+                tenki: 'https://tenki.jp/forecast/3/16/4410/13101/10days.html'
+            },
+            sapporo: {
+                yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/1400/1101.html',
+                tenki: 'https://tenki.jp/forecast/1/2/1400/1100/10days.html'
+            },
+            toyako: {
+                yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/2100/1584.html',
+                tenki: 'https://tenki.jp/forecast/1/4/2100/1584/10days.html'
+            },
+            asahikawa: {
+                yahoo: 'https://weather.yahoo.co.jp/weather/jp/1b/1200/1204.html',
+                tenki: 'https://tenki.jp/forecast/1/1/1200/1204/10days.html'
+            }
+        };
+
+        function getTodayJstDateStr() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Tokyo',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
+        }
+
+        function getDaysDiffFromJstToday(targetDateStr) {
+            const [ty, tm, td] = getTodayJstDateStr().split('-').map(Number);
+            const [y, m, d] = String(targetDateStr).split('-').map(Number);
+            const todayUtc = Date.UTC(ty, tm - 1, td);
+            const targetUtc = Date.UTC(y, m - 1, d);
+            return Math.round((targetUtc - todayUtc) / (24 * 60 * 60 * 1000));
+        }
+
+        function refreshWeatherSourceBadges() {
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr[data-date][data-region]');
+            let yahooRowsCount = 0;
+            let tenkiRowsCount = 0;
+
+            rows.forEach(row => {
+                const dateStr = row.getAttribute('data-date');
+                const regionKey = row.getAttribute('data-region');
+                const diffDays = getDaysDiffFromJstToday(dateStr);
+                const srcEl = row.querySelector('.wf-src-tag');
+                const links = FORECAST_REGION_LINKS[regionKey] || FORECAST_REGION_LINKS.tokyo;
+
+                if (!srcEl) return;
+                if (diffDays <= 7) {
+                    srcEl.innerText = 'Yahoo! 天氣';
+                    srcEl.classList.remove('src-tenki');
+                    srcEl.classList.add('src-yahoo');
+                    if (srcEl.tagName === 'A') srcEl.href = links.yahoo;
+                    yahooRowsCount++;
+                } else {
+                    srcEl.innerText = 'tenki.jp 2週間';
+                    srcEl.classList.remove('src-yahoo');
+                    srcEl.classList.add('src-tenki');
+                    if (srcEl.tagName === 'A') srcEl.href = links.tenki;
+                    tenkiRowsCount++;
+                }
+            });
+
+            const badgeEl = document.getElementById('weather-source-badge');
+            if (badgeEl) {
+                if (yahooRowsCount > 0 && tenkiRowsCount > 0) {
+                    badgeEl.innerText = `≤7日：Yahoo! JAPAN 天氣 ｜ >7日：tenki.jp 2週間`;
+                } else if (yahooRowsCount > 0) {
+                    badgeEl.innerText = `全部行程已進入 7 日內：Yahoo! JAPAN 天氣`;
+                } else {
+                    badgeEl.innerText = `中期預報模式：tenki.jp 2週間天気`;
+                }
+            }
+        }
+
+        async function fetchTwoWeekForecast(forceRefresh = false) {
+            const statusEl = document.getElementById('weather-sync-status');
+            const btnEl = document.getElementById('weather-refresh-btn');
+            const tbody = document.getElementById('weather-forecast-tbody');
+            if (!tbody) return;
+
+            // 先依目前日本時間即時切換各列資料來源標籤（≤ 7 日用 Yahoo! 天氣，> 7 日用 tenki.jp）
+            refreshWeatherSourceBadges();
+
+            const todayJst = getTodayJstDateStr();
+
+            // 檢查今日是否已自動同步過（非手動強制更新時）
+            if (!forceRefresh) {
+                try {
+                    const lastSync = localStorage.getItem('jpForecastLastSyncDate_v2');
+                    if (lastSync === todayJst) {
+                        const cached = JSON.parse(localStorage.getItem('jpForecastCache_v2') || '{}');
+                        applyForecastMapToTable(cached);
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerText = '⏳ 同步中...';
+            }
+
+            const jmaOffices = {
+                tokyo: { office: '130000', area: '130010', tempStation: '44132' },
+                sapporo: { office: '016000', area: '016010', tempStation: '14163' },
+                toyako: { office: '015000', area: '015010', tempStation: '21291' },
+                asahikawa: { office: '012000', area: '012010', tempStation: '12442' }
+            };
+
+            const forecastMap = {};
+            let updatedCount = 0;
+
+            await Promise.all(Object.entries(jmaOffices).map(async ([regionKey, cfg]) => {
+                try {
+                    const res = await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${cfg.office}.json`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const weekly = data && data[1];
+                    if (!weekly || !Array.isArray(weekly.timeSeries)) return;
+
+                    const wxSeries = weekly.timeSeries[0];
+                    const tempSeries = weekly.timeSeries[1];
+                    if (!wxSeries || !Array.isArray(wxSeries.timeDefines)) return;
+
+                    const wxArea = (wxSeries.areas || []).find(a => a.area && a.area.code === cfg.area) || (wxSeries.areas || [])[0];
+                    const tempArea = tempSeries && ((tempSeries.areas || []).find(a => a.area && a.area.code === cfg.tempStation) || (tempSeries.areas || [])[0]);
+
+                    wxSeries.timeDefines.forEach((iso, idx) => {
+                        const dateStr = String(iso).slice(0, 10);
+                        const diffDays = getDaysDiffFromJstToday(dateStr);
+                        // 僅在距離行程日 <= 7 日時以 Yahoo! JAPAN 天氣 / 氣象廳 7 日週間數據覆寫
+                        if (diffDays > 7) return;
+                        const code = wxArea && wxArea.weatherCodes ? wxArea.weatherCodes[idx] : '';
+                        const pop = wxArea && wxArea.pops ? wxArea.pops[idx] : '';
+                        const minT = tempArea && tempArea.tempsMin ? tempArea.tempsMin[idx] : '';
+                        const maxT = tempArea && tempArea.tempsMax ? tempArea.tempsMax[idx] : '';
+                        if (code && minT !== '' && maxT !== '') {
+                            const condLabel = JMA_CODE_TEXT[code] || '⛅ 多雲時晴';
+                            forecastMap[`${dateStr}_${regionKey}`] = {
+                                cond: `${condLabel}${pop !== '' ? ` / 降水 ${pop}%` : ''}`,
+                                temp: `${minT}°C - ${maxT}°C`,
+                                source: 'Yahoo! 天氣'
+                            };
+                            updatedCount++;
+                        }
+                    });
+                } catch (e) {}
+            }));
+
+            if (updatedCount > 0) {
+                applyForecastMapToTable(forecastMap);
+                try {
+                    localStorage.setItem('jpForecastLastSyncDate_v2', todayJst);
+                    localStorage.setItem('jpForecastCache_v2', JSON.stringify(forecastMap));
+                } catch (e) {}
+                if (statusEl) {
+                    statusEl.innerHTML = `✅ 已於 <strong>${todayJst}</strong> 自動同步：距離行程日 <strong>≤ 7 日</strong>（點擊紅色標籤直連 <strong>Yahoo! JAPAN 天氣</strong>）已更新為最新 7 日週間預報；<strong>&gt; 7 日</strong>維持 <strong>tenki.jp 2週間天気</strong>。`;
+                }
+            } else if (forceRefresh && statusEl) {
+                statusEl.innerHTML = `📡 已依 <strong>${todayJst}</strong> 檢查日期：<strong>≤ 7 日</strong>顯示 <strong>Yahoo! JAPAN 天氣</strong> 來源與連結，<strong>&gt; 7 日</strong>顯示 <strong>tenki.jp 2週間天気</strong> 來源與連結。`;
+            }
+
+            refreshWeatherSourceBadges();
+
+            if (btnEl) {
+                btnEl.disabled = false;
+                btnEl.innerText = '🔄 立即同步最新預報';
+            }
+        }
+
+        function applyForecastMapToTable(forecastMap) {
+            if (!forecastMap) return;
+            const rows = document.querySelectorAll('#weather-forecast-tbody tr[data-date][data-region]');
+            rows.forEach(row => {
+                const key = `${row.getAttribute('data-date')}_${row.getAttribute('data-region')}`;
+                const entry = forecastMap[key];
+                if (!entry) return;
+                const condEl = row.querySelector('.wf-cond');
+                const tempEl = row.querySelector('.wf-temp');
+                if (condEl && entry.cond) condEl.innerText = entry.cond;
+                if (tempEl && entry.temp) tempEl.innerText = entry.temp;
+            });
+            refreshWeatherSourceBadges();
+        }
+
         // === 免稅教學：商店手續費總表篩選與搜尋 ===
         let currentTaxStoreFilter = 'all';
 
         function setTaxStoreFilter(filterKey, btnEl) {
-            currentTaxStoreFilter = filterKey;
-            const pills = document.querySelectorAll('#tax-filter-pills .tax-filter-btn');
-            pills.forEach(p => p.classList.remove('active'));
+            currentTaxStoreFilter = filterKey || 'all';
+            const btns = document.querySelectorAll('#tax-filter-pills .tax-filter-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
             filterTaxStores();
         }
@@ -4595,129 +4914,6 @@
                     titleEl.innerText = `2026東京/北海道`;
                 }
             }
-        }
-
-        // === 每日自動同步預報引擎：優先直接讀取 JMA 官方 7 日週間預報與 tenki.jp（2週間天気） ===
-        const JMA_CODE_TEXT = {
-            '100': '☀️ 晴', '101': '🌤️ 晴時々曇', '102': '🌦️ 晴一時雨', '104': '🌨️ 晴一時雪',
-            '110': '⛅ 晴のち曇', '112': '🌦️ 晴のち雨', '115': '🌨️ 晴のち雪',
-            '200': '☁️ 曇', '201': '⛅ 曇時々晴', '202': '🌧️ 曇一時雨', '204': '🌨️ 曇一時雪',
-            '210': '⛅ 曇のち晴', '212': '🌧️ 曇のち雨', '215': '❄️ 曇のち雪',
-            '300': '🌧️ 雨', '301': '🌦️ 雨時々晴', '302': '🌧️ 雨時々曇', '303': '🌨️ 雨時々雪',
-            '311': '🌦️ 雨のち晴', '313': '🌧️ 雨のち曇', '314': '🌨️ 雨のち雪',
-            '400': '❄️ 雪', '401': '🌨️ 雪時々晴', '402': '❄️ 雪時々曇', '403': '🌨️ 雪時々雨',
-            '411': '🌨️ 雪のち晴', '413': '❄️ 雪のち曇'
-        };
-
-        async function fetchTwoWeekForecast(forceRefresh = false) {
-            const statusEl = document.getElementById('weather-sync-status');
-            const badgeEl = document.getElementById('weather-source-badge');
-            const btnEl = document.getElementById('weather-refresh-btn');
-            const tbody = document.getElementById('weather-forecast-tbody');
-            if (!tbody) return;
-
-            const todayJst = new Intl.DateTimeFormat('en-CA', {
-                timeZone: 'Asia/Tokyo',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit'
-            }).format(new Date());
-
-            // 檢查今日是否已自動同步過（非手動強制更新時）
-            if (!forceRefresh) {
-                try {
-                    const lastSync = localStorage.getItem('jpForecastLastSyncDate');
-                    if (lastSync === todayJst) {
-                        const cached = JSON.parse(localStorage.getItem('jpForecastCache') || '{}');
-                        applyForecastMapToTable(cached);
-                        return;
-                    }
-                } catch (e) {}
-            }
-
-            if (btnEl) {
-                btnEl.disabled = true;
-                btnEl.innerText = '⏳ 同步中...';
-            }
-
-            const jmaOffices = {
-                tokyo: { office: '130000', area: '130010', tempStation: '44132' },
-                sapporo: { office: '016000', area: '016010', tempStation: '14163' },
-                toyako: { office: '015000', area: '015010', tempStation: '21291' },
-                asahikawa: { office: '012000', area: '012010', tempStation: '12442' }
-            };
-
-            const forecastMap = {};
-            let updatedCount = 0;
-
-            await Promise.all(Object.entries(jmaOffices).map(async ([regionKey, cfg]) => {
-                try {
-                    const res = await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${cfg.office}.json`);
-                    if (!res.ok) return;
-                    const data = await res.json();
-                    const weekly = data && data[1];
-                    if (!weekly || !Array.isArray(weekly.timeSeries)) return;
-
-                    const wxSeries = weekly.timeSeries[0];
-                    const tempSeries = weekly.timeSeries[1];
-                    if (!wxSeries || !Array.isArray(wxSeries.timeDefines)) return;
-
-                    const wxArea = (wxSeries.areas || []).find(a => a.area && a.area.code === cfg.area) || (wxSeries.areas || [])[0];
-                    const tempArea = tempSeries && ((tempSeries.areas || []).find(a => a.area && a.area.code === cfg.tempStation) || (tempSeries.areas || [])[0]);
-
-                    wxSeries.timeDefines.forEach((iso, idx) => {
-                        const dateStr = String(iso).slice(0, 10);
-                        const code = wxArea && wxArea.weatherCodes ? wxArea.weatherCodes[idx] : '';
-                        const pop = wxArea && wxArea.pops ? wxArea.pops[idx] : '';
-                        const minT = tempArea && tempArea.tempsMin ? tempArea.tempsMin[idx] : '';
-                        const maxT = tempArea && tempArea.tempsMax ? tempArea.tempsMax[idx] : '';
-                        if (code && minT !== '' && maxT !== '') {
-                            const condLabel = JMA_CODE_TEXT[code] || '⛅ 多雲時晴';
-                            forecastMap[`${dateStr}_${regionKey}`] = {
-                                cond: `${condLabel}${pop !== '' ? ` / 降水 ${pop}%` : ''}`,
-                                temp: `${minT}°C - ${maxT}°C`,
-                                source: 'JMA / Yahoo! 7日'
-                            };
-                            updatedCount++;
-                        }
-                    });
-                } catch (e) {}
-            }));
-
-            if (updatedCount > 0) {
-                applyForecastMapToTable(forecastMap);
-                try {
-                    localStorage.setItem('jpForecastLastSyncDate', todayJst);
-                    localStorage.setItem('jpForecastCache', JSON.stringify(forecastMap));
-                } catch (e) {}
-                if (badgeEl) badgeEl.innerText = `已同步 JMA 7日 + tenki.jp 2週間 (${todayJst})`;
-                if (statusEl) {
-                    statusEl.innerHTML = `✅ 已於 <strong>${todayJst}</strong> 自動同步最新 <strong>日本氣象廳 (JMA) 7 日週間預報</strong>，其餘 8～14 日維持 <strong>tenki.jp 2週間天気</strong> 核對基準數據。`;
-                }
-            } else if (forceRefresh && statusEl) {
-                statusEl.innerHTML = `📡 目前行程日（12/12–12/19）尚未全面進入 JMA 7 日週間窗口，已保留 <strong>tenki.jp 全國 2週間天気（2026/12/03 15:00 發表）</strong> 核對基準數據。`;
-            }
-
-            if (btnEl) {
-                btnEl.disabled = false;
-                btnEl.innerText = '🔄 立即同步最新預報';
-            }
-        }
-
-        function applyForecastMapToTable(forecastMap) {
-            if (!forecastMap) return;
-            const rows = document.querySelectorAll('#weather-forecast-tbody tr[data-date][data-region]');
-            rows.forEach(row => {
-                const key = `${row.getAttribute('data-date')}_${row.getAttribute('data-region')}`;
-                const entry = forecastMap[key];
-                if (!entry) return;
-                const condEl = row.querySelector('.wf-cond');
-                const tempEl = row.querySelector('.wf-temp');
-                const srcEl = row.querySelector('.wf-src-tag');
-                if (condEl && entry.cond) condEl.innerText = entry.cond;
-                if (tempEl && entry.temp) tempEl.innerText = entry.temp;
-                if (srcEl && entry.source) srcEl.innerText = entry.source;
-            });
         }
 
         // === 城巴 A28 坪石邨即時到站預報 (Citybus Open Data) ===
