@@ -5022,6 +5022,19 @@
             const endUtc = Date.UTC(2026, 11, 19);   // 2026-12-19
             const diffDays = Math.round((startUtc - todayUtc) / (24 * 60 * 60 * 1000));
 
+            const titleEl = document.getElementById('nav-header-title');
+            if (titleEl) {
+                if (diffDays > 0) {
+                    titleEl.innerText = `2026東京/北海道 ｜ 距離出發還有 ${diffDays} 日`;
+                } else if (todayUtc >= startUtc && todayUtc <= endUtc) {
+                    const tripDay = Math.floor((todayUtc - startUtc) / (24 * 60 * 60 * 1000)) + 1;
+                    titleEl.innerText = `2026東京/北海道 ｜ 旅程第 ${tripDay} 日 (D${tripDay})`;
+                } else {
+                    titleEl.innerText = `2026東京/北海道`;
+                }
+            }
+        }
+
         // === 城巴 A28 坪石邨即時到站預報 (完整支援官方 v1/citybus-nwfb 及 v2/citybus 兩代端點) ===
         async function fetchCitybusApiJson(resource, subPath = '') {
             const cleanSub = subPath ? `/${subPath.replace(/^\/+/, '')}` : '';
