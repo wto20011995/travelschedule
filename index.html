@@ -587,6 +587,91 @@
         .wishlist-section-title { font-size: 28px; font-weight: 600; margin-bottom: 24px; margin-top: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); color: var(--text-main); }
         .wishlist-section-title:first-child { margin-top: 0; }
 
+        /* 購物清單多頁切換與商店快速導覽列 */
+        .wishlist-pagination-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.03);
+        }
+        .wishlist-pagination-bar.bottom {
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+        .wishlist-page-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .wishlist-page-btns {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .wishlist-page-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .wishlist-page-btn:hover:not(:disabled) {
+            border-color: var(--apple-blue);
+            color: var(--apple-blue);
+        }
+        .wishlist-page-btn.active {
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: var(--bg-color);
+        }
+        .wishlist-page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .wishlist-store-jumps {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .wishlist-jump-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .wishlist-jump-btn:hover,
+        .wishlist-jump-btn.active {
+            background: rgba(0, 102, 204, 0.12);
+            border-color: var(--apple-blue);
+            color: var(--apple-blue);
+        }
+        body.dark-theme .wishlist-jump-btn:hover,
+        body.dark-theme .wishlist-jump-btn.active {
+            background: rgba(10, 132, 255, 0.22);
+            color: #5ac8fa;
+        }
+
         .store-group-container { background: var(--card-bg); border-radius: 22px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.03); margin-bottom: 24px; border: 1px solid var(--border-color); }
         .store-title { font-size: 22px; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; }
         .store-logo-icon { max-height: 36px; max-width: 140px; object-fit: contain; }
@@ -1734,13 +1819,14 @@
                     <div id="acc-d1-ginza" class="accordion-content">
                         <p class="sub-item"><a href="https://tabelog.com/tokyo/A1301/A130101/13323577/" target="_blank">DOLCE TACUBO GINZA</a> <a href="https://www.google.com/maps/search/?api=1&query=DOLCE+TACUBO+GINZA" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span></p>
                         <p class="sub-item">GINZA SIX <a href="https://www.google.com/maps/search/?api=1&query=GINZA+SIX" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
+                        <p class="sub-item">&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://store.tsite.jp/ginza/?srsltid=AY6E960zpZ1kShE-l5Gt0IaDqn4REkahrUQGpb_qwYDeyzufe00b647b" target="_blank">銀座 蔦屋書店</a> <a href="https://www.google.com/maps/search/?api=1&query=銀座+蔦屋書店+GINZA+SIX" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://store.tsite.jp/static_contents/site/tsite/portal/img/og.jpg" alt="Tsutaya"></p>
                         <p class="sub-item"><a href="https://nagano-info.jp/tenpo_nm/ginza/index.html" target="_blank">ナガノマーケット GINZA店</a> <a href="https://www.google.com/maps/search/?api=1&query=ナガノマーケット+GINZA" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span></p>
-                        <p class="sub-item">Uniqlo TOKYO <a href="https://maps.app.goo.gl/Fd5Lg7i4DhA2B7RS8" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UNIQLO_logo.svg/3840px-UNIQLO_logo.svg.png" alt="Uniqlo"></p>
-                        <p class="sub-item">無印良品銀座 <a href="https://www.google.com/maps/search/?api=1&query=無印良品+銀座" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg?utm_source=zh-yue.wikipedia.org&utm_campaign=index&utm_content=original" alt="Muji"></p>
+                        <p class="sub-item"><a href="https://map.uniqlo.com/jp/ja/detail/10101701" target="_blank">Uniqlo TOKYO</a> <a href="https://maps.app.goo.gl/Fd5Lg7i4DhA2B7RS8" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UNIQLO_logo.svg/3840px-UNIQLO_logo.svg.png" alt="Uniqlo"></p>
+                        <p class="sub-item"><a href="https://shop.muji.com/jp/ginza/" target="_blank">無印良品銀座</a> <a href="https://www.google.com/maps/search/?api=1&query=無印良品+銀座" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg?utm_source=zh-yue.wikipedia.org&utm_campaign=index&utm_content=original" alt="Muji"></p>
                         <p class="sub-item"><a href="https://www.loft.co.jp/ginzaloft/" target="_blank">銀座ロフト</a> <a href="https://www.google.com/maps/search/?api=1&query=銀座ロフト" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span> <img class="inline-sub-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/The_loft_corp_logo.svg/3840px-The_loft_corp_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Loft"></p>
                         <p class="sub-item"><a href="https://shiro-shiro.jp/ec/ext/shop/ginza/index.html" target="_blank">SHIRO 銀座本店</a> <a href="https://www.google.com/maps/search/?api=1&query=SHIRO+銀座本店" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <span class="optional-badge">Optional</span> <img class="inline-sub-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKOjmIF-kBiCpkKlF1eeSETaH0M_e9EZ-MwA&s" alt="SHIRO"></p>
                         <p class="sub-item"><a href="https://www.isseymiyake.com/pages/storesdetail?shop_code=292" target="_blank">ISSEY MIYAKE GINZA / 442</a> <a href="https://www.google.com/maps/search/?api=1&query=ISSEY+MIYAKE+GINZA+442" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a> <img class="inline-sub-logo" src="https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg" alt="Issey Miyake"></p>
-                        <p class="sub-item">Apple 銀座 <a href="https://www.google.com/maps/search/?api=1&query=Apple+銀座" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
+                        <p class="sub-item"><a href="https://www.apple.com/jp/retail/ginza/" target="_blank">Apple 銀座</a> <a href="https://www.google.com/maps/search/?api=1&query=Apple+銀座" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p>
                     </div>
                 </div></div></div>
 
@@ -1831,7 +1917,7 @@
                 <div class="timeline-item"><div class="time-box">19:37 - 20:13</div><div class="content-box"><div class="text-block"><p>南阿佐ヶ谷 → 六本木</p></div></div></div>
                 <div class="timeline-item"><div class="time-box">20:18 - 20:38</div><div class="content-box"><div class="text-block"><p><a href="https://tokyo.letsgojp.com/archives/404695/" target="_blank">六本木欅坂「SNOW & BLUE」</a> <a href="https://www.google.com/maps/search/?api=1&query=六本木けやき坂通り" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p></div></div></div>
                 <div class="timeline-item"><div class="time-box">20:46 - 20:49</div><div class="content-box"><div class="text-block"><p>六本木 → 神谷町</p></div></div></div>
-                <div class="timeline-item"><div class="time-box">20:51 - 21:10</div><div class="content-box"><div class="text-block"><p><a href="https://www.family.co.jp/famima.html" target="_blank">FAMIMA PARK AZABUDAI</a> <a href="https://maps.app.goo.gl/yQowecaESet7R3zEA" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p></div></div></div>
+                <div class="timeline-item"><div class="time-box">20:51 - 21:10</div><div class="content-box"><div class="timeline-left-img-container"><img src="https://www.family.co.jp/content/dam/family/famima/assets/images/logo/FAMIMA_logo_color.svg?v=sha384-6HwtYM1KimWU2i/OqQzC59wrXU7EUxWxabeLdIOxYP9zxpchgt+LGNBsGTKP6H4O" alt="FAMIMA PARK AZABUDAI"></div><div class="text-block"><p><a href="https://www.family.co.jp/famima.html" target="_blank">FAMIMA PARK AZABUDAI</a> <a href="https://maps.app.goo.gl/yQowecaESet7R3zEA" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p></div></div></div>
                 <div class="timeline-item"><div class="time-box">21:12 - 21:18</div><div class="content-box"><div class="text-block"><p>神谷町 → 銀座</p></div></div></div>
                 <div class="timeline-item"><div class="time-box">21:35 回到酒店</div><div class="content-box"><div class="text-block"><p><a href="https://sotetsu-hotels.com/fresa-inn/ginza7/" target="_blank">相鉄フレッサイン七丁目</a> <a href="https://www.google.com/maps/search/?api=1&query=相鉄フレッサイン+銀座七丁目" target="_blank" class="map-btn"><img src="https://static.vecteezy.com/system/resources/previews/016/716/478/non_2x/google-maps-icon-free-png.png" alt="Map"></a></p></div></div></div>
             </div>
@@ -2200,8 +2286,11 @@
 
         <!-- =================== 🛍️ WISHLIST PANELS =================== -->
         <div id="view-9" class="view-panel">
-            <h2 class="wishlist-section-title">🛒 購物清單</h2>
-            <div class="store-group-container">
+            <!-- 頂部多頁切換與商店快速導覽列 -->
+            <div class="wishlist-pagination-bar" id="wishlist-pagination-top"></div>
+
+            <h2 class="wishlist-section-title" id="wishlist-sec-buy">🛒 購物清單</h2>
+            <div class="store-group-container" data-section="🛒 購物清單" data-store="SHIRO">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKOjmIF-kBiCpkKlF1eeSETaH0M_e9EZ-MwA&s" alt="SHIRO">
                     <span><a href="https://shiro-shiro.jp/ec/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">SHIRO</a></span>
@@ -2406,7 +2495,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container">
+            <div class="store-group-container" data-section="🛒 購物清單" data-store="MUJI">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg?utm_source=zh-yue.wikipedia.org&utm_campaign=index&utm_content=original" alt="MUJI">
                     <span><a href="https://www.muji.com/jp/ja/special-feature/store-top/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">MUJI</a></span>
@@ -2477,19 +2566,48 @@
                     </div>
                     <div class="wishlist-row-img-frame" onclick="openViewer('https://www.muji.com/jp/ja/special-feature/store-top/food/sweets/chocolate/images/products/4550723819121_01_org.jpg')"><img src="https://www.muji.com/jp/ja/special-feature/store-top/food/sweets/chocolate/images/products/4550723819121_01_org.jpg" alt="ふたつの味わいが楽しめる、マカロンショコラ"></div>
                 </div>
+                <div class="wishlist-item-row">
+                    <div class="wishlist-item-left">
+                        <input type="checkbox" class="item-checkbox" data-price="990" data-tax="1.1" onchange="calcWishlist()">
+                        <div class="item-text-content">
+                            <h4><a href="https://item.rakuten.co.jp/mujirushi-ryohin/4550584874918/" target="_blank">ボトル乾燥スティック・約長さ２２ｃｍ・オフ白</a></h4>
+                            <p>MUJI 水壺專用吸濕乾燥棒（長度約 22cm・米白色）。</p>
+                            <div class="item-price-row">
+                                <span class="price-tag">¥990（消費税込）</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                                    <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="item-extra-inputs">
+                                <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://shop.r10s.jp/mujirushi-ryohin/cabinet/item48/4550584874918_05.jpg')"><img src="https://shop.r10s.jp/mujirushi-ryohin/cabinet/item48/4550584874918_05.jpg" alt="ボトル乾燥スティック・約長さ２２ｃｍ・オフ白"></div>
+                </div>
             </div>
 
-            <h2 class="wishlist-section-title">👀 留意清單</h2>
-            <div class="store-group-container">
+            <h2 class="wishlist-section-title" id="wishlist-sec-watch">👀 留意清單</h2>
+            <div class="store-group-container" data-section="👀 留意清單" data-store="ISSEY MIYAKE">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg" alt="ISSEY MIYAKE">
-                    <span><a href="https://www.isseymiyake.com/pages/stores" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ISSEY MIYAKE</a></span>
+                    <span><a href="https://www.isseymiyake.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ISSEY MIYAKE</a></span>
+                </div>
+                <div class="shopping-tag-list" style="margin-top:0; margin-bottom:14px;">
+                    <a class="shopping-tag" href="https://www.isseymiyake.com/pages/storesdetail?shop_code=292" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 ISSEY MIYAKE GINZA / 442</a>
+                    <a class="shopping-tag" href="https://www.isseymiyake.com/pages/storesdetail?shop_code=273" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 IM MEN / AOYAMA</a>
+                    <a class="shopping-tag" href="https://www.isseymiyake.com/pages/storesdetail?shop_code=247" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 HOMME PLISSÉ / AOYAMA</a>
+                    <a class="shopping-tag" href="https://www.isseymiyake.com/pages/storesdetail?shop_code=42" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 HOMME PLISSÉ / DAIKANYAMA</a>
+                    <a class="shopping-tag" href="https://www.isseymiyake.com/pages/storesdetail?shop_code=254" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 ISSEY MIYAKE SHIBUYA</a>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
                         <input type="checkbox" class="item-checkbox" data-price="77000" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
-                            <h4><a href="https://www.isseymiyake.com/products/hp63jf248?variant=48108065259738" target="_blank">HOMME PLISSÉ ISSEY MIYAKE BLEND OF LIGHTS (Blue, Size 2)</a></h4>
+                            <h4><a href="https://www.isseymiyake.com/products/hp63jf248" target="_blank">HOMME PLISSÉ ISSEY MIYAKE BLEND OF LIGHTS (Blue, Size 2)</a></h4>
                             <p>商品番號：HP63JF248（Blue, Size 2）。<br>長褲的特色在於條紋圖案在直線和平行兩個方向上呈現漸變效果。採用兩條褲管融為一體的廓形，外側疊加的褲管部分亦可穿著。隨著觀看角度或視角的變化，條紋圖案會呈現不同的視覺效果。兩側分別設有口袋，腰部設有抽繩。前門襟為羈扣款式。本商品每一件的圖案各不相同。敬請周知。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥77,000（税込）</span>
@@ -2501,17 +2619,17 @@
                             </div>
                             <div class="item-extra-inputs">
                                 <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
-                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF248-m-03.jpg?width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF248-m-03.jpg?width=1946" alt="HOMME PLISSÉ BLEND OF LIGHTS" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF248-m-01.jpg?width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF248-m-01.jpg?width=1946" alt="HOMME PLISSÉ ISSEY MIYAKE BLEND OF LIGHTS (Blue, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
                         <input type="checkbox" class="item-checkbox" data-price="29700" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
-                            <h4><a href="https://www.isseymiyake.com/products/hp63jk113" target="_blank">HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER(Black, Size 2)</a></h4>
+                            <h4><a href="https://www.isseymiyake.com/products/hp63jk113" target="_blank">HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER (Black, Size 2)</a></h4>
                             <p>商品番號：HP63JK113（Black, Size 2）。<br>半高領長袖上衣採用清澈空氣中灑落的柔和光線為靈感的配色。布料具有聚酯纖維特有的速乾性，同時輕盈易攜，穿著輕盈舒適。既適合單穿，也易於與其他單品搭配，方便疊穿。兩側均設有開衩。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥29,700（税込）</span>
@@ -2523,11 +2641,11 @@
                             </div>
                             <div class="item-extra-inputs">
                                 <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
-                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JK113-m-01.jpg?v=1793319981&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JK113-m-01.jpg?v=1793319981&width=1946" alt="HOMME PLISSÉ MONTHLY COLORS : NOVEMBER"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JK113-m-01.jpg?width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JK113-m-01.jpg?width=1946" alt="HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : NOVEMBER (Black, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
@@ -2545,11 +2663,11 @@
                             </div>
                             <div class="item-extra-inputs">
                                 <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
-                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF217-m-03.jpg?v=1793319965&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF217-m-03.jpg?v=1793319965&width=1946" alt="HOMME PLISSÉ SLANT CARGO"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF217-m-01.jpg?width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF217-m-01.jpg?width=1946" alt="HOMME PLISSÉ ISSEY MIYAKE SLANT CARGO (Shadow Navy, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
@@ -2567,11 +2685,11 @@
                             </div>
                             <div class="item-extra-inputs">
                                 <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
-                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF124-m-01.jpg?v=1795998746&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF124-m-01.jpg?v=1795998746&width=1946" alt="HOMME PLISSÉ MONTHLY COLORS : DECEMBER" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF124-m-01.jpg?v=1795998746&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF124-m-01.jpg?v=1795998746&width=1946" alt="HOMME PLISSÉ ISSEY MIYAKE MONTHLY COLORS : DECEMBER (Black, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
@@ -2589,20 +2707,55 @@
                             </div>
                             <div class="item-extra-inputs">
                                 <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
-                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF207-m-03.jpg?v=1795998667&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF207-m-03.jpg?v=1795998667&width=1946" alt="HOMME PLISSÉ FADING" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/HP63JF207-m-03.jpg?v=1795998667&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/HP63JF207-m-03.jpg?v=1795998667&width=1946" alt="HOMME PLISSÉ ISSEY MIYAKE FADING (Darkness Brown, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
                 </div>
                 <div class="wishlist-item-row">
                     <div class="wishlist-item-left">
                         <input type="checkbox" class="item-checkbox" data-price="104500" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
-                            <h4><a href="https://www.isseymiyake.com/products/la63ff332?" target="_blank">IM MEN SELVEDGE WOOL(Black, Size 2)</a></h4>
+                            <h4><a href="https://www.isseymiyake.com/products/la63ff332?" target="_blank">IM MEN SELVEDGE WOOL (Black, Size 2)</a></h4>
                             <p>商品番號：LA63FF332（Black, Size 2）。<br>長褲採用來自日本著名毛織物產地尾州的羊毛布料，布邊處織有「IM MEN」字樣。其設計以可折疊成正方形的結構為基礎，穿著時會自然形成富有流動感的褶皺與垂墜效果。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥104,500（税込）</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                                    <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="item-extra-inputs">
+                                <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="3" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/LA63FF332-m-02.jpg?v=1795998546&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/LA63FF332-m-02.jpg?v=1795998546&width=1946" alt="IM MEN SELVEDGE WOOL (Black, Size 2)" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
+                </div>
+            </div>
+
+            <div class="store-group-container" data-section="👀 留意清單" data-store="PORTER">
+                <div class="store-title">
+                    <img class="store-logo-icon" src="https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430" alt="PORTER">
+                    <span><a href="https://www.yoshidakaban.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">PORTER（吉田カバン）</a></span>
+                </div>
+                <div class="shopping-tag-list" style="margin-top:0; margin-bottom:14px;">
+                    <a class="shopping-tag" href="https://www.yoshidakaban.com/shopinfo/porter/tokyo/" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 PORTER TOKYO</a>
+                    <a class="shopping-tag" href="https://www.yoshidakaban.com/shopinfo/porter/omotesando/" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 PORTER OMOTESANDO</a>
+                    <a class="shopping-tag" href="https://www.yoshidakaban.com/shopinfo/px/px_shibuya/" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 PORTER EXCHANGE SHIBUYA</a>
+                    <a class="shopping-tag" href="https://www.yoshidakaban.com/shopinfo/potr/sapporo/" target="_blank" style="text-decoration:none; color:var(--apple-blue);">📍 POTR SAPPORO</a>
+                </div>
+                <div class="wishlist-item-row">
+                    <div class="wishlist-item-left">
+                        <input type="checkbox" class="item-checkbox" data-price="35200" data-tax="1.1" onchange="calcWishlist()">
+                        <div class="item-text-content">
+                            <h4><a href="https://www.yoshidakaban.com/product/114053.html" target="_blank">PORTER / KINCHAKU SAC TATE</a></h4>
+                            <p>PORTER 直立式束口斜孭袋（商品番號：114053）。</p>
+                            <div class="item-price-row">
+                                <span class="price-tag">¥35,200 税込</span>
                                 <div class="qty-control">
                                     <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
                                     <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
@@ -2615,11 +2768,77 @@
                             </div>
                         </div>
                     </div>
-                    <div class="wishlist-row-img-frame" onclick="openViewer('https://www.isseymiyake.com/cdn/shop/files/LA63FF332-m-02.jpg?v=1795998546&width=1946')"><img src="https://www.isseymiyake.com/cdn/shop/files/LA63FF332-m-02.jpg?v=1795998546&width=1946" alt="IM MEN SELVEDGE WOOL" onerror="this.src='https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg'"></div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/114/114053/114053_db01.jpg?20261207202101')"><img src="https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/114/114053/114053_db01.jpg?20261207202101" alt="PORTER / KINCHAKU SAC TATE" onerror="this.src='https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430'"></div>
+                </div>
+                <div class="wishlist-item-row">
+                    <div class="wishlist-item-left">
+                        <input type="checkbox" class="item-checkbox" data-price="37400" data-tax="1.1" onchange="calcWishlist()">
+                        <div class="item-text-content">
+                            <h4><a href="https://www.yoshidakaban.com/product/114052.html" target="_blank">PORTER / KINCHAKU SAC YOKO</a></h4>
+                            <p>PORTER 橫向束口斜孭袋（商品番號：114052）。</p>
+                            <div class="item-price-row">
+                                <span class="price-tag">¥37,400 税込</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                                    <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="item-extra-inputs">
+                                <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/114/114052/11405201_b.jpg?20261207202056')"><img src="https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/114/114052/11405201_b.jpg?20261207202056" alt="PORTER / KINCHAKU SAC YOKO" onerror="this.src='https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430'"></div>
+                </div>
+                <div class="wishlist-item-row">
+                    <div class="wishlist-item-left">
+                        <input type="checkbox" class="item-checkbox" data-price="88000" data-tax="1.1" onchange="calcWishlist()">
+                        <div class="item-text-content">
+                            <h4><a href="https://www.yoshidakaban.com/product/113552.html" target="_blank">PORTER / TANKER RUCKSACK</a></h4>
+                            <p>PORTER 新世代 TANKER 系列翻蓋式背囊（商品番號：113552）。</p>
+                            <div class="item-price-row">
+                                <span class="price-tag">¥88,000 税込</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                                    <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="item-extra-inputs">
+                                <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/113/113552/113552Q6_b.jpg?20241128181152')"><img src="https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/113/113552/113552Q6_b.jpg?20241128181152" alt="PORTER / TANKER RUCKSACK" onerror="this.src='https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430'"></div>
+                </div>
+                <div class="wishlist-item-row">
+                    <div class="wishlist-item-left">
+                        <input type="checkbox" class="item-checkbox" data-price="143000" data-tax="1.1" onchange="calcWishlist()">
+                        <div class="item-text-content">
+                            <h4><a href="https://www.yoshidakaban.com/product/113529.html" target="_blank">PORTER / TANKER DAYPACK(L)</a></h4>
+                            <p>PORTER 新世代 TANKER 系列大容量背囊 DAYPACK(L)（商品番號：113529）。</p>
+                            <div class="item-price-row">
+                                <span class="price-tag">¥143,000 税込</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                                    <input type="number" class="qty-input" value="1" min="1" onchange="calcWishlist()">
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="item-extra-inputs">
+                                <label class="extra-input-group">🎫 現金劵/折扣 (免稅前扣) <button type="button" class="voucher-mode-btn" data-mode="jpy" onclick="toggleVoucherMode(this)" title="點擊切換金額 (¥) 或折扣 (%)">¥</button><input type="text" inputmode="decimal" class="voucher-input" value="0" placeholder="0 或 7%" oninput="calcWishlist()" onchange="calcWishlist()"></label>
+                                <label class="extra-input-group">🧾 免稅手續費 <input type="number" class="fee-input" value="0" min="0" max="15" step="0.05" oninput="calcWishlist()" onchange="calcWishlist()">%</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wishlist-row-img-frame" onclick="openViewer('https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/113/113529/113529Q6_b.jpg?20241125185039')"><img src="https://img-yoshida.freetls.fastly.net/yoshidakaban/image_item/113/113529/113529Q6_b.jpg?20241125185039" alt="PORTER / TANKER DAYPACK(L)" onerror="this.src='https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430'"></div>
                 </div>
             </div>
 
-            <div class="store-group-container">
+            <div class="store-group-container" data-section="👀 留意清單" data-store="ユニクロ">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UNIQLO_logo.svg/3840px-UNIQLO_logo.svg.png" alt="ユニクロ">
                     <span><a href="https://www.uniqlo.com/jp/ja/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ユニクロ</a></span>
@@ -2670,7 +2889,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container">
+            <div class="store-group-container" data-section="👀 留意清單" data-store="ビックカメラ">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Bic_Camera_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="ビックカメラ">
                     <span><a href="https://www.biccamera.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ビックカメラ</a></span>
@@ -2721,7 +2940,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container">
+            <div class="store-group-container" data-section="👀 留意清單" data-store="Hands">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://info.hands.net/corporate_common/img/ogp.png" alt="Hands">
                     <span><a href="https://info.hands.net/ch2/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">Hands</a></span>
@@ -2749,6 +2968,9 @@
                     <div class="wishlist-row-img-frame" onclick="openViewer('https://musashi.inc/wp/wp-content/uploads/2025/10/KA-06SN_640x640.png')"><img src="https://musashi.inc/wp/wp-content/uploads/2025/10/KA-06SN_640x640.png" alt="かげあかり06 白練（しろねり）"></div>
                 </div>
             </div>
+
+            <!-- 底部多頁切換控制列 -->
+            <div class="wishlist-pagination-bar bottom" id="wishlist-pagination-bottom"></div>
         </div>
 
         <!-- =================== 🧳 PACKING LIST PANEL =================== -->
@@ -3460,14 +3682,18 @@
             </div>
 
             <div class="store-group-container">
-                <div class="store-title" style="justify-content: space-between; flex-wrap: wrap;">
+                <div class="store-title">
                     <span>🚇 東京地鐵路線圖（Tokyo Metro PDF）</span>
-                    <a class="tax-action-link" href="https://www.tokyometro.jp/station/pdf/202305/202305_number_tcn.pdf" target="_blank">📄 新分頁開啟 / 下載 PDF</a>
                 </div>
-                <div style="width:100%; height:640px; border-radius:14px; overflow:hidden; border:1px solid var(--border-color); background:var(--bg-color);">
-                    <iframe src="https://www.tokyometro.jp/station/pdf/202305/202305_number_tcn.pdf" title="東京地鐵路線圖 PDF" style="width:100%; height:100%; border:0;"></iframe>
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; background:var(--bg-color); border:1px solid var(--border-color); border-radius:16px; padding:20px 24px;">
+                    <div style="flex:1; min-width:220px;">
+                        <div style="font-size:16px; font-weight:700; color:var(--text-main); margin-bottom:4px;">東京 Metro 地鐵全線路線圖（繁體中文・含車站編號）</div>
+                        <div style="font-size:13px; color:var(--text-secondary); line-height:1.5;">直接開啟官方高清 PDF 檔案，支援手機雙指縮放及離線儲存查閱。</div>
+                    </div>
+                    <a href="https://www.tokyometro.jp/station/pdf/202305/202305_number_tcn.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--apple-blue); color:#ffffff; text-decoration:none; font-size:15px; font-weight:600; padding:12px 22px; border-radius:12px; box-shadow:0 4px 12px rgba(0,102,204,0.28); white-space:nowrap;">
+                        📄 開啟東京地鐵路線圖 PDF
+                    </a>
                 </div>
-                <p style="margin-top:10px; font-size:12px; color:var(--text-secondary);">※ 如手機瀏覽器未支援內嵌 PDF 縮放，請點擊右上角「新分頁開啟 / 下載 PDF」直接檢視高清路線圖。</p>
             </div>
 
             <div class="store-group-container">
@@ -3985,6 +4211,122 @@
             if (taxSavedEl) {
                 taxSavedEl.innerText = `💸 退稅共扣除: -¥${totalTaxSavedJpy.toLocaleString()} (約 HK$${totalTaxSavedHkd})`;
                 taxSavedEl.style.display = (isTaxFree && count > 0) ? 'block' : 'none';
+            }
+        }
+
+        // === 購物清單多頁顯示引擎 (每頁顯示 2 間商店，支援一鍵跳轉指定商店與跨頁累計試算) ===
+        let wishlistCurrentPage = 1;
+        let wishlistShowAllMode = false;
+        const WISHLIST_STORES_PER_PAGE = 2;
+
+        function renderWishlistPagination() {
+            const view9 = document.getElementById('view-9');
+            const topBar = document.getElementById('wishlist-pagination-top');
+            const bottomBar = document.getElementById('wishlist-pagination-bottom');
+            if (!view9 || !topBar || !bottomBar) return;
+
+            const storeBlocks = Array.from(view9.querySelectorAll('.store-group-container'));
+            const totalStores = storeBlocks.length;
+            const totalPages = Math.max(1, Math.ceil(totalStores / WISHLIST_STORES_PER_PAGE));
+            if (wishlistCurrentPage > totalPages) wishlistCurrentPage = totalPages;
+            if (wishlistCurrentPage < 1) wishlistCurrentPage = 1;
+
+            const startIdx = (wishlistCurrentPage - 1) * WISHLIST_STORES_PER_PAGE;
+            const endIdx = startIdx + WISHLIST_STORES_PER_PAGE;
+
+            let hasVisibleBuySection = false;
+            let hasVisibleWatchSection = false;
+
+            storeBlocks.forEach((block, idx) => {
+                const isVisible = wishlistShowAllMode || (idx >= startIdx && idx < endIdx);
+                block.style.display = isVisible ? '' : 'none';
+                if (isVisible) {
+                    const sec = block.getAttribute('data-section') || '';
+                    if (sec.includes('購物清單')) hasVisibleBuySection = true;
+                    if (sec.includes('留意清單')) hasVisibleWatchSection = true;
+                }
+            });
+
+            const buyTitle = document.getElementById('wishlist-sec-buy');
+            const watchTitle = document.getElementById('wishlist-sec-watch');
+            if (buyTitle) buyTitle.style.display = hasVisibleBuySection ? '' : 'none';
+            if (watchTitle) {
+                watchTitle.style.display = hasVisibleWatchSection ? '' : 'none';
+                // 若當前分頁僅顯示留意清單，移除上方多餘留白讓版面更緊湊
+                watchTitle.style.marginTop = (!hasVisibleBuySection && hasVisibleWatchSection) ? '0' : '';
+            }
+
+            const buildControlsHtml = (includeJumpPills) => {
+                let pageBtnsHtml = `<button type="button" class="wishlist-page-btn" onclick="goToWishlistPage(${wishlistCurrentPage - 1})" ${(wishlistShowAllMode || wishlistCurrentPage <= 1) ? 'disabled' : ''}>← 上一頁</button>`;
+                for (let p = 1; p <= totalPages; p++) {
+                    const pStart = (p - 1) * WISHLIST_STORES_PER_PAGE;
+                    const pStores = storeBlocks.slice(pStart, pStart + WISHLIST_STORES_PER_PAGE)
+                        .map(b => b.getAttribute('data-store') || '')
+                        .filter(Boolean)
+                        .join('・');
+                    const isActive = !wishlistShowAllMode && p === wishlistCurrentPage;
+                    pageBtnsHtml += `<button type="button" class="wishlist-page-btn ${isActive ? 'active' : ''}" onclick="goToWishlistPage(${p})">第 ${p} 頁（${pStores}）</button>`;
+                }
+                pageBtnsHtml += `<button type="button" class="wishlist-page-btn" onclick="goToWishlistPage(${wishlistCurrentPage + 1})" ${(wishlistShowAllMode || wishlistCurrentPage >= totalPages) ? 'disabled' : ''}>下一頁 →</button>`;
+                pageBtnsHtml += `<button type="button" class="wishlist-page-btn ${wishlistShowAllMode ? 'active' : ''}" onclick="toggleWishlistShowAll()">${wishlistShowAllMode ? '📑 恢復分頁顯示' : '📋 展開全部商店'}</button>`;
+
+                const summaryText = wishlistShowAllMode
+                    ? `目前顯示全部 ${totalStores} 間商店（跨頁已勾選商品均會自動累計）`
+                    : `第 ${wishlistCurrentPage} / ${totalPages} 頁（共 ${totalStores} 間商店・跨頁已勾選商品均會自動累計）`;
+
+                let jumpsHtml = '';
+                if (includeJumpPills) {
+                    const pills = storeBlocks.map((b, idx) => {
+                        const sName = b.getAttribute('data-store') || '';
+                        const targetPage = Math.floor(idx / WISHLIST_STORES_PER_PAGE) + 1;
+                        const itemCount = b.querySelectorAll('.wishlist-item-row').length;
+                        const activeCls = (!wishlistShowAllMode && targetPage === wishlistCurrentPage) ? 'active' : '';
+                        return `<button type="button" class="wishlist-jump-btn ${activeCls}" onclick="jumpToWishlistStore('${sName.replace(/'/g, "\\'")}')">${sName} (${itemCount})</button>`;
+                    }).join('');
+                    jumpsHtml = `<div class="wishlist-store-jumps"><span style="font-size:12px; font-weight:600; color:var(--text-secondary);">🏪 快速跳至商店：</span>${pills}</div>`;
+                }
+
+                return `
+                    <div class="wishlist-page-row">
+                        <div class="wishlist-page-btns">${pageBtnsHtml}</div>
+                        <span style="font-size:12px; font-weight:600; color:var(--text-secondary);">${summaryText}</span>
+                    </div>
+                    ${jumpsHtml}
+                `;
+            };
+
+            topBar.innerHTML = buildControlsHtml(true);
+            bottomBar.innerHTML = buildControlsHtml(false);
+        }
+
+        function goToWishlistPage(page) {
+            wishlistShowAllMode = false;
+            wishlistCurrentPage = page;
+            renderWishlistPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleWishlistShowAll() {
+            wishlistShowAllMode = !wishlistShowAllMode;
+            renderWishlistPagination();
+        }
+
+        function jumpToWishlistStore(storeName) {
+            const view9 = document.getElementById('view-9');
+            if (!view9) return;
+            const storeBlocks = Array.from(view9.querySelectorAll('.store-group-container'));
+            const targetIdx = storeBlocks.findIndex(b => (b.getAttribute('data-store') || '') === storeName);
+            if (targetIdx === -1) return;
+
+            wishlistShowAllMode = false;
+            wishlistCurrentPage = Math.floor(targetIdx / WISHLIST_STORES_PER_PAGE) + 1;
+            renderWishlistPagination();
+
+            const targetBlock = storeBlocks[targetIdx];
+            if (targetBlock) {
+                const yOffset = -135;
+                const y = targetBlock.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
             }
         }
 
@@ -5199,6 +5541,7 @@
             loadTaxCalcState();
             calcTaxFreeGuide();
             calcWishlist();
+            renderWishlistPagination();
             updateCoverPhotosByDayIndex(0);
             initViewerInteractions();
 
