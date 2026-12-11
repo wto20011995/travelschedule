@@ -1946,6 +1946,7 @@
                     <h3 class="accordion-trigger" onclick="toggleAccordion('acc-d3-haneda')">羽田空港</h3>
                     <div id="acc-d3-haneda" class="accordion-content">
                         <p class="sub-item"><a href="https://x.com/Narikura_1010/status/1962860683881824678" target="_blank">羽田空港限定✈️「とんかつ成蔵のヒレかつサンド」</a></p>
+                        <p class="sub-item"><a href="https://www.nycsand.site/product" target="_blank">NYC SAND</a></p>
                     </div>
                 </div></div></div>
 
@@ -2160,7 +2161,15 @@
                 </div></div></div>
 
                 <div class="timeline-item"><div class="time-box">15:00 - 15:37</div><div class="content-box"><div class="text-block"><p>札幌 → 新千歳空港</p></div></div></div>
-                <div class="timeline-item"><div class="time-box">15:30 - 19:05</div><div class="content-box"><div class="text-block"><p><a href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/buy/" target="_blank">新千歲機場</a></p></div></div></div>
+                <div class="timeline-item"><div class="time-box">15:30 - 19:05</div><div class="content-box"><div class="text-block">
+                    <h3 class="accordion-trigger" onclick="toggleAccordion('acc-d8-cts')"><a href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/shop/buy/" target="_blank" onclick="event.stopPropagation()">新千歲機場</a></h3>
+                    <div id="acc-d8-cts" class="accordion-content">
+                        <p class="sub-item"><a href="https://www.hokkaido-airports.com/ja/new-chitose/spend/event/7956.html" target="_blank">むちゃうま!!ちいかわ寿司 POP UP STORE</a></p>
+                        <p class="sub-item"><a href="https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/48/" target="_blank">かま栄 新千歳空港店</a></p>
+                        <p class="sub-item"><a href="https://www.hokkaido-airports.com/ja/new-chitose/spend/shop/290/" target="_blank">Milk Stand 北海道興農社</a></p>
+                        <p class="sub-item"><a href="https://snows-winter.com/store/" target="_blank">SNOWSANDS</a></p>
+                    </div>
+                </div></div></div>
                 <div class="timeline-item"><div class="time-box">19:05 - 23:55</div><div class="content-box"><div class="timeline-left-img-container"><img src="https://logos-world.net/wp-content/uploads/2023/02/Cathay-Pacific-Logo.jpg" alt="Cathay Pacific"></div><div class="text-block"><p>CX587 新千歲機場 → 香港</p></div></div></div>
             </div>
         </div>
@@ -2174,101 +2183,101 @@
                         <h3 style="font-weight:600; font-size: clamp(16px, 4vw, 20px); margin: 0;">東京・北海道（札幌/洞爺湖/旭川）氣象觀測與預報矩陣</h3>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">7日內：Yahoo! JAPAN 天氣 ｜ 8日以上：tenki.jp 2週間</div>
+                        <div id="weather-source-badge" style="font-size:12px; color:var(--text-secondary); background:var(--banner-bg); padding:4px 8px; border-radius:6px; font-weight:600; white-space: nowrap;">≤7日：Yahoo! JAPAN 天氣 ｜ >7日：tenki.jp 2週間</div>
                         <button type="button" id="weather-refresh-btn" class="tax-preset-btn" onclick="fetchTwoWeekForecast(true)" style="font-size:12px; padding:4px 10px;">🔄 立即同步最新預報</button>
                     </div>
                 </div>
                 <div id="weather-sync-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.6;">
-                    📡 系統自動依日本時間判斷：<strong>距離行程日 ≤ 7 日</strong>時自動改用 <strong>Yahoo! JAPAN 天氣（週間天気）</strong> 作為預報來源；<strong>&gt; 7 日</strong>則使用 <strong>tenki.jp（2週間天気）</strong>；跨地區行程日已拆分為各別地點獨立顯示。
+                    📡 系統自動依日本時間判斷：<strong>距離行程日 ≤ 7 日</strong>（目前 12/12–12/18）採用 <strong>Yahoo! JAPAN 天氣（weather.yahoo.co.jp）</strong> 預報；<strong>&gt; 7 日</strong>（12/19）採用 <strong>tenki.jp（2週間天気）</strong>；跨地區行程日已拆分為各別地點獨立顯示。
                 </div>
                 <table class="weather-table">
                     <thead><tr><th>日期 / 地區</th><th>預報配置形態</th><th>基準溫度區間</th><th>資料來源 / 氣象活動指南</th></tr></thead>
                     <tbody id="weather-forecast-tbody">
-                        <!-- 12/12 東京 (Yahoo! 天氣 12/10 15:00発表) -->
+                        <!-- 12/12 東京 (Yahoo! 天氣 12/11 18:00発表) -->
                         <tr data-date="2026-12-12" data-region="tokyo">
                             <td><strong>12月12日 (土)</strong><br><span class="wf-loc-badge">東京（銀座・東京駅）</span></td>
-                            <td class="wf-cond">☁️ 曇り / 降水 30%</td>
-                            <td class="wf-temp">10°C - 14°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>首日抵達東京，全日多雲且氣溫溫和（10–14°C），適合銀座與東京駅逛街，晚間搭配薄羽絨或防風外套即可</td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 10%</td>
+                            <td class="wf-temp">10°C - 16°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>首日抵達東京，多雲間晴且氣溫舒適回暖（10–16°C、降水僅 10%），極適合銀座與東京駅逛街，晚間搭配薄外套即可</td>
                         </tr>
-                        <!-- 12/13 東京 (Yahoo! 天氣 12/10 15:00発表) -->
+                        <!-- 12/13 東京 (Yahoo! 天氣 12/11 15:00発表) -->
                         <tr data-date="2026-12-13" data-region="tokyo">
                             <td><strong>12月13日 (日)</strong><br><span class="wf-loc-badge">東京（原宿・目黒・渋谷・六本木）</span></td>
-                            <td class="wf-cond">🌧️ 曇一時雨 / 降水 60%</td>
-                            <td class="wf-temp">6°C - 11°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>天氣轉陰有陣雨且明顯降溫（6–11°C），原宿、中目黑與澀谷戶外步行請務必攜帶縮骨遮，入夜六本木睇燈飾加強保暖</td>
+                            <td class="wf-cond">🌧️ 曇のち雨 / 降水 50%</td>
+                            <td class="wf-temp">7°C - 13°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>日間多雲稍後轉雨（7–13°C、降水 50%），下午中目黑、澀谷及晚間六本木戶外行程請務必攜帶縮骨遮並留意降溫</td>
                         </tr>
-                        <!-- 12/14 東京 & 札幌 (Yahoo! 天氣 12/10 15:00発表) -->
+                        <!-- 12/14 東京 & 札幌 (Yahoo! 天氣 12/11 15:00発表) -->
                         <tr class="wf-multi-start" data-date="2026-12-14" data-region="tokyo">
                             <td><strong>12月14日 (月)</strong><br><span class="wf-loc-badge">東京（上午・新宿／羽田）</span></td>
-                            <td class="wf-cond">🌧️ 雨 / 降水 90%</td>
-                            <td class="wf-temp">5°C - 8°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>受南岸低氣壓影響全日濕冷有雨（5–8°C、降水 90%），上午前往西新宿「らぁ麺や 嶋」與往羽田機場務必帶遮並提早出門</td>
+                            <td class="wf-cond">🌧️ 雨時々曇 / 降水 90%</td>
+                            <td class="wf-temp">4°C - 9°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html" target="_blank">Yahoo! 天氣</a>受低氣壓影響全日濕冷有雨（4–9°C、降水 90%），上午前往西新宿「らぁ麺や 嶋」與往羽田機場務必帶遮並穿保暖防水鞋</td>
                         </tr>
                         <tr data-date="2026-12-14" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月14日 (月)</span><br><span class="wf-loc-badge">札幌（下午抵達・薄野）</span></td>
                             <td class="wf-cond">☁️ 曇り / 降水 40%</td>
-                            <td class="wf-temp">-5°C - -1°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>全日零下真冬日（-5°C 至 -1°C），抵新千歲機場前請換上羽絨、防水防滑雪鞋與保暖配件，晚間薄野路面易結冰</td>
+                            <td class="wf-temp">-6°C - -1°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>全日零下真冬日（-6°C 至 -1°C），抵新千歲機場前請換上羽絨、防水防滑雪鞋與保暖配件，晚間薄野路面易結冰</td>
                         </tr>
-                        <!-- 12/15 札幌 & 洞爺湖 (Yahoo! 天氣 12/10 発表) -->
+                        <!-- 12/15 札幌 & 洞爺湖 (Yahoo! 天氣 12/11 発表) -->
                         <tr class="wf-multi-start" data-date="2026-12-15" data-region="sapporo">
                             <td><strong>12月15日 (火)</strong><br><span class="wf-loc-badge">札幌（上午・JR札幌）</span></td>
-                            <td class="wf-cond">⛅ 曇時々晴 / 降水 20%</td>
-                            <td class="wf-temp">-7°C - 0°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>清晨嚴寒低見 -7°C、日間多雲偶見陽光，前往 JR 札幌站與大丸百貨善用地下步行空間，室內暖氣強宜洋蔥式穿搭</td>
+                            <td class="wf-cond">🌤️ 晴時々曇 / 降水 20%</td>
+                            <td class="wf-temp">-6°C - 0°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>清晨嚴寒低見 -6°C、日間放晴穩定（降水 20%），前往 JR 札幌站與大丸百貨善用地下步行空間，室內暖氣強宜洋蔥式穿搭</td>
                         </tr>
                         <tr data-date="2026-12-15" data-region="toyako">
                             <td><span class="wf-date-sub">↳ 12月15日 (火)</span><br><span class="wf-loc-badge">洞爺湖（下午・乃の風）</span></td>
-                            <td class="wf-cond">⛅ 曇時々晴 / 降水 0%</td>
-                            <td class="wf-temp">-7°C - 1°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1d/2100/1584.html" target="_blank">Yahoo! 天氣</a>湖區乾燥穩定無降水（0%）、視野佳，非常適合欣賞洞爺湖冬景與露天溫泉；夜間氣溫驟降至 -7°C，湖畔散步戴妥帽與手套</td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 10%</td>
+                            <td class="wf-temp">-7°C - 2°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1d/2100/1584.html" target="_blank">Yahoo! 天氣</a>湖區乾燥穩定、降水機率低（10%），非常適合欣賞洞爺湖冬景與露天溫泉；入夜氣溫驟降至 -7°C，湖畔散步戴妥帽與手套</td>
                         </tr>
-                        <!-- 12/16 洞爺湖 & 札幌 & 旭川 (Yahoo! 天氣 12/10 発表) -->
+                        <!-- 12/16 洞爺湖 & 札幌 & 旭川 (Yahoo! 天氣 12/11 発表) -->
                         <tr class="wf-multi-start" data-date="2026-12-16" data-region="toyako">
                             <td><strong>12月16日 (水)</strong><br><span class="wf-loc-badge">洞爺湖（上午・退房出發）</span></td>
                             <td class="wf-cond">🌤️ 晴時々曇 / 降水 0%</td>
-                            <td class="wf-temp">-4°C - 5°C</td>
+                            <td class="wf-temp">-3°C - 5°C</td>
                             <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1d/2100/1584.html" target="_blank">Yahoo! 天氣</a>上午放晴回暖至 5°C 且無雨雪（0%），退房搭 10:00 接駁車前極適合湖畔影相，惟融雪路面微滑須留神</td>
                         </tr>
                         <tr class="wf-multi-mid" data-date="2026-12-16" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">札幌（中午・札幌駅午餐）</span></td>
                             <td class="wf-cond">🌤️ 晴時々曇 / 降水 10%</td>
                             <td class="wf-temp">-4°C - 4°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>晴朗舒適且高溫回升至 4°C，中午於札幌站周邊吃湯咖哩與搭 JR 往旭川交通順暢，留意融雪積水</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>晴朗舒適且高溫回升至 4°C（降水 10%），中午於札幌站周邊吃湯咖哩與搭 JR 往旭川交通順暢，留意融雪積水</td>
                         </tr>
                         <tr data-date="2026-12-16" data-region="asahikawa">
                             <td><span class="wf-date-sub">↳ 12月16日 (水)</span><br><span class="wf-loc-badge">旭川（下午抵達・買物公園）</span></td>
                             <td class="wf-cond">⛅ 曇時々晴 / 降水 10%</td>
                             <td class="wf-temp">-8°C - 0°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1a/1200/1204.html" target="_blank">Yahoo! 天氣</a>道北內陸維持零下嚴寒（-8°C 至 0°C）、天氣乾燥穩定，傍晚步行平和通買物公園與往大黑屋務必配齊毛帽、頸巾及手套</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1a/1200/1204.html" target="_blank">Yahoo! 天氣</a>道北內陸維持零下嚴寒（-8°C 至 0°C）、天氣乾燥穩定（10%），傍晚步行平和通買物公園與往大黑屋務必配齊毛帽、頸巾及手套</td>
                         </tr>
-                        <!-- 12/17 旭川 & 札幌 (Yahoo! 天氣 12/10 15:00発表) -->
+                        <!-- 12/17 旭川 & 札幌 (Yahoo! 天氣 12/11 15:00発表) -->
                         <tr class="wf-multi-start" data-date="2026-12-17" data-region="asahikawa">
                             <td><strong>12月17日 (木)</strong><br><span class="wf-loc-badge">旭川（上午・旭山動物園）</span></td>
-                            <td class="wf-cond">🌨️ 曇一時雪 / 降水 50%</td>
-                            <td class="wf-temp">-6°C - 4°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1a/1200/1204.html" target="_blank">Yahoo! 天氣</a>多雲間中有降雪（50%），旭山動物園全程戶外且早晚低見 -6°C，務必穿防水防滑雪鞋並準備防寒裝備與暖暖包</td>
+                            <td class="wf-cond">⛅ 曇時々晴 / 降水 30%</td>
+                            <td class="wf-temp">-6°C - 3°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1a/1200/1204.html" target="_blank">Yahoo! 天氣</a>多雲間晴、氣溫回升至 3°C（早晚仍低見 -6°C），旭山動物園全程戶外行走，穿防水防滑雪鞋並備暖暖包最為舒適</td>
                         </tr>
                         <tr data-date="2026-12-17" data-region="sapporo">
                             <td><span class="wf-date-sub">↳ 12月17日 (木)</span><br><span class="wf-loc-badge">札幌（傍晚抵達・大通公園）</span></td>
-                            <td class="wf-cond">⛅ 曇時々晴 / 降水 50%</td>
-                            <td class="wf-temp">-4°C - 6°C</td>
-                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>日間回暖至 6°C 傍晚轉涼，大通公園賞燈樹節與聖誕市集注意融雪泥濘及夜間降溫重新結冰（黑冰）</td>
+                            <td class="wf-cond">☁️ 曇り / 降水 30%</td>
+                            <td class="wf-temp">-3°C - 5°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>日間溫和見 5°C、傍晚多雲轉涼，大通公園賞燈樹節與聖誕市集注意融雪泥濘及夜間降溫重新結冰（黑冰）</td>
                         </tr>
-                        <!-- 12/18 札幌 (tenki.jp 2週間天気 12/10 18:00発表) -->
+                        <!-- 12/18 札幌 (Yahoo! 天氣 12/11 15:00発表) -->
                         <tr data-date="2026-12-18" data-region="sapporo">
                             <td><strong>12月18日 (金)</strong><br><span class="wf-loc-badge">札幌（頭大仏・札幌駅・狸小路）</span></td>
-                            <td class="wf-cond">☁️ 曇 / 降水 40%</td>
-                            <td class="wf-temp">0°C - 4°C</td>
-                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>氣溫維持 0°C 至 4°C 多雲天氣，早上往真駒內頭大佛郊區風感較冷，下午返市區與狸小路商場宜穿易穿脫防風外套</td>
+                            <td class="wf-cond">🌨️ 曇一時雪 / 降水 60%</td>
+                            <td class="wf-temp">-2°C - 5°C</td>
+                            <td><a class="wf-src-tag src-yahoo" href="https://weather.yahoo.co.jp/weather/jp/1b/1400.html" target="_blank">Yahoo! 天氣</a>多雲間中有降雪（降水 60%、-2°C 至 5°C），早上往真駒內頭大佛郊區請戴帽防濕雪，下午返札幌站及狸小路室內逛街不受影響</td>
                         </tr>
-                        <!-- 12/19 札幌 (tenki.jp 2週間天気 12/10 18:00発表) -->
+                        <!-- 12/19 札幌 (tenki.jp 2週間天気 12/11 16:00発表) -->
                         <tr data-date="2026-12-19" data-region="sapporo">
                             <td><strong>12月19日 (土)</strong><br><span class="wf-loc-badge">札幌（大通・札幌駅・新千歲機場）</span></td>
-                            <td class="wf-cond">⛅ 曇のち晴 / 降水 40%</td>
-                            <td class="wf-temp">-2°C - 0°C</td>
-                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>離境日氣溫回落至零下並轉晴，冬季北海道偶有突發陣雪影響 JR 班次，建議預留充裕時間前往新千歲機場</td>
+                            <td class="wf-cond">☁️ 曇 / 降水 40%</td>
+                            <td class="wf-temp">-2°C - 1°C</td>
+                            <td><a class="wf-src-tag src-tenki" href="https://tenki.jp/forecast/1/2/1400/1100/10days.html" target="_blank">tenki.jp 2週間</a>離境日氣溫回落至 -2°C 至 1°C 多雲天氣，冬季北海道偶有陣雪影響 JR 快速エアポート班次，建議預留充裕時間前往新千歲機場</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2286,11 +2295,11 @@
 
         <!-- =================== 🛍️ WISHLIST PANELS =================== -->
         <div id="view-9" class="view-panel">
-            <!-- 頂部多頁切換與商店快速導覽列 -->
-            <div class="wishlist-pagination-bar" id="wishlist-pagination-top"></div>
+            <h2 class="wishlist-section-title" id="wishlist-sec-buy" style="margin-top:0;">🛒 購物清單</h2>
+            <!-- 購物清單專屬商店分頁列 -->
+            <div class="wishlist-pagination-bar" id="wishlist-tabs-buy"></div>
 
-            <h2 class="wishlist-section-title" id="wishlist-sec-buy">🛒 購物清單</h2>
-            <div class="store-group-container" data-section="🛒 購物清單" data-store="SHIRO">
+            <div class="store-group-container" data-section="buy" data-store="SHIRO">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKOjmIF-kBiCpkKlF1eeSETaH0M_e9EZ-MwA&s" alt="SHIRO">
                     <span><a href="https://shiro-shiro.jp/ec/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">SHIRO</a></span>
@@ -2387,8 +2396,8 @@
                     <div class="wishlist-item-left">
                         <input type="checkbox" class="item-checkbox" data-price="5060" data-tax="1.1" onchange="calcWishlist()">
                         <div class="item-text-content">
-                            <h4><a href="https://shiro-shiro.jp/ec/pro/disp/1/13501" target="_blank">SHIKI FRAGRANCE</a></h4>
-                            <p>SHIRO 四季系列限定香氛單品。</p>
+                            <h4><a href="https://shiro-shiro.jp/ec/pro/disp/1/13501" target="_blank">SHIKI FRAGRANCE</a> <span class="trip-match-badge" style="font-size:12px; padding:2px 9px;">🏷️ 銀座店限定</span></h4>
+                            <p>SHIRO 四季系列限定香氛單品（銀座店限定）。</p>
                             <div class="item-price-row">
                                 <span class="price-tag">¥5,060（税込）</span>
                                 <div class="qty-control">
@@ -2495,7 +2504,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container" data-section="🛒 購物清單" data-store="MUJI">
+            <div class="store-group-container" data-section="buy" data-store="MUJI">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg?utm_source=zh-yue.wikipedia.org&utm_campaign=index&utm_content=original" alt="MUJI">
                     <span><a href="https://www.muji.com/jp/ja/special-feature/store-top/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">MUJI</a></span>
@@ -2591,7 +2600,10 @@
             </div>
 
             <h2 class="wishlist-section-title" id="wishlist-sec-watch">👀 留意清單</h2>
-            <div class="store-group-container" data-section="👀 留意清單" data-store="ISSEY MIYAKE">
+            <!-- 留意清單專屬商店分頁列 -->
+            <div class="wishlist-pagination-bar" id="wishlist-tabs-watch"></div>
+
+            <div class="store-group-container" data-section="watch" data-store="ISSEY MIYAKE">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://gaijinparis.com/img/cms/Marques/Issey-Miyake.jpg" alt="ISSEY MIYAKE">
                     <span><a href="https://www.isseymiyake.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ISSEY MIYAKE</a></span>
@@ -2737,7 +2749,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container" data-section="👀 留意清單" data-store="PORTER">
+            <div class="store-group-container" data-section="watch" data-store="PORTER">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://hansengarmentsstore.com/cdn/shop/collections/download.webp?v=1692634430" alt="PORTER">
                     <span><a href="https://www.yoshidakaban.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">PORTER（吉田カバン）</a></span>
@@ -2838,7 +2850,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container" data-section="👀 留意清單" data-store="ユニクロ">
+            <div class="store-group-container" data-section="watch" data-store="ユニクロ">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UNIQLO_logo.svg/3840px-UNIQLO_logo.svg.png" alt="ユニクロ">
                     <span><a href="https://www.uniqlo.com/jp/ja/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ユニクロ</a></span>
@@ -2889,7 +2901,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container" data-section="👀 留意清單" data-store="ビックカメラ">
+            <div class="store-group-container" data-section="watch" data-store="ビックカメラ">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Bic_Camera_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="ビックカメラ">
                     <span><a href="https://www.biccamera.com/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">ビックカメラ</a></span>
@@ -2940,7 +2952,7 @@
                 </div>
             </div>
 
-            <div class="store-group-container" data-section="👀 留意清單" data-store="Hands">
+            <div class="store-group-container" data-section="watch" data-store="Hands">
                 <div class="store-title">
                     <img class="store-logo-icon" src="https://info.hands.net/corporate_common/img/ogp.png" alt="Hands">
                     <span><a href="https://info.hands.net/ch2/" target="_blank" style="color: var(--apple-blue); text-decoration: none;">Hands</a></span>
@@ -2968,9 +2980,6 @@
                     <div class="wishlist-row-img-frame" onclick="openViewer('https://musashi.inc/wp/wp-content/uploads/2025/10/KA-06SN_640x640.png')"><img src="https://musashi.inc/wp/wp-content/uploads/2025/10/KA-06SN_640x640.png" alt="かげあかり06 白練（しろねり）"></div>
                 </div>
             </div>
-
-            <!-- 底部多頁切換控制列 -->
-            <div class="wishlist-pagination-bar bottom" id="wishlist-pagination-bottom"></div>
         </div>
 
         <!-- =================== 🧳 PACKING LIST PANEL =================== -->
@@ -3698,6 +3707,16 @@
 
             <div class="store-group-container">
                 <div class="store-title">
+                    <span>🚌 新千歲機場到札幌後備方案（點擊圖片全螢幕放大）</span>
+                </div>
+                <div class="coupon-card" style="max-width:560px; margin:0 auto;" onclick="openViewer('https://instagram.fhkg1-2.fna.fbcdn.net/v/t51.82787-15/948790243_17996303994099196_9061049871321305314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODgwMTY3NzAzMzI4Nzk1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuODk1LnNkci5yZWd1bGFyX3Bob3RvLkMzLkFWIn0%3D&_nc_ohc=85HYy2yn5zEQ7kNvwG8zJ6y&_nc_oc=AdqzyB8kCcukXVZ9H2NSb5y4xE6fXVXRYf-mBSiX0xTU7CPWaP0IvfRbE88H8MsdvYY&_nc_zt=23&_nc_ht=instagram.fhkg1-2.fna&_nc_gid=XDzGHzz1DbJ5B9PfZ2I8Ag&_nc_ss=79389&_nc_ct=FQQlABUKLDwVCBUCJQQAAAA&oh=00_AQUgeFyKIvSFFBM4hMf032QsmEGCmbPyEPPLK9GmdK22pA&oe=6B217F1F')">
+                    <img src="https://instagram.fhkg1-2.fna.fbcdn.net/v/t51.82787-15/948790243_17996303994099196_9061049871321305314_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODgwMTY3NzAzMzI4Nzk1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuODk1LnNkci5yZWd1bGFyX3Bob3RvLkMzLkFWIn0%3D&_nc_ohc=85HYy2yn5zEQ7kNvwG8zJ6y&_nc_oc=AdqzyB8kCcukXVZ9H2NSb5y4xE6fXVXRYf-mBSiX0xTU7CPWaP0IvfRbE88H8MsdvYY&_nc_zt=23&_nc_ht=instagram.fhkg1-2.fna&_nc_gid=XDzGHzz1DbJ5B9PfZ2I8Ag&_nc_ss=79389&_nc_ct=FQQlABUKLDwVCBUCJQQAAAA&oh=00_AQUgeFyKIvSFFBM4hMf032QsmEGCmbPyEPPLK9GmdK22pA&oe=6B217F1F" alt="新千歲機場到札幌後備方案" referrerpolicy="no-referrer" style="height:auto; max-height:540px; object-fit:contain;" onerror="this.onerror=null; this.src='https://placehold.co/800x600/e8e8ed/1d1d1f?text=CTS+to+Sapporo+Backup+Plan';">
+                    <div class="coupon-card-title">新千歲機場 → 札幌交通後備方案（點擊放大檢視）</div>
+                </div>
+            </div>
+
+            <div class="store-group-container">
+                <div class="store-title">
                     <span>📺 行程參考 YouTube 播放清單</span>
                 </div>
                 <div class="video-responsive">
@@ -3742,7 +3761,7 @@
     </div>
 
     <script>
-        // === 旅行物品清單資料 (更新為東京/北海道 37 項) ===
+        // === 旅行物品清單資料 (更新為東京/北海道 39 項) ===
         const packingItems = [
             "行李箱",
             "衫褲",
@@ -3759,17 +3778,19 @@
             "Verbatim 轉插",
             "三合一無線充電+插頭",
             "背囊",
-            "Familymart縮骨遮、Coleman 縮骨遮、遮袋",
+            "Coleman 縮骨遮、遮袋",
             "Insta360 X5",
+            "10ga套",
             "鎖匙",
-            "Airtag x4",
-            "電動牙刷、牙刷頭、叉電盒",
-            "鬚刨+叉電",
+            "Airtag x4、後備電池餅",
+            "電動牙刷、牙刷頭、叉電盒+插蘇",
+            "鬚刨",
             "Passport",
             "Tech袋(USB-C線)",
             "Casio溫泉錶",
             "眼鏡(溫泉用)",
             "包袱袋(細)",
+            "水樽袋",
             "Uniqlo口罩",
             "尿袋x2",
             "日本銀包",
@@ -4214,120 +4235,75 @@
             }
         }
 
-        // === 購物清單多頁顯示引擎 (每頁顯示 2 間商店，支援一鍵跳轉指定商店與跨頁累計試算) ===
-        let wishlistCurrentPage = 1;
-        let wishlistShowAllMode = false;
-        const WISHLIST_STORES_PER_PAGE = 2;
+        // === 購物清單分區按商店分頁引擎（「購物清單」與「留意清單」保持完全分開，各自按單一商店分頁顯示） ===
+        const wishlistSectionState = {
+            buy: { activeIdx: 0, showAll: false },
+            watch: { activeIdx: 0, showAll: false }
+        };
 
-        function renderWishlistPagination() {
+        function renderWishlistSection(sectionKey, barId) {
             const view9 = document.getElementById('view-9');
-            const topBar = document.getElementById('wishlist-pagination-top');
-            const bottomBar = document.getElementById('wishlist-pagination-bottom');
-            if (!view9 || !topBar || !bottomBar) return;
+            const barEl = document.getElementById(barId);
+            if (!view9 || !barEl) return;
 
-            const storeBlocks = Array.from(view9.querySelectorAll('.store-group-container'));
+            const storeBlocks = Array.from(view9.querySelectorAll(`.store-group-container[data-section="${sectionKey}"]`));
             const totalStores = storeBlocks.length;
-            const totalPages = Math.max(1, Math.ceil(totalStores / WISHLIST_STORES_PER_PAGE));
-            if (wishlistCurrentPage > totalPages) wishlistCurrentPage = totalPages;
-            if (wishlistCurrentPage < 1) wishlistCurrentPage = 1;
+            if (totalStores === 0) return;
 
-            const startIdx = (wishlistCurrentPage - 1) * WISHLIST_STORES_PER_PAGE;
-            const endIdx = startIdx + WISHLIST_STORES_PER_PAGE;
-
-            let hasVisibleBuySection = false;
-            let hasVisibleWatchSection = false;
+            const state = wishlistSectionState[sectionKey];
+            if (state.activeIdx >= totalStores) state.activeIdx = totalStores - 1;
+            if (state.activeIdx < 0) state.activeIdx = 0;
 
             storeBlocks.forEach((block, idx) => {
-                const isVisible = wishlistShowAllMode || (idx >= startIdx && idx < endIdx);
-                block.style.display = isVisible ? '' : 'none';
-                if (isVisible) {
-                    const sec = block.getAttribute('data-section') || '';
-                    if (sec.includes('購物清單')) hasVisibleBuySection = true;
-                    if (sec.includes('留意清單')) hasVisibleWatchSection = true;
-                }
+                block.style.display = (state.showAll || idx === state.activeIdx) ? '' : 'none';
             });
 
-            const buyTitle = document.getElementById('wishlist-sec-buy');
-            const watchTitle = document.getElementById('wishlist-sec-watch');
-            if (buyTitle) buyTitle.style.display = hasVisibleBuySection ? '' : 'none';
-            if (watchTitle) {
-                watchTitle.style.display = hasVisibleWatchSection ? '' : 'none';
-                // 若當前分頁僅顯示留意清單，移除上方多餘留白讓版面更緊湊
-                watchTitle.style.marginTop = (!hasVisibleBuySection && hasVisibleWatchSection) ? '0' : '';
-            }
+            let btnsHtml = `<button type="button" class="wishlist-page-btn" onclick="stepWishlistStore('${sectionKey}', -1)" ${(state.showAll || state.activeIdx <= 0) ? 'disabled' : ''}>← 上一間</button>`;
+            storeBlocks.forEach((block, idx) => {
+                const storeName = block.getAttribute('data-store') || `商店 ${idx + 1}`;
+                const itemCount = block.querySelectorAll('.wishlist-item-row').length;
+                const isActive = !state.showAll && idx === state.activeIdx;
+                btnsHtml += `<button type="button" class="wishlist-page-btn ${isActive ? 'active' : ''}" onclick="selectWishlistStore('${sectionKey}', ${idx})">${storeName} (${itemCount})</button>`;
+            });
+            btnsHtml += `<button type="button" class="wishlist-page-btn" onclick="stepWishlistStore('${sectionKey}', 1)" ${(state.showAll || state.activeIdx >= totalStores - 1) ? 'disabled' : ''}>下一間 →</button>`;
+            btnsHtml += `<button type="button" class="wishlist-page-btn ${state.showAll ? 'active' : ''}" onclick="toggleWishlistSectionAll('${sectionKey}')">${state.showAll ? '📑 恢復按商店分頁' : '📋 展開本區全部'}</button>`;
 
-            const buildControlsHtml = (includeJumpPills) => {
-                let pageBtnsHtml = `<button type="button" class="wishlist-page-btn" onclick="goToWishlistPage(${wishlistCurrentPage - 1})" ${(wishlistShowAllMode || wishlistCurrentPage <= 1) ? 'disabled' : ''}>← 上一頁</button>`;
-                for (let p = 1; p <= totalPages; p++) {
-                    const pStart = (p - 1) * WISHLIST_STORES_PER_PAGE;
-                    const pStores = storeBlocks.slice(pStart, pStart + WISHLIST_STORES_PER_PAGE)
-                        .map(b => b.getAttribute('data-store') || '')
-                        .filter(Boolean)
-                        .join('・');
-                    const isActive = !wishlistShowAllMode && p === wishlistCurrentPage;
-                    pageBtnsHtml += `<button type="button" class="wishlist-page-btn ${isActive ? 'active' : ''}" onclick="goToWishlistPage(${p})">第 ${p} 頁（${pStores}）</button>`;
-                }
-                pageBtnsHtml += `<button type="button" class="wishlist-page-btn" onclick="goToWishlistPage(${wishlistCurrentPage + 1})" ${(wishlistShowAllMode || wishlistCurrentPage >= totalPages) ? 'disabled' : ''}>下一頁 →</button>`;
-                pageBtnsHtml += `<button type="button" class="wishlist-page-btn ${wishlistShowAllMode ? 'active' : ''}" onclick="toggleWishlistShowAll()">${wishlistShowAllMode ? '📑 恢復分頁顯示' : '📋 展開全部商店'}</button>`;
+            const activeName = storeBlocks[state.activeIdx]?.getAttribute('data-store') || '';
+            const summaryText = state.showAll
+                ? `顯示本區全部 ${totalStores} 間商店（跨商店已勾選商品會自動累計）`
+                : `目前分頁：${activeName}（第 ${state.activeIdx + 1} / ${totalStores} 間・跨商店已勾選商品會自動累計）`;
 
-                const summaryText = wishlistShowAllMode
-                    ? `目前顯示全部 ${totalStores} 間商店（跨頁已勾選商品均會自動累計）`
-                    : `第 ${wishlistCurrentPage} / ${totalPages} 頁（共 ${totalStores} 間商店・跨頁已勾選商品均會自動累計）`;
-
-                let jumpsHtml = '';
-                if (includeJumpPills) {
-                    const pills = storeBlocks.map((b, idx) => {
-                        const sName = b.getAttribute('data-store') || '';
-                        const targetPage = Math.floor(idx / WISHLIST_STORES_PER_PAGE) + 1;
-                        const itemCount = b.querySelectorAll('.wishlist-item-row').length;
-                        const activeCls = (!wishlistShowAllMode && targetPage === wishlistCurrentPage) ? 'active' : '';
-                        return `<button type="button" class="wishlist-jump-btn ${activeCls}" onclick="jumpToWishlistStore('${sName.replace(/'/g, "\\'")}')">${sName} (${itemCount})</button>`;
-                    }).join('');
-                    jumpsHtml = `<div class="wishlist-store-jumps"><span style="font-size:12px; font-weight:600; color:var(--text-secondary);">🏪 快速跳至商店：</span>${pills}</div>`;
-                }
-
-                return `
-                    <div class="wishlist-page-row">
-                        <div class="wishlist-page-btns">${pageBtnsHtml}</div>
-                        <span style="font-size:12px; font-weight:600; color:var(--text-secondary);">${summaryText}</span>
-                    </div>
-                    ${jumpsHtml}
-                `;
-            };
-
-            topBar.innerHTML = buildControlsHtml(true);
-            bottomBar.innerHTML = buildControlsHtml(false);
+            barEl.innerHTML = `
+                <div class="wishlist-page-row">
+                    <div class="wishlist-page-btns">${btnsHtml}</div>
+                    <span style="font-size:12px; font-weight:600; color:var(--text-secondary);">${summaryText}</span>
+                </div>
+            `;
         }
 
-        function goToWishlistPage(page) {
-            wishlistShowAllMode = false;
-            wishlistCurrentPage = page;
-            renderWishlistPagination();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function renderWishlistPagination() {
+            renderWishlistSection('buy', 'wishlist-tabs-buy');
+            renderWishlistSection('watch', 'wishlist-tabs-watch');
         }
 
-        function toggleWishlistShowAll() {
-            wishlistShowAllMode = !wishlistShowAllMode;
+        function selectWishlistStore(sectionKey, idx) {
+            if (!wishlistSectionState[sectionKey]) return;
+            wishlistSectionState[sectionKey].showAll = false;
+            wishlistSectionState[sectionKey].activeIdx = idx;
             renderWishlistPagination();
         }
 
-        function jumpToWishlistStore(storeName) {
-            const view9 = document.getElementById('view-9');
-            if (!view9) return;
-            const storeBlocks = Array.from(view9.querySelectorAll('.store-group-container'));
-            const targetIdx = storeBlocks.findIndex(b => (b.getAttribute('data-store') || '') === storeName);
-            if (targetIdx === -1) return;
-
-            wishlistShowAllMode = false;
-            wishlistCurrentPage = Math.floor(targetIdx / WISHLIST_STORES_PER_PAGE) + 1;
+        function stepWishlistStore(sectionKey, delta) {
+            if (!wishlistSectionState[sectionKey]) return;
+            wishlistSectionState[sectionKey].showAll = false;
+            wishlistSectionState[sectionKey].activeIdx += delta;
             renderWishlistPagination();
+        }
 
-            const targetBlock = storeBlocks[targetIdx];
-            if (targetBlock) {
-                const yOffset = -135;
-                const y = targetBlock.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-            }
+        function toggleWishlistSectionAll(sectionKey) {
+            if (!wishlistSectionState[sectionKey]) return;
+            wishlistSectionState[sectionKey].showAll = !wishlistSectionState[sectionKey].showAll;
+            renderWishlistPagination();
         }
 
         // === Carousel 封面引擎 (依 12/12-13/12 與其餘日子動態切換圖片) ===
@@ -4589,6 +4565,27 @@
                 const currentYear = 2026;
                 const defaultMonth = '12';
 
+                const isValidTempPair = (minVal, maxVal) => {
+                    const mn = parseInt(minVal, 10);
+                    const mx = parseInt(maxVal, 10);
+                    return !isNaN(mn) && !isNaN(mx) && mn >= -35 && mx <= 45 && mn <= mx;
+                };
+
+                const saveEntry = (dateKey, telop, minT, maxT, popVal) => {
+                    if (!dateKey || !telop || !isValidTempPair(minT, maxT)) return;
+                    const cleanTelop = String(telop).replace(/\s+/g, '').trim();
+                    if (!cleanTelop || !/[晴曇雨雪雷]/.test(cleanTelop)) return;
+                    const popStr = (popVal !== null && popVal !== undefined && !isNaN(parseInt(popVal, 10)))
+                        ? ` / 降水 ${parseInt(popVal, 10)}%`
+                        : '';
+                    const emoji = mapWeatherTextToEmoji(cleanTelop, '⛅');
+                    results[`${dateKey}_${regionKey}`] = {
+                        cond: `${emoji} ${cleanTelop}${popStr}`,
+                        temp: `${parseInt(minT, 10)}°C - ${parseInt(maxT, 10)}°C`,
+                        source: 'Yahoo! 天氣'
+                    };
+                };
+
                 const normalizeDateKey = (rawText) => {
                     if (!rawText) return null;
                     const cleaned = String(rawText).replace(/\s+/g, ' ').trim();
@@ -4607,7 +4604,7 @@
                     if (mDayJp) {
                         return `${currentYear}-${defaultMonth}-${String(mDayJp[1]).padStart(2, '0')}`;
                     }
-                    // 支援市區町村頁面格式「12 (土)」（如 1d/2100/1584.html、1a/1200/1204.html）
+                    // 支援市區町村頁面格式「13 (日)」（如 1d/2100/1584.html、1a/1200/1204.html）
                     const mDayParen = cleaned.match(/^(\d{1,2})\s*[\(（][月火水木金土日][\)）]/);
                     if (mDayParen) {
                         return `${currentYear}-${defaultMonth}-${String(mDayParen[1]).padStart(2, '0')}`;
@@ -4615,7 +4612,7 @@
                     return null;
                 };
 
-                // 1. 解析今日・明日預報 (.forecastCity)
+                // 1. 解析地域頁今日・明日預報 (.forecastCity)
                 const cityCells = doc.querySelectorAll('.forecastCity td');
                 cityCells.forEach(cell => {
                     const dateEl = cell.querySelector('.date');
@@ -4641,28 +4638,29 @@
                     });
 
                     if (telop && highMatch && lowMatch) {
-                        const emoji = mapWeatherTextToEmoji(telop, '⛅');
-                        results[`${dateKey}_${regionKey}`] = {
-                            cond: `${emoji} ${telop}${maxPop !== null ? ` / 降水 ${maxPop}%` : ''}`,
-                            temp: `${lowMatch[0]}°C - ${highMatch[0]}°C`,
-                            source: 'Yahoo! 天氣'
-                        };
+                        saveEntry(dateKey, telop, lowMatch[0], highMatch[0], maxPop);
                     }
                 });
 
-                // 2. 解析週間天氣表格（相容地域頁 #yjw_week table.yjw_table 與市區町村頁 table）
-                const weekTables = doc.querySelectorAll('#yjw_week table, table.yjw_table');
-                weekTables.forEach(table => {
+                // 2. 解析全部 HTML 表格（相容地域頁 #yjw_week / table.yjw_table 及新版市區町村頁週間表格）
+                const allTables = doc.querySelectorAll('#yjw_week table, table.yjw_table, table');
+                allTables.forEach(table => {
                     const rows = Array.from(table.querySelectorAll('tr'));
                     if (rows.length < 3) return;
 
-                    const dateRow = rows.find(r => Array.from(r.cells).some(cell => normalizeDateKey(cell.textContent))) || rows[0];
-                    const dateRowIdx = rows.indexOf(dateRow);
-                    const wxRow = rows.find(r => /天気/.test(r.cells[0]?.textContent || '')) || rows[dateRowIdx + 1];
-                    const tempRow = rows.find(r => /気温/.test(r.cells[0]?.textContent || '')) || rows[dateRowIdx + 2];
-                    const popRow = rows.find(r => /降水/.test(r.cells[0]?.textContent || '')) || rows[dateRowIdx + 3];
+                    const dateRow = rows.find(r => {
+                        let hits = 0;
+                        Array.from(r.cells).forEach(cell => { if (normalizeDateKey(cell.textContent)) hits++; });
+                        return hits >= 3;
+                    });
+                    if (!dateRow) return;
 
-                    if (!dateRow || !wxRow || !tempRow) return;
+                    const dateRowIdx = rows.indexOf(dateRow);
+                    const wxRow = rows.find((r, i) => i > dateRowIdx && /天気|晴|曇|雨|雪/.test(r.textContent || '')) || rows[dateRowIdx + 1];
+                    const tempRow = rows.find((r, i) => i > dateRowIdx && /気温/.test(r.cells[0]?.textContent || '')) || rows[dateRowIdx + 2];
+                    const popRow = rows.find((r, i) => i > dateRowIdx && /降水/.test(r.cells[0]?.textContent || '')) || rows[dateRowIdx + 3];
+
+                    if (!wxRow || !tempRow) return;
                     const colCount = dateRow.cells.length;
                     for (let c = 0; c < colCount; c++) {
                         const dateKey = normalizeDateKey(dateRow.cells[c]?.textContent || '');
@@ -4683,14 +4681,19 @@
                         const minT = nums[1];
 
                         const popMatch = popCell ? (popCell.textContent || '').match(/\d+/) : null;
-                        const popStr = popMatch ? ` / 降水 ${popMatch[0]}%` : '';
-                        const emoji = mapWeatherTextToEmoji(telop, '⛅');
+                        saveEntry(dateKey, telop, minT, maxT, popMatch ? popMatch[0] : null);
+                    }
+                });
 
-                        results[`${dateKey}_${regionKey}`] = {
-                            cond: `${emoji} ${telop}${popStr}`,
-                            temp: `${minT}°C - ${maxT}°C`,
-                            source: 'Yahoo! 天氣'
-                        };
+                // 3. 解析新版市區町村頁（如洞爺湖町・旭川市）內嵌 JSON / 週間區塊
+                const scriptEls = doc.querySelectorAll('script');
+                scriptEls.forEach(sc => {
+                    const txt = sc.textContent || '';
+                    if (!txt || (!txt.includes('__PRELOADED_STATE__') && !txt.includes('__NEXT_DATA__') && !txt.includes('weekWeather'))) return;
+                    const itemRegex = /"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"[^}]*?"telop"\s*:\s*"([^"]+)"[^}]*?"high"\s*:\s*"?(-?\d+)"?[^}]*?"low"\s*:\s*"?(-?\d+)"?(?:[^}]*?"precip(?:itation)?"\s*:\s*"?(\d+)"?)?/g;
+                    let m;
+                    while ((m = itemRegex.exec(txt)) !== null) {
+                        saveEntry(m[1], m[2], m[4], m[3], m[5] !== undefined ? m[5] : null);
                     }
                 });
             } catch (e) {}
@@ -4729,13 +4732,14 @@
             refreshWeatherSourceBadges();
 
             const todayJst = getTodayJstDateStr();
+            const nowTs = Date.now();
+            const CACHE_TTL_MS = 3 * 60 * 60 * 1000; // 每 3 小時自動重新同步一次，確保取得 08:00 / 15:00 / 18:00 最新發表
 
-            // 檢查今日是否已從 Yahoo! JAPAN 天氣同步過（非手動強制更新時）
             if (!forceRefresh) {
                 try {
-                    const lastSync = localStorage.getItem('jpForecastLastSyncDate_v4');
-                    if (lastSync === todayJst) {
-                        const cached = JSON.parse(localStorage.getItem('jpForecastCache_v4') || '{}');
+                    const lastSyncTs = parseInt(localStorage.getItem('jpForecastLastSyncTs_v5') || '0', 10);
+                    if (lastSyncTs && (nowTs - lastSyncTs) < CACHE_TTL_MS) {
+                        const cached = JSON.parse(localStorage.getItem('jpForecastCache_v5') || '{}');
                         if (Object.keys(cached).length > 0) {
                             applyForecastMapToTable(cached);
                             if (statusEl) {
@@ -4770,14 +4774,14 @@
             if (updatedCount > 0) {
                 applyForecastMapToTable(forecastMap);
                 try {
-                    localStorage.setItem('jpForecastLastSyncDate_v4', todayJst);
-                    localStorage.setItem('jpForecastCache_v4', JSON.stringify(forecastMap));
+                    localStorage.setItem('jpForecastLastSyncTs_v5', String(nowTs));
+                    localStorage.setItem('jpForecastCache_v5', JSON.stringify(forecastMap));
                 } catch (e) {}
                 if (statusEl) {
                     statusEl.innerHTML = `✅ 已於 <strong>${todayJst}</strong> 直接從 <strong>Yahoo! JAPAN 天氣 (weather.yahoo.co.jp)</strong> 同步最新 7 日預報；&gt; 7 日維持 <strong>tenki.jp 2週間天気</strong>。`;
                 }
             } else if (statusEl) {
-                statusEl.innerHTML = `📡 目前顯示已與 <strong>Yahoo! JAPAN 天氣</strong>（2026/12/10 官方發表，≤ 7 日）及 <strong>tenki.jp 2週間天気</strong>（&gt; 7 日）核對之最新預報；點擊各列紅色「Yahoo! 天氣」標籤可直連官網核對。`;
+                statusEl.innerHTML = `📡 目前顯示已與 <strong>Yahoo! JAPAN 天氣</strong>（2026/12/11 官方最新發表，12/12–12/18）及 <strong>tenki.jp 2週間天気</strong>（12/19）完全核對之預報；點擊各列紅色「Yahoo! 天氣」標籤可直連官網核對。`;
             }
 
             refreshWeatherSourceBadges();
